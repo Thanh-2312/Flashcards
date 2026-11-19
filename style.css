@@ -9631,6 +9631,45 @@ body.dark-mode .section-nav .section-nav-btn.active {
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
 }
 
+.vocab-daily-limits {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daily-limit-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
+  min-height: 36px;
+  border-radius: 9px;
+  background: var(--seg-track);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.ios-select-sm {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 7px;
+  background: var(--seg-thumb);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ios-select-sm:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
 /* ---------- Thành phần dùng chung ---------- */
 .ios-card {
   padding: 18px;
@@ -10792,6 +10831,15 @@ body.dark-mode .section-nav .section-nav-btn.active {
   .vocab-toolbar .ios-segmented {
     flex: 1 1 0;
     width: auto;
+  }
+
+  .vocab-daily-limits {
+    flex: 1 0 100%;
+  }
+
+  .daily-limit-field {
+    flex: 1 1 0;
+    justify-content: space-between;
   }
 
   .ios-segmented > button,

@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=20261108">
+  <link rel="stylesheet" href="style.css?v=20261119">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
 </head>
 
@@ -103,7 +103,7 @@
     <!-- WRITING TASK 1 & 2 (writing.js) -->
     <section class="writing-workspace" id="writing-view" style="display: none;" aria-label="Luyện Writing"></section>
 
-    <!-- THANH CÔNG CỤ TỪ VỰNG: loại thẻ + chế độ học -->
+    <!-- THANH CÔNG CỤ TỪ VỰNG: loại thẻ + chế độ học + số thẻ/ngày -->
     <div class="vocab-toolbar" id="vocab-toolbar">
       <div class="ios-segmented" id="vocab-cat-switch" role="group" aria-label="Loại thẻ">
         <button type="button" data-category="words" class="active" aria-pressed="true">Từ đơn</button>
@@ -116,6 +116,31 @@
           <button id="mode-type-btn" class="mode-tab-btn" data-mode="type" title="Chế độ điền từ kiểm tra đúng/sai">
             <span>Gõ từ</span>
           </button>
+      </div>
+      <div class="vocab-daily-limits" id="vocab-daily-limits" title="Chỉnh số thẻ mới và tổng thẻ tối đa mỗi ngày">
+        <label class="daily-limit-field" for="vocab-new-per-day">
+          <span>Mới</span>
+          <select id="vocab-new-per-day" class="ios-select-sm" aria-label="Số thẻ mới mỗi ngày">
+            <option value="0">0/ngày</option>
+            <option value="3">3/ngày</option>
+            <option value="5">5/ngày</option>
+            <option value="8">8/ngày</option>
+            <option value="10">10/ngày</option>
+            <option value="15">15/ngày</option>
+            <option value="20">20/ngày</option>
+          </select>
+        </label>
+        <label class="daily-limit-field" for="vocab-max-due">
+          <span>Tối đa</span>
+          <select id="vocab-max-due" class="ios-select-sm" aria-label="Tổng thẻ tối đa mỗi ngày">
+            <option value="10">10/ngày</option>
+            <option value="15">15/ngày</option>
+            <option value="20">20/ngày</option>
+            <option value="30">30/ngày</option>
+            <option value="50">50/ngày</option>
+            <option value="0">Tất cả</option>
+          </select>
+        </label>
       </div>
     </div>
 
@@ -1486,9 +1511,9 @@
   <script src="teacher_course.js?v=20261108"></script>
   <script src="teacher_videos.js?v=20261108"></script>
   <script src="course.js?v=20261108"></script>
-  <script src="plan.js?v=20261108"></script>
+  <script src="plan.js?v=20261119"></script>
   <script src="writing.js?v=20261108"></script>
-  <script src="app.js?v=20261108"></script>
+  <script src="app.js?v=20261119"></script>
   <script src="speaking.js?v=20261108"></script>
   <script src="roleplay.js?v=20261108"></script>
   <script src="cambridge_data.js?v=20261108"></script>

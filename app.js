@@ -2842,6 +2842,8 @@
     dueCountText: document.getElementById('due-count-text'),
     modeFlipBtn: document.getElementById('mode-flip-btn'),
     modeTypeBtn: document.getElementById('mode-type-btn'),
+    vocabNewPerDay: document.getElementById('vocab-new-per-day'),
+    vocabMaxDue: document.getElementById('vocab-max-due'),
     btnOpenList: document.getElementById('btn-open-list'),
     btnAddCard: document.getElementById('btn-add-card'),
     btnToggleTheme: document.getElementById('btn-toggle-theme'),
@@ -3038,47 +3040,208 @@
     }
   }
 
-  // --- STORAGE HELPERS (v6 with Cambridge Topics & Cuốn chiếu auto-merge) ---
+  // --- STORAGE HELPERS (v6 with Cambridge Topics & Smart Daily Cap) ---
   const STORAGE_KEY = 'minimal_flashcards_data_v6';
   const PREF_KEY = 'minimal_flashcards_pref_v1';
+  const SCHEDULE_MIGRATION_KEY = 'minimal_daily_schedule_v2';
+  const LAST_CUON_CHIEU_KEY = 'minimal_cuon_chieu_last_date';
+  const NEW_TODAY_COUNT_KEY = 'minimal_cuon_chieu_today_count';
+  const DEFAULT_NEW_PER_DAY = 5;
+  const DEFAULT_MAX_DUE_PER_DAY = 15;
+  const DEFAULT_CARD_IDS = new Set(DEFAULT_CARDS.map(c => c.id));
 
-  function applyCuonChieu(cards) {
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const lastDateKey = 'minimal_cuon_chieu_last_date';
-    const lastDate = localStorage.getItem(lastDateKey);
-    if (lastDate === todayStr) return false;
+  function getLocalDateStr(ts = Date.now()) {
+    const d = new Date(ts);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
 
+  function getStartOfToday() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+  }
+
+  function getDailyLimits() {
     const prefs = loadUserPreferences();
-    const newPerDay = prefs.newPerDay || 10;
-    let changed = false;
+    const rawNew = prefs.newPerDay !== undefined ? Number(prefs.newPerDay) : DEFAULT_NEW_PER_DAY;
+    const rawMax = prefs.maxDuePerDay !== undefined ? Number(prefs.maxDuePerDay) : DEFAULT_MAX_DUE_PER_DAY;
+    return {
+      newPerDay: Number.isFinite(rawNew) && rawNew >= 0 ? rawNew : DEFAULT_NEW_PER_DAY,
+      maxDuePerDay: Number.isFinite(rawMax) && rawMax >= 0 ? rawMax : DEFAULT_MAX_DUE_PER_DAY
+    };
+  }
 
-    // Group unlearned cards (nextReviewDate === 0) by topic
-    const unlearnedByTopic = {};
+  function isBuiltinCard(card) {
+    if (!card || !card.id) return false;
+    return DEFAULT_CARD_IDS.has(card.id) || String(card.id).startsWith('cam-');
+  }
+
+  function getUnlockedTodayCount(todayStr) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(NEW_TODAY_COUNT_KEY) || '{}');
+      return raw.date === todayStr ? (Number(raw.count) || 0) : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function setUnlockedTodayCount(todayStr, count) {
+    try {
+      localStorage.setItem(NEW_TODAY_COUNT_KEY, JSON.stringify({ date: todayStr, count }));
+    } catch (e) {}
+  }
+
+  // Return auto-unlocked built-in cards that were never reviewed to Chưa học (0)
+  function resetUnstudiedBuiltinDebt(cards) {
+    let changed = false;
     cards.forEach(c => {
-      if (c.nextReviewDate === 0) {
-        const top = c.topic || 'communication';
-        if (!unlearnedByTopic[top]) unlearnedByTopic[top] = [];
-        unlearnedByTopic[top].push(c);
+      if (
+        isBuiltinCard(c) &&
+        !c.lastReviewed &&
+        (c.interval || 1) <= 1 &&
+        (c.boxLevel || 1) <= 1 &&
+        c.nextReviewDate !== 0
+      ) {
+        c.nextReviewDate = 0;
+        changed = true;
       }
     });
-
-    Object.keys(unlearnedByTopic).forEach(top => {
-      const queue = unlearnedByTopic[top].slice(0, newPerDay);
-      queue.forEach(c => {
-        c.nextReviewDate = Date.now();
-        c.createdDate = c.createdDate || Date.now();
-        changed = true;
-      });
-    });
-
-    localStorage.setItem(lastDateKey, todayStr);
     return changed;
   }
 
+  // Spread excess due cards across upcoming days so daily load stays <= maxDuePerDay
+  function rebalanceOverdueQueue(cards, maxDuePerDay, options = {}) {
+    if (!maxDuePerDay || maxDuePerDay <= 0) return false;
+
+    const endOfToday = getEndOfToday();
+    const startOfToday = getStartOfToday();
+    const reviewedToday = options.respectReviewedToday
+      ? cards.filter(c => c && c.lastReviewed && c.lastReviewed >= startOfToday).length
+      : 0;
+    const todayCap = options.respectReviewedToday
+      ? Math.max(0, maxDuePerDay - reviewedToday)
+      : maxDuePerDay;
+
+    const dueCards = cards.filter(c => c && c.nextReviewDate !== 0 && c.nextReviewDate <= endOfToday);
+    if (dueCards.length <= todayCap) return false;
+
+    dueCards.sort((a, b) => {
+      const intDiff = (a.interval || 1) - (b.interval || 1);
+      if (intDiff !== 0) return intDiff;
+      const customDiff = (isBuiltinCard(a) ? 1 : 0) - (isBuiltinCard(b) ? 1 : 0);
+      if (customDiff !== 0) return customDiff;
+      return (a.nextReviewDate || 0) - (b.nextReviewDate || 0);
+    });
+
+    const overflow = dueCards.slice(todayCap);
+    if (overflow.length === 0) return false;
+
+    const dayCounts = new Map();
+    cards.forEach(c => {
+      if (c && c.nextReviewDate > endOfToday) {
+        const offset = Math.max(1, Math.floor((c.nextReviewDate - startOfToday) / MS_PER_DAY));
+        dayCounts.set(offset, (dayCounts.get(offset) || 0) + 1);
+      }
+    });
+
+    const touchTimestamp = options.touchUpdatedAt ? Date.now() : null;
+    let dayOffset = 1;
+    overflow.forEach(c => {
+      while ((dayCounts.get(dayOffset) || 0) >= maxDuePerDay) {
+        dayOffset++;
+      }
+      c.nextReviewDate = startOfToday + dayOffset * MS_PER_DAY + (12 * 60 * 60 * 1000);
+      if (touchTimestamp) c.updatedAt = touchTimestamp;
+      dayCounts.set(dayOffset, (dayCounts.get(dayOffset) || 0) + 1);
+    });
+
+    return true;
+  }
+
+  function applyCuonChieu(cards, options = {}) {
+    const todayStr = getLocalDateStr();
+    const lastDate = localStorage.getItem(LAST_CUON_CHIEU_KEY);
+    const { newPerDay, maxDuePerDay } = getDailyLimits();
+
+    const alreadyUnlockedToday = lastDate === todayStr ? getUnlockedTodayCount(todayStr) : 0;
+    if (lastDate === todayStr && !options.allowTopUp) return false;
+    if (lastDate === todayStr && alreadyUnlockedToday >= newPerDay) return false;
+
+    const startOfToday = getStartOfToday();
+    const reviewedToday = cards.filter(c => c && c.lastReviewed && c.lastReviewed >= startOfToday).length;
+    const dueNow = cards.filter(isCardDue).length;
+
+    let wantNew = Math.max(0, newPerDay - alreadyUnlockedToday);
+    if (maxDuePerDay > 0) {
+      const remainingRoom = Math.max(0, maxDuePerDay - dueNow - reviewedToday);
+      wantNew = Math.min(wantNew, remainingRoom);
+    }
+
+    if (wantNew <= 0) {
+      localStorage.setItem(LAST_CUON_CHIEU_KEY, todayStr);
+      if (lastDate !== todayStr) setUnlockedTodayCount(todayStr, 0);
+      return false;
+    }
+
+    const wordsBuckets = {};
+    const collocBuckets = {};
+    cards.forEach(c => {
+      if (c && c.nextReviewDate === 0) {
+        const top = c.topic || 'communication';
+        const targetMap = c.category === 'collocations' ? collocBuckets : wordsBuckets;
+        if (!targetMap[top]) targetMap[top] = [];
+        targetMap[top].push(c);
+      }
+    });
+
+    const pickOneFromBuckets = (buckets, cursor) => {
+      const topics = Object.keys(buckets).filter(k => buckets[k].length > 0);
+      if (topics.length === 0) return null;
+      const top = topics[cursor.idx % topics.length];
+      cursor.idx++;
+      return buckets[top].shift();
+    };
+
+    const wordCursor = { idx: 0 };
+    const collocCursor = { idx: 0 };
+    const picked = [];
+    for (let i = 0; i < wantNew; i++) {
+      const preferColloc = (i % 3 === 2);
+      const card = preferColloc
+        ? (pickOneFromBuckets(collocBuckets, collocCursor) || pickOneFromBuckets(wordsBuckets, wordCursor))
+        : (pickOneFromBuckets(wordsBuckets, wordCursor) || pickOneFromBuckets(collocBuckets, collocCursor));
+      if (!card) break;
+      picked.push(card);
+    }
+
+    const now = Date.now();
+    picked.forEach(c => {
+      c.nextReviewDate = now;
+      c.createdDate = c.createdDate || now;
+    });
+
+    localStorage.setItem(LAST_CUON_CHIEU_KEY, todayStr);
+    setUnlockedTodayCount(todayStr, alreadyUnlockedToday + picked.length);
+    return picked.length > 0;
+  }
+
+  function getVocabStats() {
+    const { newPerDay, maxDuePerDay } = getDailyLimits();
+    const endOfToday = getEndOfToday();
+    const startOfToday = getStartOfToday();
+    const dueNow = state.cards.filter(isCardDue).length;
+    const unlearned = state.cards.filter(c => c && c.nextReviewDate === 0).length;
+    const deferred = state.cards.filter(c => c && c.nextReviewDate > endOfToday).length;
+    const reviewedToday = state.cards.filter(c => c && c.lastReviewed && c.lastReviewed >= startOfToday).length;
+    return { newPerDay, maxDuePerDay, dueNow, unlearned, deferred, reviewedToday };
+  }
+
   function loadCardsFromStorage() {
+    const limits = getDailyLimits();
     try {
       let stored = localStorage.getItem(STORAGE_KEY);
-      // Auto-migrate from v5, v4 or v3 if present
       if (!stored) {
         const oldStored = localStorage.getItem('minimal_flashcards_data_v5') || localStorage.getItem('minimal_flashcards_data_v4') || localStorage.getItem('minimal_flashcards_data_v3');
         if (oldStored) stored = oldStored;
@@ -3093,6 +3256,8 @@
             if (!existingIds.has(card.id)) {
               const clone = JSON.parse(JSON.stringify(card));
               clone.topic = clone.topic || 'communication';
+              clone.nextReviewDate = 0;
+              clone.createdDate = 0;
               parsed.push(clone);
               hasNew = true;
             }
@@ -3108,6 +3273,17 @@
           parsed.forEach(c => {
             if (!c.topic) c.topic = 'communication';
           });
+
+          if (!localStorage.getItem(SCHEDULE_MIGRATION_KEY)) {
+            if (resetUnstudiedBuiltinDebt(parsed)) hasNew = true;
+            if (rebalanceOverdueQueue(parsed, limits.maxDuePerDay)) hasNew = true;
+            localStorage.removeItem(LAST_CUON_CHIEU_KEY);
+            localStorage.removeItem(NEW_TODAY_COUNT_KEY);
+            localStorage.setItem(SCHEDULE_MIGRATION_KEY, '1');
+          } else if (rebalanceOverdueQueue(parsed, limits.maxDuePerDay)) {
+            hasNew = true;
+          }
+
           if (applyCuonChieu(parsed)) {
             hasNew = true;
           }
@@ -3121,12 +3297,17 @@
       console.warn('Lỗi đọc dữ liệu từ localStorage', e);
     }
     const initialCards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
-    initialCards.forEach(c => { c.topic = c.topic || 'communication'; });
+    initialCards.forEach(c => {
+      c.topic = c.topic || 'communication';
+      c.nextReviewDate = 0;
+      c.createdDate = 0;
+    });
     if (Array.isArray(window.CAMBRIDGE_CARDS)) {
       window.CAMBRIDGE_CARDS.forEach(card => {
         initialCards.push(JSON.parse(JSON.stringify(card)));
       });
     }
+    localStorage.setItem(SCHEDULE_MIGRATION_KEY, '1');
     applyCuonChieu(initialCards);
     saveCardsToStorage(initialCards);
     return initialCards;
@@ -3419,6 +3600,61 @@
     window.speechSynthesis.speak(utterance);
   }
 
+  function syncDailyLimitControls() {
+    const { newPerDay, maxDuePerDay } = getDailyLimits();
+    [el.vocabNewPerDay, document.getElementById('plan-new-per-day')].forEach(sel => {
+      if (sel && sel.value !== String(newPerDay)) {
+        if (![...sel.options].some(o => o.value === String(newPerDay))) {
+          const opt = document.createElement('option');
+          opt.value = String(newPerDay);
+          opt.textContent = `${newPerDay}/ngày`;
+          sel.appendChild(opt);
+        }
+        sel.value = String(newPerDay);
+      }
+    });
+    [el.vocabMaxDue, document.getElementById('plan-max-due')].forEach(sel => {
+      if (sel && sel.value !== String(maxDuePerDay)) {
+        if (![...sel.options].some(o => o.value === String(maxDuePerDay))) {
+          const opt = document.createElement('option');
+          opt.value = String(maxDuePerDay);
+          opt.textContent = maxDuePerDay === 0 ? 'Không giới hạn' : `${maxDuePerDay}/ngày`;
+          sel.appendChild(opt);
+        }
+        sel.value = String(maxDuePerDay);
+      }
+    });
+  }
+
+  function setDailyLimits(patch = {}) {
+    const cur = getDailyLimits();
+    const nextNew = patch.newPerDay !== undefined ? Math.max(0, Number(patch.newPerDay)) : cur.newPerDay;
+    const nextMax = patch.maxDuePerDay !== undefined ? Math.max(0, Number(patch.maxDuePerDay)) : cur.maxDuePerDay;
+    saveUserPreferences({ newPerDay: nextNew, maxDuePerDay: nextMax });
+    syncDailyLimitControls();
+
+    let changed = false;
+    if (rebalanceOverdueQueue(state.cards, nextMax, { respectReviewedToday: true, touchUpdatedAt: true })) {
+      changed = true;
+    }
+    if (applyCuonChieu(state.cards, { allowTopUp: true })) {
+      changed = true;
+    }
+
+    if (changed) {
+      saveCardsToStorage(state.cards);
+      syncModule.pushProgressToCloud();
+    }
+    if (state.selectedCategory === 'words' || state.selectedCategory === 'collocations') {
+      filterAndRenderCards();
+    }
+    notifyCardsChanged();
+
+    const totalDue = state.cards.filter(isCardDue).length;
+    const maxLabel = nextMax === 0 ? 'không giới hạn' : `${nextMax} thẻ/ngày`;
+    showToast(`Mới ${nextNew}/ngày · tối đa ${maxLabel} (hôm nay còn ${totalDue} thẻ)`);
+  }
+
   // --- INITIALIZATION ---
   function init() {
     state.cards = loadCardsFromStorage();
@@ -3439,6 +3675,8 @@
     if (prefs.topic) {
       state.selectedTopic = prefs.topic;
     }
+
+    syncDailyLimitControls();
 
     // Mở app là vào ngay kế hoạch học hôm nay
     selectCategory('today', false);
@@ -3798,6 +4036,7 @@
     }
 
     saveCardsToStorage(state.cards);
+    notifyCardsChanged();
     syncModule.pushProgressToCloud();
 
     if (state.currentFilter === 'due' || state.currentFilter === '1' || state.currentFilter === '4' || state.currentFilter === '7' || state.currentFilter === '14') {
@@ -4136,10 +4375,26 @@
   }
 
   function resetToDefaultData() {
-    if (!confirm(`Khôi phục lại danh mục flashcard mẫu ban đầu (${DEFAULT_CARDS.length} thẻ)?`)) return;
-    state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+    if (!confirm(`Khôi phục lại danh mục flashcard mẫu (${DEFAULT_CARDS.length} thẻ + Cambridge)? Toàn bộ thẻ sẽ đưa về "Chưa học" và mở theo định mức hằng ngày.`)) return;
+    const base = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+    base.forEach(c => {
+      c.topic = c.topic || 'communication';
+      c.nextReviewDate = 0;
+      c.createdDate = 0;
+    });
+    if (Array.isArray(window.CAMBRIDGE_CARDS)) {
+      window.CAMBRIDGE_CARDS.forEach(card => {
+        base.push(JSON.parse(JSON.stringify(card)));
+      });
+    }
+    localStorage.removeItem(LAST_CUON_CHIEU_KEY);
+    localStorage.removeItem(NEW_TODAY_COUNT_KEY);
+    localStorage.setItem(SCHEDULE_MIGRATION_KEY, '1');
+    applyCuonChieu(base);
+    state.cards = base;
     saveCardsToStorage(state.cards);
-    showToast(`Đã khôi phục toàn bộ ${DEFAULT_CARDS.length} thẻ với câu A1-A2-B1 dễ hiểu`);
+    const { newPerDay } = getDailyLimits();
+    showToast(`Đã khôi phục dữ liệu (${newPerDay} thẻ mới mở cho hôm nay)`);
     notifyCardsChanged();
     filterAndRenderCards();
     renderManageTable();
@@ -4339,6 +4594,10 @@
           const data = snapshot.val();
           if (data && data.updatedAt) {
             this.handleRemoteUpdate(data);
+            if (!data.dailySchemaV2 && !this._pushedV2) {
+              this._pushedV2 = true;
+              this.pushProgressToCloud(false);
+            }
           }
         }, (error) => {
           console.warn('Lỗi kết nối Firebase Realtime:', error);
@@ -4376,12 +4635,23 @@
       let hasChanges = false;
       const progressMap = remoteData.progress || {};
 
+      if (remoteData.dailyLimits && typeof remoteData.dailyLimits === 'object') {
+        const cur = getDailyLimits();
+        if (remoteData.dailyLimits.newPerDay !== cur.newPerDay || remoteData.dailyLimits.maxDuePerDay !== cur.maxDuePerDay) {
+          saveUserPreferences({
+            newPerDay: remoteData.dailyLimits.newPerDay,
+            maxDuePerDay: remoteData.dailyLimits.maxDuePerDay
+          });
+          syncDailyLimitControls();
+        }
+      }
+
       state.cards.forEach(card => {
         const remoteCardProgress = progressMap[card.id];
         if (remoteCardProgress && (!card.updatedAt || remoteCardProgress.updatedAt > card.updatedAt)) {
           card.interval = remoteCardProgress.interval || card.interval;
           card.boxLevel = remoteCardProgress.boxLevel || card.boxLevel;
-          card.nextReviewDate = remoteCardProgress.nextReviewDate || card.nextReviewDate;
+          card.nextReviewDate = remoteCardProgress.nextReviewDate !== undefined ? remoteCardProgress.nextReviewDate : card.nextReviewDate;
           card.lastReviewed = remoteCardProgress.lastReviewed || card.lastReviewed;
           card.updatedAt = remoteCardProgress.updatedAt;
           hasChanges = true;
@@ -4399,9 +4669,19 @@
         });
       }
 
+      if (!remoteData.dailySchemaV2) {
+        if (resetUnstudiedBuiltinDebt(state.cards)) hasChanges = true;
+        if (rebalanceOverdueQueue(state.cards, getDailyLimits().maxDuePerDay, { touchUpdatedAt: true })) hasChanges = true;
+        localStorage.removeItem(LAST_CUON_CHIEU_KEY);
+        localStorage.removeItem(NEW_TODAY_COUNT_KEY);
+        if (applyCuonChieu(state.cards)) hasChanges = true;
+      }
+
       if (hasChanges) {
         saveCardsToStorage(state.cards);
-        filterAndRenderCards();
+        if (state.selectedCategory === 'words' || state.selectedCategory === 'collocations') {
+          filterAndRenderCards();
+        }
         renderManageTable();
         notifyCardsChanged();
         const deviceName = remoteData.device === 'phone' ? 'Điện thoại' : 'Máy tính';
@@ -4426,6 +4706,8 @@
 
       const payload = {
         updatedAt: Date.now(),
+        dailySchemaV2: true,
+        dailyLimits: getDailyLimits(),
         device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'pc',
         progress: progress,
         allCards: state.cards
@@ -4629,6 +4911,17 @@
 
     el.modeFlipBtn.addEventListener('click', () => setStudyMode('flip'));
     el.modeTypeBtn.addEventListener('click', () => setStudyMode('type'));
+
+    if (el.vocabNewPerDay) {
+      el.vocabNewPerDay.addEventListener('change', (e) => {
+        setDailyLimits({ newPerDay: Number(e.target.value) });
+      });
+    }
+    if (el.vocabMaxDue) {
+      el.vocabMaxDue.addEventListener('change', (e) => {
+        setDailyLimits({ maxDuePerDay: Number(e.target.value) });
+      });
+    }
 
     el.intervalChips.forEach(chip => {
       chip.addEventListener('click', () => {
@@ -4900,8 +5193,12 @@
   window.appApi = {
     selectCategory,
     getDueCount: () => state.cards.filter(isCardDue).length,
+    getDailyLimits,
+    setDailyLimits,
+    getVocabStats,
     showDueCards() {
       const hasWordsDue = state.cards.some(c => c.category === 'words' && isCardDue(c));
+      state.selectedTopic = 'all';
       selectCategory(hasWordsDue ? 'words' : 'collocations');
       state.currentFilter = 'due';
       state.currentIndex = 0;

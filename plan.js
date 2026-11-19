@@ -192,10 +192,17 @@
     };
 
     switch (id) {
-      case 'vocab':
+      case 'vocab': {
+        const vs = env.vocabStats || {};
         t.skill = 'vocab';
         t.title = env.due > 0 ? `Ôn ${env.due} thẻ đến hạn` : 'Ôn thẻ từ vựng';
-        t.meta = env.due > 0 || !isToday ? 'Từ đơn + cụm từ, lặp lại 1 – 4 – 7 – 14 ngày' : 'Hôm nay không còn thẻ đến hạn';
+        if (env.due > 0 || !isToday) {
+          t.meta = vs.maxDuePerDay > 0
+            ? `Tối đa ${vs.maxDuePerDay} thẻ/ngày (${vs.newPerDay ?? 5} mới) · lặp lại 1 – 4 – 7 – 14 ngày`
+            : 'Từ đơn + cụm từ, lặp lại 1 – 4 – 7 – 14 ngày';
+        } else {
+          t.meta = 'Hôm nay không còn thẻ đến hạn';
+        }
         t.how = [
           'Nhìn mặt trước, tự nói ra từ cần điền rồi mới lật thẻ.',
           'Phải nghĩ quá 5 giây thì bấm "Chưa nhớ": thẻ sẽ quay lại vào ngày mai.',
@@ -204,6 +211,7 @@
         t.action = { type: 'vocab' };
         if (isToday && env.due === 0) t.done = true;
         break;
+      }
 
       case 'speak':
         t.skill = 'speaking';
@@ -385,17 +393,19 @@
         break;
       }
 
-      case 'topic':
+      case 'topic': {
+        const nNew = (env.vocabStats && env.vocabStats.newPerDay > 0) ? env.vocabStats.newPerDay : 5;
         t.skill = 'vocab';
         t.title = 'Từ vựng theo chủ đề Cambridge';
-        t.meta = '10 thẻ mới của 1 chủ đề';
+        t.meta = `${nNew} thẻ mới của 1 chủ đề`;
         t.how = [
-          'Chọn 1 chủ đề (Môi trường, Giáo dục...) và học 10 thẻ mới.',
+          `Chọn 1 chủ đề (Môi trường, Giáo dục...) và học ${nNew} thẻ mới.`,
           'Đặt một câu của riêng bạn với mỗi từ rồi nói to.',
           'Lưu những từ muốn ôn lâu dài vào Flashcard.'
         ];
         t.action = { type: 'topics' };
         break;
+      }
     }
 
     if (id.startsWith('D-') && isToday && diagStatus(st, env)[id]) t.done = true;
@@ -499,6 +509,7 @@
     const books = (window.CAMBRIDGE_DATA && window.CAMBRIDGE_DATA.books) || [];
     env.catalog = books.flatMap(b => (b.tests || []).map(t => ({ id: t.id, title: t.title, book: b.id })));
     try { env.due = window.appApi ? window.appApi.getDueCount() : 0; } catch (e) {}
+    try { env.vocabStats = window.appApi && window.appApi.getVocabStats ? window.appApi.getVocabStats() : null; } catch (e) {}
     try {
       const vs = JSON.parse(localStorage.getItem(VOICE_STATS_KEY)) || {};
       env.spokenSec = (vs.dailySpokenSec || {})[env.today] || 0;
@@ -663,7 +674,7 @@
           ${renderMistakes()}
           ${renderRoadmap(plan)}
           ${renderMethods()}
-          ${renderSettings(plan)}
+          ${renderSettings(plan, env)}
         </div>
       </div>`;
   }
@@ -873,11 +884,28 @@
       </section>`;
   }
 
-  function renderSettings(plan) {
+  function renderSettings(plan, env) {
     const bands = [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0];
+    const vs = (env && env.vocabStats) || { newPerDay: 5, maxDuePerDay: 15, deferred: 0 };
+    const newOpts = [0, 3, 5, 8, 10, 15, 20];
+    if (!newOpts.includes(vs.newPerDay)) newOpts.push(vs.newPerDay);
+    const maxOpts = [10, 15, 20, 30, 50, 0];
+    if (!maxOpts.includes(vs.maxDuePerDay)) maxOpts.unshift(vs.maxDuePerDay);
     return `
       <h3 class="group-title" id="today-settings">Cài đặt lịch học</h3>
       <ul class="ios-list settings-list">
+        <li class="setting-row">
+          <label for="plan-new-per-day">Từ mới mỗi ngày</label>
+          <select id="plan-new-per-day" class="ios-select" data-act="new-per-day">
+            ${newOpts.map(n => `<option value="${n}"${Number(vs.newPerDay) === n ? ' selected' : ''}>${n === 0 ? '0 (Chỉ ôn thẻ cũ)' : `${n} thẻ/ngày`}</option>`).join('')}
+          </select>
+        </li>
+        <li class="setting-row">
+          <label for="plan-max-due">Tối đa cần học/ngày</label>
+          <select id="plan-max-due" class="ios-select" data-act="max-due">
+            ${maxOpts.map(n => `<option value="${n}"${Number(vs.maxDuePerDay) === n ? ' selected' : ''}>${n === 0 ? 'Không giới hạn' : `${n} thẻ/ngày`}</option>`).join('')}
+          </select>
+        </li>
         <li class="setting-row">
           <label for="plan-exam-date">Ngày thi</label>
           <input type="date" id="plan-exam-date" class="ios-input" value="${esc(st.examDate)}" data-act="exam">
@@ -894,6 +922,7 @@
           <input type="date" id="plan-start-date" class="ios-input" value="${esc(st.startDate)}" data-act="start">
         </li>
       </ul>
+      ${vs.deferred > 0 ? `<p class="group-foot">Đang dãn ${vs.deferred} thẻ ôn tập sang các ngày tới để mỗi ngày không quá tải.</p>` : ''}
       ${plan.phase === 'diag' ? '<div class="settings-actions"><button type="button" class="btn-plain" data-act="skip-diag">Bỏ qua kiểm tra đầu vào</button></div>' : ''}
       <p class="group-foot">Lịch học, kết quả và sổ lỗi sai tự đồng bộ giữa điện thoại, iPad và máy tính khi bạn đã bật Đồng bộ trong menu •••.</p>`;
   }
@@ -960,6 +989,14 @@
         st.targetBand = elx.value ? Number(elx.value) : null;
         save();
         render();
+      } else if (elx.dataset.act === 'new-per-day') {
+        if (window.appApi && window.appApi.setDailyLimits) {
+          window.appApi.setDailyLimits({ newPerDay: Number(elx.value) });
+        }
+      } else if (elx.dataset.act === 'max-due') {
+        if (window.appApi && window.appApi.setDailyLimits) {
+          window.appApi.setDailyLimits({ maxDuePerDay: Number(elx.value) });
+        }
       }
     });
   }
