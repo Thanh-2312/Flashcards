@@ -2967,7 +2967,6 @@
 
   // --- TOPICS CONSTANTS ---
   const TOPIC_LIST = [
-    { id: 'all', name: 'Tất cả', icon: '' },
     { id: 'all', name: 'Mọi chủ đề', icon: '' },
     { id: 'environment', name: 'Môi trường', icon: '' },
     { id: 'travel', name: 'Du lịch', icon: '' },
