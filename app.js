@@ -2945,7 +2945,7 @@
     rateAgainDate: document.getElementById('rate-again-date'),
     rateGoodDate: document.getElementById('rate-good-date'),
 
-    // Cloud Sync Modal
+    // Cloud Sync Modal (Supabase)
     modalCloudSync: document.getElementById('modal-cloud-sync'),
     btnCloseSyncModal: document.getElementById('btn-close-sync-modal'),
     modalSyncPulse: document.getElementById('modal-sync-pulse'),
@@ -2953,14 +2953,21 @@
     modalSyncLastTime: document.getElementById('modal-sync-last-time'),
     btnForcePush: document.getElementById('btn-force-push'),
     btnForcePull: document.getElementById('btn-force-pull'),
-    syncUserIdInput: document.getElementById('sync-user-id-input'),
-    btnCopySyncId: document.getElementById('btn-copy-sync-id'),
-    firebaseConfigInput: document.getElementById('firebase-config-input'),
-    syncShareBox: document.getElementById('sync-share-box'),
-    syncShareUrlInput: document.getElementById('sync-share-url-input'),
-    btnCopyShareUrl: document.getElementById('btn-copy-share-url'),
-    btnDisconnectSync: document.getElementById('btn-disconnect-sync'),
-    btnSaveSyncConfig: document.getElementById('btn-save-sync-config'),
+    syncAccountBar: document.getElementById('sync-account-bar'),
+    syncAccountEmail: document.getElementById('sync-account-email'),
+    btnSyncSignout: document.getElementById('btn-sync-signout'),
+    syncAuthForm: document.getElementById('sync-auth-form'),
+    syncEmailInput: document.getElementById('sync-email-input'),
+    syncPasswordInput: document.getElementById('sync-password-input'),
+    syncAuthError: document.getElementById('sync-auth-error'),
+    btnSyncSignin: document.getElementById('btn-sync-signin'),
+    btnSyncSignup: document.getElementById('btn-sync-signup'),
+    syncProjectDetails: document.getElementById('sync-project-details'),
+    syncProjectSummary: document.getElementById('sync-project-summary'),
+    supabaseUrlInput: document.getElementById('supabase-url-input'),
+    supabaseKeyInput: document.getElementById('supabase-key-input'),
+    btnSaveSupabaseProject: document.getElementById('btn-save-supabase-project'),
+    btnClearSupabaseProject: document.getElementById('btn-clear-supabase-project'),
 
     toastContainer: document.getElementById('toast-container')
   };
@@ -4242,11 +4249,14 @@
         existing.context = exampleVi;
         existing.interval = interval;
         existing.boxLevel = INTERVAL_LEVELS.indexOf(interval) + 1;
+        existing.updatedAt = Date.now();
+        existing._edited = true;
         showToast('Đã cập nhật flashcard');
       }
     } else {
+      const now = Date.now();
       const newCard = {
-        id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
+        id: 'card-' + now + '-' + Math.random().toString(36).substr(2, 4),
         category,
         topic,
         english,
@@ -4258,8 +4268,9 @@
         acceptedAnswers: [english],
         interval,
         boxLevel: INTERVAL_LEVELS.indexOf(interval) + 1,
-        nextReviewDate: Date.now(),
-        createdDate: Date.now()
+        nextReviewDate: now,
+        createdDate: now,
+        updatedAt: now
       };
       state.cards.unshift(newCard);
       showToast('Đã thêm thẻ flashcard mới');
@@ -4272,6 +4283,7 @@
     if (el.modalManageCards.style.display === 'flex') {
       renderManageTable();
     }
+    syncModule.pushProgressToCloud();
   }
 
   function deleteCard(cardId) {
@@ -4282,6 +4294,7 @@
     notifyCardsChanged();
     filterAndRenderCards();
     renderManageTable();
+    syncModule.pushProgressToCloud();
   }
 
   // --- MANAGE CARDS MODAL ---
@@ -4363,6 +4376,7 @@
           notifyCardsChanged();
           filterAndRenderCards();
           renderManageTable();
+          syncModule.pushProgressToCloud();
         } else {
           showToast('File JSON không hợp lệ hoặc danh sách rỗng');
         }
@@ -4400,236 +4414,458 @@
     syncModule.pushProgressToCloud();
   }
 
-  // --- REAL-TIME CLOUD SYNC MODULE (FIREBASE REALTIME DATABASE) ---
-  const SYNC_STORAGE_KEY = 'minimal_flashcards_sync_v2';
+  // --- REAL-TIME CLOUD SYNC MODULE (SUPABASE POSTGRES + AUTH + REALTIME) ---
+  const SUPABASE_LOCAL_KEY = 'minimal_flashcards_supabase_v1';
   const SPEAKING_CONFIG_KEY = 'speaking_gemini_config_v1'; // trùng STORAGE_CONFIG_KEY trong speaking.js
 
+  function formatSyncClock(ts) {
+    if (!ts) return 'Chưa đồng bộ';
+    const d = new Date(ts);
+    const pad = n => String(n).padStart(2, '0');
+    const now = new Date();
+    const hhmm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    if (d.toDateString() === now.toDateString()) return `Lúc ${hhmm}`;
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${hhmm}`;
+  }
+
+  function friendlySupabaseError(err) {
+    const msg = String((err && (err.message || err.error_description)) || err || '');
+    if (/invalid login credentials/i.test(msg)) return 'Sai email hoặc mật khẩu.';
+    if (/email not confirmed/i.test(msg)) return 'Email chưa được xác nhận. Hãy kiểm tra hộp thư hoặc tắt "Confirm email" trong Supabase Authentication.';
+    if (/user already registered/i.test(msg)) return 'Email này đã có tài khoản — hãy bấm "Đăng nhập & Đồng bộ".';
+    if (/password should be at least/i.test(msg)) return 'Mật khẩu cần tối thiểu 6 ký tự.';
+    if (/permission denied|42501/i.test(msg)) return 'Chưa cấp quyền cho bảng user_sync. Hãy chạy dòng "grant select, insert, update, delete on table public.user_sync to authenticated;" trong Supabase SQL Editor.';
+    if (/user_sync|PGRST205|42P01/i.test(msg)) return 'Chưa tạo bảng user_sync trên Supabase. Hãy chạy file supabase/schema.sql trong SQL Editor.';
+    if (/rate limit/i.test(msg)) return 'Thao tác quá nhanh, vui lòng chờ vài giây rồi thử lại.';
+    return msg || 'Lỗi kết nối Supabase.';
+  }
+
   const syncModule = {
-    app: null,
-    db: null,
-    dbRef: null,
+    client: null,
+    user: null,
+    channel: null,
+    authSub: null,
     isSyncing: false,
     isConnected: false,
+    fromBakedConfig: false,
     lastRemoteTimestamp: 0,
-    config: {
-      userId: 'thanh_flashcards_2312',
-      firebaseRaw: '',
-      firebaseConfig: null,
-      lastSyncTime: null
+    lastSyncTime: 0,
+    lastVisibilityPull: 0,
+    pushTimer: null,
+    _builtinIds: null,
+    project: { url: '', anonKey: '' },
+
+    getBuiltinCardIds() {
+      if (!this._builtinIds) {
+        this._builtinIds = new Set(DEFAULT_CARDS.map(c => c.id));
+        if (Array.isArray(window.CAMBRIDGE_CARDS)) {
+          window.CAMBRIDGE_CARDS.forEach(c => this._builtinIds.add(c.id));
+        }
+      }
+      return this._builtinIds;
     },
 
-    loadConfig() {
+    resolveProjectConfig() {
+      this.fromBakedConfig = false;
+      const clean = (cfg) => {
+        if (!cfg || typeof cfg !== 'object') return null;
+        const url = String(cfg.url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
+        const anonKey = String(cfg.anonKey || cfg.key || '').trim();
+        if (url && /^https?:\/\//i.test(url) && anonKey) return { url, anonKey };
+        return null;
+      };
+
+      const baked = clean(window.SUPABASE_CONFIG);
+      if (baked) {
+        this.project = baked;
+        this.fromBakedConfig = true;
+        return baked;
+      }
+
       try {
-        const stored = localStorage.getItem(SYNC_STORAGE_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          this.config = { ...this.config, ...parsed };
+        const stored = JSON.parse(localStorage.getItem(SUPABASE_LOCAL_KEY) || 'null');
+        const localCfg = clean(stored);
+        if (localCfg) {
+          this.project = localCfg;
+          return localCfg;
         }
       } catch (e) {}
 
-      // Hardcoded fallback / default from config.js (window.APP_CONFIG)
-      if (window.APP_CONFIG) {
-        if (window.APP_CONFIG.SYNC_USER_ID && (!this.config.userId || this.config.userId === 'thanh_flashcards_2312')) {
-          this.config.userId = window.APP_CONFIG.SYNC_USER_ID;
-        }
-        const appFb = window.APP_CONFIG.FIREBASE_CONFIG || window.APP_CONFIG.FIREBASE_DATABASE_URL;
-        if (appFb) {
-          if (typeof appFb === 'string' && appFb.trim() && !appFb.includes('ten-du-an')) {
-            this.config.firebaseRaw = appFb.trim();
-            this.parseFirebaseConfig(appFb.trim());
-          } else if (typeof appFb === 'object' && appFb.databaseURL && appFb.databaseURL.trim() && !appFb.databaseURL.includes('ten-du-an')) {
-            this.config.firebaseConfig = { ...appFb };
-            this.config.firebaseRaw = JSON.stringify(appFb, null, 2);
-          }
-        }
+      const fallback = clean(window.APP_CONFIG && window.APP_CONFIG.SUPABASE_CONFIG);
+      if (fallback) {
+        this.project = fallback;
+        this.fromBakedConfig = true;
+        return fallback;
       }
 
-      // Universal 1-Tap Auto-Setup for Phone / New Devices (#setup=... or ?setup=...)
-      let setupRaw = '';
-      if (window.location.hash && window.location.hash.includes('setup=')) {
-        setupRaw = window.location.hash.split('setup=')[1];
-      } else {
-        const urlParams = new URLSearchParams(window.location.search);
-        setupRaw = urlParams.get('setup') || '';
-      }
-
-      if (setupRaw) {
-        try {
-          const decoded = JSON.parse(atob(decodeURIComponent(setupRaw)));
-          let changed = false;
-
-          // 1. Firebase setup
-          if (decoded.fb) {
-            this.config.firebaseRaw = decoded.fb;
-            this.parseFirebaseConfig(decoded.fb);
-            if (decoded.uid) this.config.userId = decoded.uid;
-            this.saveConfig();
-            changed = true;
-          }
-
-          // 2. Gemini Speaking & Drive setup
-          if (decoded.gemini || decoded.apiKey) {
-            const speakingKey = SPEAKING_CONFIG_KEY;
-            let curSpeaking = {};
-            try {
-              const curRaw = localStorage.getItem(speakingKey);
-              if (curRaw) curSpeaking = JSON.parse(curRaw);
-            } catch (e) {}
-            const newSpeaking = {
-              ...curSpeaking,
-              apiKey: (decoded.gemini || decoded.apiKey || '').trim(),
-              model: decoded.model || curSpeaking.model || 'gemini-3.8-flash',
-              targetLevel: decoded.level || curSpeaking.targetLevel || 'b1',
-              driveClientId: decoded.drive || curSpeaking.driveClientId || ''
-            };
-            localStorage.setItem(speakingKey, JSON.stringify(newSpeaking));
-            changed = true;
-          }
-
-          if (changed) {
-            window.history.replaceState({}, document.title, window.location.pathname);
-            setTimeout(() => showToast('Đã tự động kích hoạt Firebase & Gemini AI thành công cho thiết bị này!'), 800);
-          }
-        } catch (e) {
-          console.warn('Lỗi đọc link tự động cấu hình:', e);
-        }
-      }
-
-      // Legacy fallback: Fast auto-setup via URL query param when opening on phone
-      const urlParams = new URLSearchParams(window.location.search);
-      const cfgParam = urlParams.get('sync_cfg');
-      const userParam = urlParams.get('sync_id');
-      if (userParam) this.config.userId = decodeURIComponent(userParam);
-      if (cfgParam) {
-        try {
-          const decoded = atob(decodeURIComponent(cfgParam));
-          this.config.firebaseRaw = decoded;
-          this.parseFirebaseConfig(decoded);
-          this.saveConfig();
-          window.history.replaceState({}, document.title, window.location.pathname);
-          setTimeout(() => showToast('Đã tự động nhận cấu hình Firebase cho thiết bị này!'), 800);
-        } catch (e) {}
-      }
-    },
-
-    saveConfig() {
-      try {
-        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(this.config));
-      } catch (e) {}
-    },
-
-    parseFirebaseConfig(input) {
-      if (!input || typeof input !== 'string') return null;
-      const clean = input.trim();
-      
-      // If it's a direct database URL like https://xyz-default-rtdb.firebaseio.com
-      if (clean.startsWith('http://') || clean.startsWith('https://')) {
-        this.config.firebaseConfig = {
-          databaseURL: clean.replace(/\/$/, '')
-        };
-        return this.config.firebaseConfig;
-      }
-
-      try {
-        let jsonStr = clean;
-        if (jsonStr.includes('=')) {
-          jsonStr = jsonStr.substring(jsonStr.indexOf('=') + 1).trim();
-        }
-        if (jsonStr.endsWith(';')) jsonStr = jsonStr.slice(0, -1).trim();
-        const parsed = JSON.parse(jsonStr);
-        if (parsed.databaseURL || parsed.apiKey || parsed.projectId) {
-          if (!parsed.databaseURL && parsed.projectId) {
-            parsed.databaseURL = `https://${parsed.projectId}-default-rtdb.firebaseio.com`;
-          }
-          this.config.firebaseConfig = parsed;
-          return parsed;
-        }
-      } catch (e) {
-        const dbUrlMatch = clean.match(/databaseURL\s*:\s*["']([^"']+)["']/i);
-        const apiKeyMatch = clean.match(/apiKey\s*:\s*["']([^"']+)["']/i);
-        const projMatch = clean.match(/projectId\s*:\s*["']([^"']+)["']/i);
-        if (dbUrlMatch || projMatch) {
-          const cfg = {
-            databaseURL: dbUrlMatch ? dbUrlMatch[1] : `https://${projMatch[1]}-default-rtdb.firebaseio.com`,
-            apiKey: apiKeyMatch ? apiKeyMatch[1] : undefined,
-            projectId: projMatch ? projMatch[1] : undefined
-          };
-          this.config.firebaseConfig = cfg;
-          return cfg;
-        }
-      }
+      this.project = { url: '', anonKey: '' };
       return null;
     },
 
-    init() {
-      this.loadConfig();
-      this.updateUIStatus();
-      if (this.config.firebaseConfig && window.firebase) {
-        this.connect();
+    saveLocalProject(url, anonKey) {
+      const cleanUrl = String(url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
+      const cleanKey = String(anonKey || '').trim();
+      if (!/^https?:\/\//i.test(cleanUrl) || !cleanKey) {
+        showToast('Vui lòng nhập đúng Project URL (https://...) và Anon Public Key!');
+        return false;
       }
-      // Xin trình duyệt giữ dữ liệu lâu dài, tránh tự dọn mất cài đặt khi máy thiếu bộ nhớ
-      if (this.config.firebaseConfig && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      try {
+        localStorage.setItem(SUPABASE_LOCAL_KEY, JSON.stringify({ url: cleanUrl, anonKey: cleanKey }));
+      } catch (e) {}
+      this.project = { url: cleanUrl, anonKey: cleanKey };
+      this.fromBakedConfig = false;
+      this.initClient();
+      this.updateUIStatus();
+      showToast('Đã lưu cấu hình Supabase trên máy này. Hãy đăng nhập để bắt đầu đồng bộ!');
+      return true;
     },
 
-    connect() {
-      if (!window.firebase || !this.config.firebaseConfig) return;
-      try {
-        this.setSyncingState(true, 'Đang kết nối...');
-        if (!firebase.apps.length) {
-          this.app = firebase.initializeApp(this.config.firebaseConfig);
-        } else {
-          this.app = firebase.app();
-        }
+    clearLocalProject() {
+      try { localStorage.removeItem(SUPABASE_LOCAL_KEY); } catch (e) {}
+      this.teardownClient();
+      this.resolveProjectConfig();
+      if (this.project.url && this.project.anonKey) {
+        this.initClient();
+      }
+      this.updateUIStatus();
+      showToast('Đã xóa cấu hình Supabase tạm trên máy này');
+    },
 
-        this.db = firebase.database();
-        const safeUserId = encodeURIComponent(this.config.userId || 'thanh_flashcards_2312').replace(/\./g, '_');
-        this.dbRef = this.db.ref(`users/${safeUserId}`);
-        if (window.todayModule) window.todayModule.attachCloud(this.db, safeUserId);
+    teardownSession() {
+      clearTimeout(this.pushTimer);
+      this.pushTimer = null;
+      if (this.channel && this.client) {
+        try { this.client.removeChannel(this.channel); } catch (e) {}
+      }
+      this.channel = null;
+      this.user = null;
+      this.isConnected = false;
+      this._signingInUid = null;
+      this._signInPromise = null;
+      if (window.todayModule && typeof window.todayModule.attachCloud === 'function') {
+        window.todayModule.attachCloud(null);
+      }
+    },
 
-        // Listen for realtime changes across devices
-        this.dbRef.on('value', (snapshot) => {
-          this.isConnected = true;
-          this.setSyncingState(false, 'Đã đồng bộ');
-          const data = snapshot.val();
-          if (data && data.updatedAt) {
-            this.handleRemoteUpdate(data);
-            if (!data.dailySchemaV2 && !this._pushedV2) {
-              this._pushedV2 = true;
-              this.pushProgressToCloud(false);
-            }
+    teardownClient() {
+      this.teardownSession();
+      if (this.authSub && typeof this.authSub.unsubscribe === 'function') {
+        try { this.authSub.unsubscribe(); } catch (e) {}
+      }
+      this.authSub = null;
+      this.client = null;
+    },
+
+    init() {
+      this.resolveProjectConfig();
+      this.updateUIStatus();
+      if (this.project.url && this.project.anonKey) {
+        this.initClient();
+      }
+      if (!this._visBound) {
+        this._visBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && this.user && Date.now() - this.lastVisibilityPull > 15000) {
+            this.lastVisibilityPull = Date.now();
+            this.pullAll(false);
           }
-        }, (error) => {
-          console.warn('Lỗi kết nối Firebase Realtime:', error);
-          this.isConnected = false;
-          this.setSyncingState(false, 'Lỗi kết nối', true);
+        });
+      }
+    },
+
+    async initClient() {
+      this.teardownClient();
+      if (!this.project.url || !this.project.anonKey) {
+        this.updateUIStatus();
+        return;
+      }
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        this.setSyncingState(false, 'Chưa tải SDK', true);
+        return;
+      }
+
+      try {
+        this.client = window.supabase.createClient(this.project.url, this.project.anonKey, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
         });
 
+        const { data: listener } = this.client.auth.onAuthStateChange((event, session) => {
+          const nextUser = session && session.user ? session.user : null;
+          if (nextUser) {
+            if (!this.user || this.user.id !== nextUser.id) {
+              setTimeout(() => this.onSignedIn(nextUser), 0);
+            }
+          } else if (event === 'SIGNED_OUT' || this.user) {
+            this.onSignedOut();
+          }
+        });
+        this.authSub = listener && listener.subscription ? listener.subscription : null;
+
+        const { data, error } = await this.client.auth.getSession();
+        if (error) throw error;
+        if (data && data.session && data.session.user) {
+          await this.onSignedIn(data.session.user);
+        } else {
+          this.updateUIStatus();
+        }
       } catch (err) {
-        console.error('Không thể khởi tạo Firebase:', err);
-        this.isConnected = false;
-        this.setSyncingState(false, 'Lỗi cấu hình', true);
+        console.warn('Lỗi khởi tạo Supabase:', err);
+        this.setSyncingState(false, 'Lỗi kết nối', true);
       }
     },
 
-    disconnect() {
-      if (this.dbRef) {
-        this.dbRef.off();
+    showAuthMessage(text, isInfo = false) {
+      if (!el.syncAuthError) return;
+      if (!text) {
+        el.syncAuthError.style.display = 'none';
+        el.syncAuthError.textContent = '';
+        return;
       }
-      this.isConnected = false;
-      this.dbRef = null;
-      this.config.firebaseConfig = null;
-      this.config.firebaseRaw = '';
-      this.saveConfig();
+      el.syncAuthError.textContent = text;
+      el.syncAuthError.classList.toggle('is-info', !!isInfo);
+      el.syncAuthError.style.display = 'block';
+    },
+
+    async signIn(email, password) {
+      if (!this.client) {
+        this.showAuthMessage('Chưa có Project URL và Anon Key của Supabase. Hãy điền ở mục Cấu hình bên dưới hoặc trong supabase_config.js.');
+        if (el.syncProjectDetails) el.syncProjectDetails.open = true;
+        return;
+      }
+      this.showAuthMessage('');
+      this.setAuthBusy(true);
+      try {
+        const { data, error } = await this.client.auth.signInWithPassword({ email, password });
+        if (error) {
+          this.showAuthMessage(friendlySupabaseError(error));
+          return;
+        }
+        if (data && data.user) {
+          if (el.syncPasswordInput) el.syncPasswordInput.value = '';
+          await this.onSignedIn(data.user);
+          showToast('Đã đăng nhập và tự động đồng bộ với Supabase!');
+        }
+      } catch (err) {
+        this.showAuthMessage(friendlySupabaseError(err));
+      } finally {
+        this.setAuthBusy(false);
+      }
+    },
+
+    async signUp(email, password) {
+      if (!this.client) {
+        this.showAuthMessage('Chưa có Project URL và Anon Key của Supabase. Hãy điền ở mục Cấu hình bên dưới hoặc trong supabase_config.js.');
+        if (el.syncProjectDetails) el.syncProjectDetails.open = true;
+        return;
+      }
+      this.showAuthMessage('');
+      this.setAuthBusy(true);
+      try {
+        const { data, error } = await this.client.auth.signUp({ email, password });
+        if (error) {
+          this.showAuthMessage(friendlySupabaseError(error));
+          return;
+        }
+        if (data && data.session && data.user) {
+          if (el.syncPasswordInput) el.syncPasswordInput.value = '';
+          await this.onSignedIn(data.user);
+          showToast('Đã tạo tài khoản và kết nối đồng bộ Supabase!');
+        } else {
+          this.showAuthMessage('Đã tạo tài khoản! Kiểm tra email để xác nhận (hoặc tắt Confirm email trong Supabase Dashboard) rồi bấm Đăng nhập.', true);
+        }
+      } catch (err) {
+        this.showAuthMessage(friendlySupabaseError(err));
+      } finally {
+        this.setAuthBusy(false);
+      }
+    },
+
+    async signOut() {
+      const client = this.client;
+      this.teardownSession();
       this.updateUIStatus();
-      showToast('Đã ngắt kết nối đồng bộ');
+      if (client) {
+        try { await client.auth.signOut(); } catch (e) {}
+      }
+      showToast('Đã đăng xuất đồng bộ Supabase');
     },
 
-    handleRemoteUpdate(remoteData) {
-      if (!remoteData.updatedAt || remoteData.updatedAt <= this.lastRemoteTimestamp) return;
-      this.lastRemoteTimestamp = remoteData.updatedAt;
+    setAuthBusy(busy) {
+      if (el.btnSyncSignin) el.btnSyncSignin.disabled = busy;
+      if (el.btnSyncSignup) el.btnSyncSignup.disabled = busy;
+    },
 
-      const lastLocalUpdate = state.cards.reduce((max, c) => Math.max(max, c.updatedAt || 0, c.lastReviewed || 0), 0);
-      if (remoteData.updatedAt <= lastLocalUpdate) return;
+    onSignedIn(user) {
+      if (!user) return Promise.resolve();
+      if (this._signInPromise && this._signingInUid === user.id) return this._signInPromise;
+      if (this.user && this.user.id === user.id && this.isConnected) return Promise.resolve();
+
+      this._signingInUid = user.id;
+      this._signInPromise = (async () => {
+        this.user = user;
+        this.showAuthMessage('');
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+        this.setSyncingState(true, 'Đang đồng bộ...');
+        this.updateUIStatus();
+
+        const rows = await this.pullAll(false, { initialAttach: true });
+        if (rows === null || !this.user || this.user.id !== user.id) return;
+
+        this.isConnected = true;
+        this.lastSyncTime = Date.now();
+        this.setSyncingState(false, 'Đã đồng bộ');
+        this.updateUIStatus();
+        this.subscribeRealtime();
+      })().finally(() => {
+        this._signingInUid = null;
+        this._signInPromise = null;
+      });
+      return this._signInPromise;
+    },
+
+    onSignedOut() {
+      this.teardownSession();
+      this.updateUIStatus();
+    },
+
+    subscribeRealtime() {
+      if (!this.client || !this.user) return;
+      if (this.channel) {
+        try { this.client.removeChannel(this.channel); } catch (e) {}
+      }
+      const uid = this.user.id;
+      this.channel = this.client
+        .channel(`user_sync:${uid}`)
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'user_sync',
+          filter: `user_id=eq.${uid}`
+        }, (payload) => {
+          const row = payload && payload.new;
+          if (!row || !row.namespace || !row.data) return;
+          this.lastSyncTime = Date.now();
+          if (row.namespace === 'flashcards') {
+            this.handleRemoteUpdate(row.data);
+          } else if (row.namespace === 'plan' && window.todayModule && window.todayModule.onCloudData) {
+            window.todayModule.onCloudData(row.data);
+          } else if (row.namespace === 'settings') {
+            this.applyRemoteSettings(row.data);
+          }
+          this.updateLastTimeUI();
+        })
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            this.isConnected = true;
+            this.setSyncingState(false, 'Đã đồng bộ');
+          }
+        });
+    },
+
+    async upsertRow(namespace, data, updatedAt) {
+      if (!this.client || !this.user) return false;
+      const ts = updatedAt || Date.now();
+      const { error } = await this.client
+        .from('user_sync')
+        .upsert({
+          user_id: this.user.id,
+          namespace,
+          data,
+          updated_at: ts
+        }, { onConflict: 'user_id,namespace' });
+      if (error) throw error;
+      this.lastSyncTime = Date.now();
+      this.updateLastTimeUI();
+      return true;
+    },
+
+    buildFlashcardsPayload() {
+      const builtinIds = this.getBuiltinCardIds();
+      const progress = {};
+      state.cards.forEach(c => {
+        progress[c.id] = {
+          interval: c.interval,
+          boxLevel: c.boxLevel,
+          nextReviewDate: c.nextReviewDate,
+          lastReviewed: c.lastReviewed || null,
+          updatedAt: c.updatedAt || 0
+        };
+      });
+      const customCards = state.cards.filter(c => !builtinIds.has(c.id) || c._edited);
+      return {
+        updatedAt: Date.now(),
+        dailySchemaV2: true,
+        dailyLimits: getDailyLimits(),
+        device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'pc',
+        progress,
+        customCards
+      };
+    },
+
+    readLocalSettings() {
+      try {
+        const raw = localStorage.getItem(SPEAKING_CONFIG_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        return {
+          apiKey: parsed.apiKey || '',
+          model: parsed.model || 'gemini-3.8-flash',
+          targetLevel: parsed.targetLevel || 'b1',
+          driveClientId: parsed.driveClientId || '',
+          driveFolderName: parsed.driveFolderName || 'IELTS Speaking Voice',
+          updatedAt: parsed.updatedAt || (parsed.apiKey || parsed.driveClientId ? 1 : 0)
+        };
+      } catch (e) {
+        return null;
+      }
+    },
+
+    applyRemoteSettings(remote) {
+      if (!remote || typeof remote !== 'object') return false;
+      const local = this.readLocalSettings();
+      const localAt = (local && local.updatedAt) || 0;
+      const remoteAt = remote.updatedAt || 0;
+      const localHasKey = Boolean(local && (local.apiKey || local.driveClientId));
+      const remoteHasKey = Boolean(remote.apiKey || remote.driveClientId);
+
+      if (!remoteHasKey) return false;
+      if (localHasKey && remoteAt <= localAt) return false;
+
+      const merged = { ...(local || {}), ...remote, updatedAt: remoteAt || Date.now() };
+      try {
+        localStorage.setItem(SPEAKING_CONFIG_KEY, JSON.stringify(merged));
+      } catch (e) {
+        return false;
+      }
+      if (typeof window.reloadSpeakingConfig === 'function') {
+        window.reloadSpeakingConfig();
+      }
+      return true;
+    },
+
+    async pushSettingsToCloud(cfgObj) {
+      if (!this.client || !this.user) return;
+      const settings = cfgObj || this.readLocalSettings();
+      if (!settings || (!settings.apiKey && !settings.driveClientId)) return;
+      try {
+        const payload = { ...settings, updatedAt: settings.updatedAt || Date.now() };
+        await this.upsertRow('settings', payload, payload.updatedAt);
+      } catch (err) {
+        console.warn('Lỗi đồng bộ cài đặt AI:', err);
+      }
+    },
+
+    handleRemoteUpdate(remoteData, { force = false } = {}) {
+      if (!remoteData || !remoteData.updatedAt) return false;
+      if (!force && remoteData.updatedAt <= this.lastRemoteTimestamp) return false;
+      this.lastRemoteTimestamp = Math.max(this.lastRemoteTimestamp, remoteData.updatedAt);
 
       let hasChanges = false;
       const progressMap = remoteData.progress || {};
@@ -4647,22 +4883,42 @@
 
       state.cards.forEach(card => {
         const remoteCardProgress = progressMap[card.id];
-        if (remoteCardProgress && (!card.updatedAt || remoteCardProgress.updatedAt > card.updatedAt)) {
+        if (!remoteCardProgress) return;
+        const remoteU = remoteCardProgress.updatedAt || 0;
+        const localU = card.updatedAt || 0;
+        const shouldTake =
+          remoteU > localU ||
+          (localU === 0 && !card.lastReviewed && !!remoteCardProgress.lastReviewed) ||
+          (force && remoteU >= localU && (
+            remoteCardProgress.nextReviewDate !== card.nextReviewDate ||
+            remoteCardProgress.interval !== card.interval ||
+            remoteCardProgress.boxLevel !== card.boxLevel
+          ));
+        if (shouldTake) {
           card.interval = remoteCardProgress.interval || card.interval;
           card.boxLevel = remoteCardProgress.boxLevel || card.boxLevel;
           card.nextReviewDate = remoteCardProgress.nextReviewDate !== undefined ? remoteCardProgress.nextReviewDate : card.nextReviewDate;
           card.lastReviewed = remoteCardProgress.lastReviewed || card.lastReviewed;
-          card.updatedAt = remoteCardProgress.updatedAt;
+          if (remoteU) card.updatedAt = remoteU;
           hasChanges = true;
         }
       });
 
-      // Also import any custom cards added from other device
-      if (Array.isArray(remoteData.allCards) && remoteData.allCards.length > state.cards.length) {
-        const localIds = new Set(state.cards.map(c => c.id));
-        remoteData.allCards.forEach(rc => {
-          if (!localIds.has(rc.id)) {
+      // Import custom or edited cards from other devices (supports legacy allCards too)
+      const incomingCards = Array.isArray(remoteData.customCards)
+        ? remoteData.customCards
+        : (Array.isArray(remoteData.allCards) ? remoteData.allCards : []);
+      if (incomingCards.length) {
+        const localById = new Map(state.cards.map(c => [c.id, c]));
+        incomingCards.forEach(rc => {
+          if (!rc || !rc.id) return;
+          const local = localById.get(rc.id);
+          if (!local) {
             state.cards.push(rc);
+            localById.set(rc.id, rc);
+            hasChanges = true;
+          } else if (rc._edited && (rc.updatedAt || 0) > (local.updatedAt || 0)) {
+            Object.assign(local, rc);
             hasChanges = true;
           }
         });
@@ -4683,70 +4939,148 @@
         }
         renderManageTable();
         notifyCardsChanged();
-        const deviceName = remoteData.device === 'phone' ? 'Điện thoại' : 'Máy tính';
-        showToast(`Đã tự động đồng bộ tiến độ mới từ ${deviceName}!`);
+        if (!force) {
+          const deviceName = remoteData.device === 'phone' ? 'Điện thoại' : 'Máy tính';
+          showToast(`Đã tự động đồng bộ tiến độ mới từ ${deviceName}!`);
+        }
       }
+      return hasChanges;
     },
 
     pushProgressToCloud(showNotify = false) {
-      if (!this.dbRef || !this.isConnected) return;
-      this.setSyncingState(true, 'Đang lưu...');
+      if (!this.client || !this.user) {
+        if (showNotify) showToast('Vui lòng đăng nhập Supabase trước khi đồng bộ!');
+        return;
+      }
 
-      const progress = {};
-      state.cards.forEach(c => {
-        progress[c.id] = {
-          interval: c.interval,
-          boxLevel: c.boxLevel,
-          nextReviewDate: c.nextReviewDate,
-          lastReviewed: c.lastReviewed || null,
-          updatedAt: c.updatedAt || Date.now()
-        };
-      });
+      const execute = async () => {
+        this.setSyncingState(true, 'Đang lưu...');
+        try {
+          const fcPayload = this.buildFlashcardsPayload();
+          const rows = [{
+            user_id: this.user.id,
+            namespace: 'flashcards',
+            data: fcPayload,
+            updated_at: fcPayload.updatedAt
+          }];
 
-      const payload = {
-        updatedAt: Date.now(),
-        dailySchemaV2: true,
-        dailyLimits: getDailyLimits(),
-        device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'pc',
-        progress: progress,
-        allCards: state.cards
+          if (showNotify) {
+            if (window.todayModule && typeof window.todayModule.getState === 'function') {
+              const planState = window.todayModule.getState();
+              const planAt = planState.updatedAt || Date.now();
+              planState.updatedAt = planAt;
+              rows.push({ user_id: this.user.id, namespace: 'plan', data: planState, updated_at: planAt });
+            }
+            const settings = this.readLocalSettings();
+            if (settings && (settings.apiKey || settings.driveClientId)) {
+              const sAt = settings.updatedAt || Date.now();
+              rows.push({ user_id: this.user.id, namespace: 'settings', data: { ...settings, updatedAt: sAt }, updated_at: sAt });
+            }
+          }
+
+          const { error } = await this.client
+            .from('user_sync')
+            .upsert(rows, { onConflict: 'user_id,namespace' });
+          if (error) throw error;
+
+          this.lastRemoteTimestamp = fcPayload.updatedAt;
+          this.isConnected = true;
+          this.lastSyncTime = Date.now();
+          this.setSyncingState(false, 'Đã đồng bộ');
+          this.updateLastTimeUI();
+          if (showNotify) showToast('Đã đẩy toàn bộ thẻ, lịch học & cài đặt lên Supabase!');
+        } catch (err) {
+          console.warn('Lỗi lưu Supabase:', err);
+          this.setSyncingState(false, 'Lỗi lưu', true);
+          if (showNotify) showToast(friendlySupabaseError(err));
+        }
       };
 
-      this.dbRef.set(payload)
-        .then(() => {
-          this.lastRemoteTimestamp = payload.updatedAt;
-          this.setSyncingState(false, 'Đã đồng bộ');
-          if (showNotify) showToast('Đã đẩy toàn bộ tiến độ lên Cloud thành công!');
-        })
-        .catch(err => {
-          console.warn('Lỗi lưu Firebase:', err);
-          this.setSyncingState(false, 'Lỗi lưu', true);
-          if (showNotify) showToast('Lỗi lưu Firebase: ' + err.message);
-        });
+      clearTimeout(this.pushTimer);
+      if (showNotify) {
+        execute();
+      } else {
+        this.pushTimer = setTimeout(execute, 500);
+      }
+    },
+
+    async pullAll(showNotify = false, { initialAttach = false } = {}) {
+      if (!this.client || !this.user) {
+        if (showNotify) showToast('Vui lòng đăng nhập Supabase trước!');
+        return null;
+      }
+      this.setSyncingState(true, 'Đang tải...');
+      try {
+        const { data, error } = await this.client
+          .from('user_sync')
+          .select('namespace, data, updated_at')
+          .eq('user_id', this.user.id);
+        if (error) throw error;
+
+        const map = {};
+        (data || []).forEach(r => { map[r.namespace] = r.data; });
+
+        // 1. Flashcards
+        const fcRemote = map.flashcards;
+        const lastLocalUpdate = state.cards.reduce((max, c) => Math.max(max, c.updatedAt || 0, c.lastReviewed || 0), 0);
+        if (fcRemote && fcRemote.updatedAt) {
+          this.handleRemoteUpdate(fcRemote, { force: showNotify });
+          if (initialAttach && (lastLocalUpdate > fcRemote.updatedAt || !fcRemote.dailySchemaV2)) {
+            this.pushProgressToCloud(false);
+          }
+        } else if (initialAttach) {
+          this.pushProgressToCloud(false);
+        } else if (showNotify) {
+          showToast('Cloud chưa có dữ liệu. Hãy bấm "Đẩy lên Cloud" để tạo bản lưu đầu tiên!');
+        }
+
+        // 2. Plan (Lịch học)
+        if (window.todayModule) {
+          if (initialAttach && typeof window.todayModule.attachCloud === 'function') {
+            window.todayModule.attachCloud(
+              (planData) => this.upsertRow('plan', planData, planData.updatedAt || Date.now()),
+              map.plan || null
+            );
+          } else if (map.plan && typeof window.todayModule.onCloudData === 'function') {
+            window.todayModule.onCloudData(map.plan);
+          }
+        }
+
+        // 3. AI Settings (Gemini key, model, Drive Client ID) — được bảo vệ bởi RLS
+        if (map.settings) {
+          this.applyRemoteSettings(map.settings);
+        } else if (initialAttach) {
+          this.pushSettingsToCloud();
+        }
+
+        this.isConnected = true;
+        this.lastSyncTime = Date.now();
+        this.setSyncingState(false, 'Đã đồng bộ');
+        this.updateLastTimeUI();
+        if (showNotify && fcRemote && fcRemote.updatedAt) {
+          showToast('Đã tải và áp dụng tiến độ mới nhất từ Supabase!');
+        }
+        return map;
+      } catch (err) {
+        console.warn('Lỗi tải từ Supabase:', err);
+        this.setSyncingState(false, 'Lỗi kết nối', true);
+        if (showNotify || initialAttach) {
+          const msg = friendlySupabaseError(err);
+          this.showAuthMessage(msg);
+          if (showNotify) showToast(msg);
+        }
+        return null;
+      }
     },
 
     pullFromCloud() {
-      if (!this.dbRef) {
-        showToast('Chưa kết nối Firebase!');
-        return;
+      return this.pullAll(true);
+    },
+
+    updateLastTimeUI() {
+      if (el.modalSyncLastTime) {
+        el.modalSyncLastTime.textContent = formatSyncClock(this.lastSyncTime);
       }
-      this.setSyncingState(true, 'Đang tải...');
-      this.dbRef.once('value')
-        .then(snapshot => {
-          const data = snapshot.val();
-          if (data && data.updatedAt) {
-            this.lastRemoteTimestamp = 0; // force accept
-            this.handleRemoteUpdate(data);
-            showToast('Đã tải và áp dụng tiến độ từ Cloud!');
-          } else {
-            showToast('Cloud chưa có dữ liệu. Hãy bấm "Đẩy lên Cloud" để tạo bản lưu đầu tiên!');
-          }
-          this.setSyncingState(false, 'Đã đồng bộ');
-        })
-        .catch(err => {
-          showToast('Lỗi tải từ Firebase: ' + err.message);
-          this.setSyncingState(false, 'Lỗi kết nối', true);
-        });
     },
 
     setSyncingState(isSyncing, labelText, isError = false) {
@@ -4767,81 +5101,55 @@
     },
 
     updateUIStatus() {
-      const hasConfig = !!this.config.firebaseConfig;
+      const hasProject = Boolean(this.project.url && this.project.anonKey);
+      const loggedIn = Boolean(this.user);
+
       if (el.syncStatusLabel) {
-        el.syncStatusLabel.textContent = hasConfig ? (this.isConnected ? 'Đã đồng bộ' : 'Đang kết nối') : 'Đồng bộ';
+        el.syncStatusLabel.textContent = loggedIn
+          ? (this.isConnected ? 'Đã đồng bộ' : 'Đang kết nối')
+          : (hasProject ? 'Đăng nhập' : 'Đồng bộ');
       }
       if (el.modalSyncStatusText) {
-        el.modalSyncStatusText.textContent = hasConfig ? (this.isConnected ? 'Đã kết nối Realtime (Sẵn sàng)' : 'Đang kết nối...') : 'Chưa cấu hình Firebase';
+        el.modalSyncStatusText.textContent = loggedIn
+          ? (this.isConnected ? 'Đã kết nối Supabase (Realtime)' : 'Đang kết nối...')
+          : (hasProject ? 'Đã nối Supabase • Chưa đăng nhập' : 'Chưa điền cấu hình Supabase');
       }
-      if (el.syncUserIdInput) {
-        el.syncUserIdInput.value = this.config.userId || 'thanh_flashcards_2312';
+      this.updateLastTimeUI();
+
+      if (el.syncAccountBar) el.syncAccountBar.style.display = loggedIn ? 'flex' : 'none';
+      if (el.syncAccountEmail) el.syncAccountEmail.textContent = loggedIn ? (this.user.email || this.user.id) : '';
+      if (el.syncAuthForm) el.syncAuthForm.style.display = loggedIn ? 'none' : 'flex';
+
+      if (el.btnForcePush) el.btnForcePush.disabled = !loggedIn;
+      if (el.btnForcePull) el.btnForcePull.disabled = !loggedIn;
+
+      if (el.supabaseUrlInput && document.activeElement !== el.supabaseUrlInput) {
+        el.supabaseUrlInput.value = this.project.url || '';
       }
-      if (el.firebaseConfigInput) {
-        el.firebaseConfigInput.value = this.config.firebaseRaw || (this.config.firebaseConfig ? JSON.stringify(this.config.firebaseConfig, null, 2) : '');
+      if (el.supabaseKeyInput && document.activeElement !== el.supabaseKeyInput) {
+        el.supabaseKeyInput.value = this.project.anonKey || '';
+      }
+      if (el.syncProjectSummary) {
+        el.syncProjectSummary.textContent = this.fromBakedConfig
+          ? 'Đã gắn sẵn Supabase tự kết nối (xem thông tin & hướng dẫn)'
+          : (hasProject ? 'Đang dùng cấu hình Supabase lưu tạm trên máy này' : 'Cấu hình kết nối Supabase (chỉ cần điền 1 lần vào supabase_config.js)');
+      }
+      if (el.syncProjectDetails && !this._projectDetailsTouched) {
+        el.syncProjectDetails.open = !hasProject;
       }
 
-      if (hasConfig && el.syncShareBox && el.syncShareUrlInput) {
-        el.syncShareBox.style.display = 'block';
-
-        let geminiKey = '';
-        let geminiModel = 'gemini-3.8-flash';
-        let targetLevel = 'b1';
-        let driveClientId = '';
-
-        if (window.APP_CONFIG) {
-          geminiKey = window.APP_CONFIG.GEMINI_API_KEY || '';
-          geminiModel = window.APP_CONFIG.GEMINI_MODEL || geminiModel;
-          targetLevel = window.APP_CONFIG.TARGET_LEVEL || targetLevel;
-          if (window.APP_CONFIG.GOOGLE_DRIVE) {
-            driveClientId = window.APP_CONFIG.GOOGLE_DRIVE.CLIENT_ID || '';
-          }
-        }
-        try {
-          const spkRaw = localStorage.getItem(SPEAKING_CONFIG_KEY);
-          if (spkRaw) {
-            const parsed = JSON.parse(spkRaw);
-            if (parsed.apiKey) geminiKey = parsed.apiKey;
-            if (parsed.model) geminiModel = parsed.model;
-            if (parsed.targetLevel) targetLevel = parsed.targetLevel;
-            if (parsed.driveClientId) driveClientId = parsed.driveClientId;
-          }
-        } catch (e) {}
-
-        const rawJson = this.config.firebaseRaw || (this.config.firebaseConfig ? (this.config.firebaseConfig.databaseURL || JSON.stringify(this.config.firebaseConfig)) : '');
-        const payload = {
-          fb: rawJson,
-          uid: this.config.userId || 'thanh_flashcards_2312'
-        };
-        if (geminiKey) payload.gemini = geminiKey;
-        if (geminiModel) payload.model = geminiModel;
-        if (targetLevel) payload.level = targetLevel;
-        if (driveClientId) payload.drive = driveClientId;
-
-        const encodedSetup = encodeURIComponent(btoa(JSON.stringify(payload)));
-        const origin = window.location.origin + window.location.pathname;
-        el.syncShareUrlInput.value = `${origin}#setup=${encodedSetup}`;
-      } else if (el.syncShareBox) {
-        el.syncShareBox.style.display = 'none';
-      }
+      const dot = el.syncStatusDot;
+      const pulse = el.modalSyncPulse;
+      [dot, pulse].forEach(d => {
+        if (!d) return;
+        d.className = d === dot ? 'sync-dot' : 'sync-status-pulse';
+        d.classList.add(loggedIn && this.isConnected ? 'dot-online' : 'dot-offline');
+      });
     }
   };
 
-  // Dán link cài đặt nhanh (#setup=...) vào ô cấu hình: mở lại trang với link đó để cài cả Firebase lẫn API key.
-  // Cần cho app ở Màn hình chính iPhone: bấm link sẽ mở Safari (bộ nhớ riêng), không vào được app.
-  window.applySetupLink = (text) => {
-    const m = String(text || '').match(/[#?&]setup=([^&#\s]+)/);
-    if (!m) return false;
-    try {
-      JSON.parse(atob(decodeURIComponent(m[1])));
-    } catch (e) {
-      showToast('Link cài đặt bị lỗi, hãy sao chép lại từ máy tính.');
-      return true;
-    }
-    history.replaceState(null, '', `${location.pathname}${location.search}#setup=${m[1]}`);
-    location.reload();
-    return true;
-  };
+  window.syncSpeakingSettingsToCloud = (cfg) => syncModule.pushSettingsToCloud(cfg);
+  window.appSync = syncModule;
 
   // --- THEME TOGGLE ---
   function toggleTheme() {
@@ -4963,7 +5271,7 @@
     el.btnRateAgain.addEventListener('click', () => handleRateCard(false));
     el.btnRateGood.addEventListener('click', () => handleRateCard(true));
 
-    // Cloud Sync Modal events
+    // Cloud Sync Modal events (Supabase)
     if (el.btnOpenSync) {
       el.btnOpenSync.addEventListener('click', () => {
         syncModule.updateUIStatus();
@@ -4975,27 +5283,45 @@
         el.modalCloudSync.style.display = 'none';
       });
     }
-    if (el.btnSaveSyncConfig) {
-      el.btnSaveSyncConfig.addEventListener('click', () => {
-        const raw = el.firebaseConfigInput.value.trim();
-        if (window.applySetupLink(raw)) return;
-        const userId = el.syncUserIdInput.value.trim() || 'thanh_flashcards_2312';
-        syncModule.config.userId = userId;
-        syncModule.config.firebaseRaw = raw;
-        const parsed = syncModule.parseFirebaseConfig(raw);
-        if (!parsed) {
-          showToast('Vui lòng nhập đúng JSON firebaseConfig hoặc Database URL!');
+    if (el.syncAuthForm) {
+      el.syncAuthForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = (el.syncEmailInput?.value || '').trim();
+        const password = el.syncPasswordInput?.value || '';
+        if (!email || !password) {
+          syncModule.showAuthMessage('Vui lòng nhập đầy đủ email và mật khẩu.');
           return;
         }
-        syncModule.saveConfig();
-        syncModule.connect();
-        syncModule.updateUIStatus();
-        showToast('Đang kết nối Firebase Realtime Database...');
+        syncModule.signIn(email, password);
       });
     }
-    if (el.btnDisconnectSync) {
-      el.btnDisconnectSync.addEventListener('click', () => {
-        syncModule.disconnect();
+    if (el.btnSyncSignup) {
+      el.btnSyncSignup.addEventListener('click', () => {
+        const email = (el.syncEmailInput?.value || '').trim();
+        const password = el.syncPasswordInput?.value || '';
+        if (!email || password.length < 6) {
+          syncModule.showAuthMessage('Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự để tạo tài khoản.');
+          return;
+        }
+        syncModule.signUp(email, password);
+      });
+    }
+    if (el.btnSyncSignout) {
+      el.btnSyncSignout.addEventListener('click', () => syncModule.signOut());
+    }
+    if (el.syncProjectDetails) {
+      el.syncProjectDetails.addEventListener('toggle', () => {
+        syncModule._projectDetailsTouched = true;
+      });
+    }
+    if (el.btnSaveSupabaseProject) {
+      el.btnSaveSupabaseProject.addEventListener('click', () => {
+        syncModule.saveLocalProject(el.supabaseUrlInput?.value, el.supabaseKeyInput?.value);
+      });
+    }
+    if (el.btnClearSupabaseProject) {
+      el.btnClearSupabaseProject.addEventListener('click', () => {
+        syncModule.clearLocalProject();
       });
     }
     if (el.btnForcePush) {
@@ -5003,18 +5329,6 @@
     }
     if (el.btnForcePull) {
       el.btnForcePull.addEventListener('click', () => syncModule.pullFromCloud());
-    }
-    if (el.btnCopySyncId) {
-      el.btnCopySyncId.addEventListener('click', () => {
-        navigator.clipboard.writeText(el.syncUserIdInput.value);
-        showToast('Đã chép Sync ID');
-      });
-    }
-    if (el.btnCopyShareUrl) {
-      el.btnCopyShareUrl.addEventListener('click', () => {
-        navigator.clipboard.writeText(el.syncShareUrlInput.value);
-        showToast('Đã sao chép link đồng bộ cho điện thoại!');
-      });
     }
 
     el.btnResetFilter.addEventListener('click', () => {
@@ -5114,8 +5428,9 @@
       frontText = `__________: ${vietnamese}`;
     }
 
+    const now = Date.now();
     const newCard = {
-      id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
+      id: 'card-' + now + '-' + Math.random().toString(36).substr(2, 4),
       category: 'collocations',
       english: english,
       ipa: ipa,
@@ -5126,16 +5441,15 @@
       acceptedAnswers: [english],
       interval: 1,
       boxLevel: 1,
-      nextReviewDate: Date.now(),
-      createdDate: Date.now()
+      nextReviewDate: now,
+      createdDate: now,
+      updatedAt: now
     };
 
     state.cards.unshift(newCard);
     saveCardsToStorage(state.cards);
     notifyCardsChanged();
-    if (typeof syncModule !== 'undefined' && syncModule.syncCardsToCloud) {
-      syncModule.syncCardsToCloud(state.cards);
-    }
+    syncModule.pushProgressToCloud();
     showToast(`Đã lưu "${english}" vào Collocations Flashcards!`);
     return true;
   };
@@ -5162,8 +5476,9 @@
       frontText = `__________: ${vietnamese}`;
     }
 
+    const now = Date.now();
     const newCard = {
-      id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
+      id: 'card-' + now + '-' + Math.random().toString(36).substr(2, 4),
       category: 'words',
       english: english,
       ipa: ipa,
@@ -5174,16 +5489,15 @@
       acceptedAnswers: [english],
       interval: 1,
       boxLevel: 1,
-      nextReviewDate: Date.now(),
-      createdDate: Date.now()
+      nextReviewDate: now,
+      createdDate: now,
+      updatedAt: now
     };
 
     state.cards.unshift(newCard);
     saveCardsToStorage(state.cards);
     notifyCardsChanged();
-    if (typeof syncModule !== 'undefined' && syncModule.syncCardsToCloud) {
-      syncModule.syncCardsToCloud(state.cards);
-    }
+    syncModule.pushProgressToCloud();
     showToast(`Đã lưu "${english}" vào Words Flashcards!`);
     return true;
   };

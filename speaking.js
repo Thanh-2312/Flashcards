@@ -464,11 +464,14 @@
     }
   }
 
-  function saveConfig(newConfig) {
-    config = { ...config, ...newConfig };
+  function saveConfig(newConfig, { skipCloud = false } = {}) {
+    config = { ...config, ...newConfig, updatedAt: Date.now() };
     localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
     updateAPIStatusBadge();
     updateDriveAuthStatusUI();
+    if (!skipCloud && typeof window.syncSpeakingSettingsToCloud === 'function') {
+      window.syncSpeakingSettingsToCloud(config);
+    }
   }
 
   function loadState() {
@@ -1963,7 +1966,6 @@ Return ONLY a JSON object:
     const driveInput = document.getElementById('speaking-drive-client-id');
 
     const key = (inputKey.value || '').trim();
-    if (window.applySetupLink && window.applySetupLink(key)) return;
     let model = (selectModel.value || 'gemini-3.8-flash');
     if (model === 'custom') {
       model = (customInput?.value || '').trim() || 'gemini-3.8-flash';
@@ -3061,6 +3063,14 @@ Return ONLY a JSON object:
       voiceStats.dailySpokenSec[today] = (voiceStats.dailySpokenSec[today] || 0) + sec;
       saveVoiceStats();
     }
+  };
+
+  // Bridge for Supabase cloud settings sync
+  window.reloadSpeakingConfig = function () {
+    config = loadConfig();
+    updateAPIStatusBadge();
+    updateDriveAuthStatusUI();
+    GoogleDriveService.initGIS();
   };
 
   // Auto init when DOM ready

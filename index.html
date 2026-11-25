@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=20261120">
+  <link rel="stylesheet" href="style.css?v=20261125">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
 </head>
 
@@ -1272,13 +1272,13 @@
     </div>
   </div>
 
-  <!-- MODAL: FIREBASE REALTIME CLOUD SYNC -->
+  <!-- MODAL: SUPABASE REALTIME CLOUD SYNC -->
   <div id="modal-cloud-sync" class="modal-backdrop" style="display: none;">
     <div class="modal-window">
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Đồng Bộ Đám Mây (Phone ⇄ PC)</h2>
-          <p class="modal-subtitle">Đồng bộ tức thì bằng Google Firebase Realtime Database</p>
+          <p class="modal-subtitle">Tự động kết nối Supabase • Đồng bộ thẻ, lịch học &amp; cài đặt AI theo tài khoản</p>
         </div>
         <button id="btn-close-sync-modal" class="btn-close-modal" aria-label="Đóng">&times;</button>
       </div>
@@ -1289,13 +1289,13 @@
           <div class="sync-status-header">
             <div class="sync-status-indicator">
               <span class="sync-status-pulse dot-offline" id="modal-sync-pulse"></span>
-              <strong id="modal-sync-status-text">Chưa kết nối Firebase</strong>
+              <strong id="modal-sync-status-text">Chưa đăng nhập</strong>
             </div>
             <span class="sync-last-time" id="modal-sync-last-time">Chưa đồng bộ</span>
           </div>
           <div class="sync-actions-row">
             <button type="button" id="btn-force-push" class="btn-sync-action"
-              title="Đẩy toàn bộ thẻ và tiến độ từ máy này lên đám mây">
+              title="Đẩy toàn bộ thẻ, lịch học và cài đặt từ máy này lên đám mây">
               Đẩy lên Cloud
             </button>
             <button type="button" id="btn-force-pull" class="btn-sync-action"
@@ -1305,58 +1305,69 @@
           </div>
         </div>
 
-        <!-- Sync Key Setting -->
-        <div class="form-row">
-          <label for="sync-user-id-input" class="form-label">
-            Mã định danh đồng bộ (Sync ID) *
-            <span class="label-subtext">Cả điện thoại và máy tính phải dùng chung mã này để thấy cùng dữ liệu</span>
-          </label>
-          <div class="input-with-copy">
-            <input type="text" id="sync-user-id-input" class="form-input" placeholder="Ví dụ: thanh_flashcards_2312"
-              value="thanh_flashcards_2312">
-            <button type="button" id="btn-copy-sync-id" class="btn-subtle btn-copy" title="Sao chép">Sao chép</button>
+        <!-- Signed-in Account Bar -->
+        <div class="sync-account-bar" id="sync-account-bar" style="display: none;">
+          <div class="sync-account-info">
+            <span class="label-subtext" style="margin-top: 0;">Đang đồng bộ bằng tài khoản</span>
+            <strong id="sync-account-email"></strong>
           </div>
+          <button type="button" id="btn-sync-signout" class="btn-secondary text-danger">Đăng xuất</button>
         </div>
 
-        <!-- Firebase Config Input -->
-        <div class="form-row">
-          <label for="firebase-config-input" class="form-label">
-            Cấu hình Firebase (JSON hoặc Database URL) *
-            <span class="label-subtext">Dán đường dẫn https://...firebaseio.com, toàn bộ firebaseConfig, hoặc link cài đặt nhanh sao chép từ máy tính (cài luôn cả API key)</span>
-          </label>
-          <textarea id="firebase-config-input" class="form-textarea" rows="4"
-            placeholder='{"databaseURL": "https://your-app-default-rtdb.firebaseio.com", "apiKey": "..."}'></textarea>
-        </div>
+        <!-- Auth Form (Email + Password, saved automatically by browser/Keychain) -->
+        <form id="sync-auth-form" class="sync-auth-form" autocomplete="on">
+          <div class="form-row">
+            <label for="sync-email-input" class="form-label">
+              Email tài khoản *
+              <span class="label-subtext">Đăng nhập 1 lần trên mỗi máy, trình duyệt tự nhớ — không cần dán link DB</span>
+            </label>
+            <input type="email" id="sync-email-input" class="form-input" placeholder="ban@email.com"
+              autocomplete="email" required>
+          </div>
+          <div class="form-row">
+            <label for="sync-password-input" class="form-label">Mật khẩu *</label>
+            <input type="password" id="sync-password-input" class="form-input" placeholder="Tối thiểu 6 ký tự"
+              autocomplete="current-password" minlength="6" required>
+          </div>
+          <div id="sync-auth-error" class="sync-auth-msg" style="display: none;"></div>
+          <div class="sync-auth-actions">
+            <button type="submit" id="btn-sync-signin" class="btn-primary">Đăng nhập &amp; Đồng bộ</button>
+            <button type="button" id="btn-sync-signup" class="btn-secondary">Tạo tài khoản mới</button>
+          </div>
+        </form>
 
-        <!-- One-click Quick Setup Guide -->
-        <details class="sync-guide-details">
-          <summary>Hướng dẫn tạo Firebase miễn phí (chỉ làm 1 lần)</summary>
-          <ol class="sync-guide-steps">
-            <li>Truy cập <a href="https://console.firebase.google.com" target="_blank" rel="noopener">Firebase
-                Console</a> và nhấn <strong>Add project</strong> (miễn phí 100%).</li>
-            <li>Trong menu trái, chọn <strong>Build</strong> <strong>Realtime Database</strong> Bấm <strong>Create
-                Database</strong>.</li>
-            <li>Chọn vị trí (Singapore hoặc US) Chọn <strong>Start in test mode</strong> (quyền read/write: true).
-            </li>
-            <li>Sao chép đường dẫn Database URL (dạng <code>https://&lt;ten-du-an&gt;.firebaseio.com/</code>) dán vào ô
-              cấu hình ở trên và bấm <strong>Lưu & Kết nối</strong>!</li>
-          </ol>
+        <!-- Supabase Connection Details (collapsed automatically once supabase_config.js is filled) -->
+        <details class="sync-guide-details" id="sync-project-details">
+          <summary id="sync-project-summary">Cấu hình kết nối Supabase (gắn sẵn 1 lần trong supabase_config.js)</summary>
+          <div class="sync-project-form">
+            <div class="form-row">
+              <label for="supabase-url-input" class="form-label">
+                Supabase Project URL
+                <span class="label-subtext">Lấy ở Project Settings → API (dạng https://xxxx.supabase.co)</span>
+              </label>
+              <input type="url" id="supabase-url-input" class="form-input"
+                placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off">
+            </div>
+            <div class="form-row">
+              <label for="supabase-key-input" class="form-label">
+                Publishable / Anon Public Key
+                <span class="label-subtext">Khóa công khai an toàn nhờ RLS; nên dán vào file supabase_config.js để mọi máy tự nối</span>
+              </label>
+              <input type="text" id="supabase-key-input" class="form-input"
+                placeholder="eyJhbGciOi... hoặc sb_publishable_..." autocomplete="off">
+            </div>
+            <div class="sync-actions-row">
+              <button type="button" id="btn-save-supabase-project" class="btn-sync-action">Lưu tạm trên máy này</button>
+              <button type="button" id="btn-clear-supabase-project" class="btn-sync-action text-danger">Xóa cấu hình tạm</button>
+            </div>
+            <ol class="sync-guide-steps">
+              <li>Tạo dự án miễn phí tại <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase Dashboard</a> (chọn khu vực Singapore).</li>
+              <li>Vào <strong>SQL Editor</strong>, dán và chạy file <code>supabase/schema.sql</code> trong repo này.</li>
+              <li>Vào <strong>Authentication → Providers → Email</strong>: tắt <em>Confirm email</em> để đăng nhập ngay không cần xác nhận mail.</li>
+              <li>Vào <strong>Project Settings → API</strong>, chép <strong>Project URL</strong> và <strong>Publishable / anon key</strong> dán vào <code>supabase_config.js</code> rồi <code>git push</code> — từ đó vào web ở bất kỳ đâu sẽ tự động kết nối!</li>
+            </ol>
+          </div>
         </details>
-
-        <!-- Generate Instant Link for Phone -->
-        <div class="sync-share-box" id="sync-share-box" style="display: none;">
-          <label class="form-label">Link đồng bộ nhanh cho Điện Thoại:</label>
-          <p class="share-desc">Link có cả Firebase và API key. Mở link bằng Safari hoặc Chrome trên điện thoại; nếu dùng app ở Màn hình chính thì dán link vào ô Cấu hình Firebase ở trên rồi bấm Lưu. Không gửi link này cho người khác.</p>
-          <div class="input-with-copy">
-            <input type="text" id="sync-share-url-input" class="form-input" readonly>
-            <button type="button" id="btn-copy-share-url" class="btn-subtle btn-copy" title="Sao chép link">Sao chép</button>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" id="btn-disconnect-sync" class="btn-secondary text-danger">Ngắt kết nối</button>
-          <button type="button" id="btn-save-sync-config" class="btn-primary">Lưu & Kết nối ngay</button>
-        </div>
       </div>
     </div>
   </div>
@@ -1377,7 +1388,7 @@
         <div class="form-row">
           <label for="speaking-api-key-input" class="form-label">
             Google Gemini API Key *
-            <span class="label-subtext">Lưu trên trình duyệt của máy này. Có thể dán link cài đặt nhanh từ máy tính vào đây để cài cả Firebase.</span>
+            <span class="label-subtext">Lưu trên trình duyệt của máy này và tự động đồng bộ an toàn qua tài khoản Supabase khi đã đăng nhập.</span>
           </label>
           <div class="input-with-copy">
             <input type="password" id="speaking-api-key-input" class="form-input"
@@ -1497,24 +1508,24 @@
   <!-- GOOGLE IDENTITY SERVICES SDK (FOR GOOGLE DRIVE CLOUD VOICE ARCHIVE) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <!-- FIREBASE REALTIME DATABASE COMPAT SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <!-- SUPABASE JS SDK V2 (CLOUD SYNC + AUTH + REALTIME) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- SCRIPTS -->
   <script>
     // Khởi tạo APP_CONFIG rỗng phòng trường hợp config.js được ẩn trong .gitignore
     window.APP_CONFIG = window.APP_CONFIG || {};
   </script>
+  <script src="supabase_config.js?v=20261125"></script>
   <script src="config.js" onerror="/* config.js is private in .gitignore */"></script>
   <script src="cambridge_cards.js?v=20261108"></script>
   <script src="teacher_course.js?v=20261108"></script>
   <script src="teacher_videos.js?v=20261108"></script>
   <script src="course.js?v=20261108"></script>
-  <script src="plan.js?v=20261119"></script>
+  <script src="plan.js?v=20261125"></script>
   <script src="writing.js?v=20261108"></script>
-  <script src="app.js?v=20261120"></script>
-  <script src="speaking.js?v=20261108"></script>
+  <script src="app.js?v=20261125"></script>
+  <script src="speaking.js?v=20261125"></script>
   <script src="roleplay.js?v=20261108"></script>
   <script src="cambridge_data.js?v=20261108"></script>
   <script src="cambridge.js?v=20261108"></script>

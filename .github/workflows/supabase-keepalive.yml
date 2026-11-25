@@ -1,0 +1,37 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Ping nhẹ mỗi 4 ngày để gói Supabase miễn phí không bị tự ngủ đông sau 7 ngày không hoạt động
+    - cron: '0 3 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase Postgres via PostgREST
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            const sandbox = { window: {} };
+            vm.runInNewContext(fs.readFileSync("supabase_config.js", "utf8"), sandbox);
+            const { url, anonKey } = sandbox.window.SUPABASE_CONFIG || {};
+            if (!url || !anonKey) {
+              console.log("Chưa cấu hình supabase_config.js — bỏ qua keep-alive.");
+              process.exit(0);
+            }
+            const base = url.replace(/\/rest\/v1\/?$/i, "").replace(/\/$/, "");
+            Promise.all([
+              fetch(base + "/auth/v1/settings", { headers: { apikey: anonKey } }),
+              fetch(base + "/rest/v1/user_sync?select=namespace&limit=1", { headers: { apikey: anonKey } })
+            ])
+              .then(([authRes, restRes]) => {
+                if (!authRes.ok) throw new Error("Auth HTTP " + authRes.status);
+                if (![200, 401, 403].includes(restRes.status)) throw new Error("REST HTTP " + restRes.status);
+                console.log("Supabase keep-alive OK:", { auth: authRes.status, rest: restRes.status });
+              })
+              .catch(err => { console.error(err); process.exit(1); });
+          '

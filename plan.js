@@ -4,7 +4,7 @@
  * - Lộ trình theo ngày thi: Kiểm tra đầu vào → Nền tảng → Tăng tốc → Thi thử → Tuần thi
  * - Writing và Speaking học từ đầu theo bài học (course.js), mỗi ngày 1 bài, xong mới chuyển sang luyện đề
  * - Trình độ ước tính từng kỹ năng, sổ lỗi sai tự ghi sau mỗi bài Cambridge
- * - Lưu localStorage, đồng bộ Firebase (nhánh users/<id>_plan) khi đã kết nối
+ * - Lưu localStorage, đồng bộ đám mây (Supabase bảng user_sync, namespace 'plan') khi đã đăng nhập
  */
 (function () {
   'use strict';
@@ -468,7 +468,7 @@
   let expanded = null;   // id việc đang mở phần "Cách học"
   let previewDay = null; // ngày đang xem trước trong dải tuần
   let showAllMistakes = false;
-  let cloudRef = null;
+  let cloudPush = null;
   let pushTimer = null;
 
   function load() {
@@ -484,24 +484,24 @@
     pushTimer = setTimeout(pushCloud, 1200);
   }
 
-  // shortcut: ghi đè cả nhánh theo updatedAt (ai lưu sau thắng); đủ cho 1 người dùng lần lượt từng máy
+  // ponytail: ghi đè cả nhánh theo updatedAt (ai lưu sau thắng); đủ cho 1 người dùng lần lượt từng máy
   function pushCloud() {
-    if (!cloudRef) return;
-    cloudRef.set(JSON.parse(JSON.stringify(st))).catch(e => console.warn('Không đồng bộ được lịch học:', e.message));
+    if (!cloudPush) return;
+    Promise.resolve(cloudPush(JSON.parse(JSON.stringify(st))))
+      .catch(e => console.warn('Không đồng bộ được lịch học:', e && e.message));
   }
-  function attachCloud(db, userKey) {
-    if (cloudRef) cloudRef.off();
-    cloudRef = db.ref(`users/${userKey}_plan`);
-    cloudRef.on('value', snap => {
-      const remote = snap.val();
-      if (remote && (remote.updatedAt || 0) > (st.updatedAt || 0)) {
-        st = normalize(remote);
-        persistLocal();
-        refresh();
-      } else if (!remote || (remote.updatedAt || 0) < (st.updatedAt || 0)) {
-        pushCloud();
-      }
-    }, err => console.warn('Lỗi đồng bộ lịch học:', err && err.message));
+  function onCloudData(remote) {
+    if (remote && (remote.updatedAt || 0) > (st.updatedAt || 0)) {
+      st = normalize(remote);
+      persistLocal();
+      refresh();
+    } else if ((!remote || (remote.updatedAt || 0) < (st.updatedAt || 0)) && st.updatedAt > 0) {
+      pushCloud();
+    }
+  }
+  function attachCloud(pushFn, initialRemote) {
+    cloudPush = typeof pushFn === 'function' ? pushFn : null;
+    if (cloudPush && initialRemote !== undefined) onCloudData(initialRemote);
   }
 
   function readEnv() {
@@ -1007,7 +1007,8 @@
   }
 
   window.todayModule = {
-    onActivate, refresh, attachCloud, onTestSubmitted, saveWriting, onSpeakingFeedback,
+    onActivate, refresh, attachCloud, onCloudData, onTestSubmitted, saveWriting, onSpeakingFeedback,
+    getState: () => JSON.parse(JSON.stringify(st)),
     getWritingHistory: () => st.writing.slice(),
     getCourseProgress: skill => ({ ...(st.course[skill] || {}) }),
     completeLesson, reviewLesson,
