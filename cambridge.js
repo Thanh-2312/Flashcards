@@ -379,8 +379,12 @@
               </div>
               <div class="skill-buttons-group">
                 <button type="button" class="btn-cam-action btn-start-listening" 
-                        onclick="window.cambridgeModule.startListeningTest('${test.id}', 0)">
+                        onclick="window.cambridgeModule.startListeningTest('${test.id}', 0, { mode: 'standard' })">
                   <span>${lCompleted ? 'Làm lại' : 'Bắt đầu'}</span>
+                </button>
+                <button type="button" class="btn-cam-review" title="Chế độ thi thật: Audio chạy liên tục không tua, đếm ngược 30:00 + 02:00 kiểm tra"
+                        onclick="window.cambridgeModule.startListeningTest('${test.id}', 0, { mode: 'exam' })">
+                  Thi thật
                 </button>
                 ${lCompleted ? `
                   <button type="button" class="btn-cam-review" title="Xem lại bài làm và dẫn chứng âm thanh"
@@ -464,12 +468,53 @@
     }
   }
 
-  function startListeningTest(testId, partIndex = 0) {
+  function handleListeningExamSubmitted(payload) {
+    if (!payload || !payload.testId) return;
+    const progressKey = `${payload.testId}_listening`;
+    state.progress[progressKey] = {
+      completed: true,
+      score: payload.score,
+      total: payload.total,
+      band: payload.band,
+      date: payload.date,
+      timestamp: Date.now()
+    };
+    saveProgress();
+    if (window.todayModule && typeof window.todayModule.onTestSubmitted === 'function') {
+      window.todayModule.onTestSubmitted({
+        testId: payload.testId,
+        skill: 'listening',
+        score: payload.score,
+        total: payload.total,
+        band: payload.band,
+        wrong: payload.wrong || []
+      });
+    }
+  }
+
+  function startListeningTest(testId, partIndex = 0, options = {}) {
     state.currentTestId = testId;
     state.currentSkill = 'listening';
     state.currentPartIndex = partIndex;
     state.userAnswers = {};
-    
+
+    if (window.engnovateListeningSim) {
+      loadTest(testId).then(test => {
+        window.engnovateListeningSim.open(test, {
+          initialPart: partIndex,
+          mode: options.mode || 'standard',
+          reviewOnly: false,
+          onSubmitted: handleListeningExamSubmitted,
+          onExit: () => renderHub(),
+          onSwitchTest: (nextId, nextMode) => startListeningTest(nextId, 0, { mode: nextMode })
+        });
+      }).catch(err => {
+        showView('test');
+        renderErrorStage(err);
+      });
+      return;
+    }
+
     showView('test');
     renderLoadingStage('Đang tải đề thi Listening...');
     loadTest(testId).then(() => {
@@ -1335,6 +1380,19 @@
     state.currentPartIndex = 0;
 
     loadTest(testId).then(test => {
+      if (skill === 'listening' && window.engnovateListeningSim) {
+        window.engnovateListeningSim.open(test, {
+          initialPart: 0,
+          mode: 'standard',
+          reviewOnly: true,
+          savedAttempt: window.engnovateListeningSim.getSavedAttempt(testId),
+          onSubmitted: handleListeningExamSubmitted,
+          onExit: () => renderHub(),
+          onSwitchTest: (nextId, nextMode) => startListeningTest(nextId, 0, { mode: nextMode })
+        });
+        return;
+      }
+
       let allQuestions = [];
       if (skill === 'listening') {
         const parts = test.listening?.parts || [];

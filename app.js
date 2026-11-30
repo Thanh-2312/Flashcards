@@ -3720,6 +3720,9 @@
     if (categoryKey !== 'cambridge') {
       const cAudio = document.getElementById('cam-audio-element');
       if (cAudio && !cAudio.paused) cAudio.pause();
+      if (window.engnovateListeningSim && window.engnovateListeningSim.isOpen()) {
+        window.engnovateListeningSim.close();
+      }
     }
 
     Object.keys(SECTION_VIEWS).forEach(key => {
