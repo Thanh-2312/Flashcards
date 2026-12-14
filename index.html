@@ -1279,12 +1279,29 @@
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Đồng Bộ Đám Mây (Phone ⇄ PC)</h2>
-          <p class="modal-subtitle">Tự động kết nối Supabase • Đồng bộ thẻ, lịch học &amp; cài đặt AI theo tài khoản</p>
+          <p class="modal-subtitle">Lưu tiến độ giữa các thiết bị</p>
         </div>
         <button id="btn-close-sync-modal" class="btn-close-modal" aria-label="Đóng">&times;</button>
       </div>
 
       <div class="sync-modal-body">
+        <section id="sheets-panel" class="sync-status-card" aria-labelledby="sheets-heading">
+          <strong id="sheets-heading">Google Sheets riêng tư</strong>
+          <p class="label-subtext">Chỉ học trên Flashcards. Web lưu tiến độ, bài làm và lịch ôn thẻ vào Sheet của bạn; không lưu bản ghi âm.</p>
+          <label for="sheets-client" class="form-label">Google OAuth Client ID</label>
+          <input type="text" id="sheets-client" class="form-input" autocomplete="off" placeholder="…apps.googleusercontent.com">
+          <p class="label-subtext">Dùng Client ID của Google Drive nếu đã có. <a href="https://github.com/Thanh-2312/Flashcards/blob/main/GOOGLE_SHEETS_SETUP.md" target="_blank" rel="noopener noreferrer">Hướng dẫn thiết lập</a></p>
+          <p id="sheets-status" role="status">Chưa dùng Google Sheets.</p>
+          <div class="sync-actions-row" style="flex-wrap:wrap">
+            <button id="sheets-connect" type="button" class="btn-sync-action">Kết nối Google</button>
+            <button id="sheets-now" type="button" class="btn-sync-action">Đồng bộ ngay</button>
+            <button id="sheets-apply" type="button" class="btn-sync-action" hidden>Nhận dữ liệu</button>
+            <button id="sheets-backup" type="button" class="btn-sync-action">Sao lưu máy này</button>
+            <button id="sheets-turnoff" type="button" class="btn-sync-action" hidden>Dùng lại Supabase</button>
+          </div>
+          <a id="sheets-link" target="_blank" rel="noopener noreferrer" hidden>Mở Sheet riêng của tôi</a>
+        </section>
+        <div id="legacy-supabase-sync">
         <!-- Live Status Card -->
         <div class="sync-status-card" id="sync-status-card">
           <div class="sync-status-header">
@@ -1369,6 +1386,7 @@
             </ol>
           </div>
         </details>
+        </div>
       </div>
     </div>
   </div>
@@ -1528,7 +1546,8 @@
   <script src="course.js?v=20261214-writing"></script>
   <script src="plan.js?v=20261125"></script>
   <script src="writing.js?v=20261108"></script>
-  <script src="app.js?v=20261130"></script>
+  <script src="app.js?v=20261214-sheets"></script>
+  <script src="sheets_sync.js?v=20261214"></script>
   <script src="speaking.js?v=20261125"></script>
   <script src="roleplay.js?v=20261108"></script>
   <script src="cambridge_data.js?v=20261108"></script>
