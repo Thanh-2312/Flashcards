@@ -5527,7 +5527,7 @@
   const originalInit = init;
   function wrappedInit() {
     originalInit();
-    if (localStorage.getItem('fc_sync_provider_v1') !== 'sheets') syncModule.init();
+    syncModule.init();
   }
 
   if (document.readyState === 'loading') {
