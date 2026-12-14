@@ -60,7 +60,7 @@
       if (!p || !/^[a-f0-9-]{36}$/.test(revision || '') || !['delete','put'].includes(operation)) continue;
       const current = out.get(key);
       if (current?.revision === revision) continue;
-      if ((current?.revision || '') !== (previous || '')) { rejected.add(revision); continue; }
+      if ((current?.revision || '') !== (previous && previous !== '-' ? previous : '')) { rejected.add(revision); continue; }
       const value = operation === 'delete' ? null : chunks.join('');
       if (value !== null) {
         try {
@@ -125,8 +125,8 @@
     return response.status === 204 ? {} : response.json();
   }
   const drive = 'https://www.googleapis.com/drive/v3/files';
-  const range = encodeURIComponent('Sheet1!A1:ZZ');
-  const googleFile = file => 'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(file)+'/values/'+range;
+  let tabRange = '';
+  const workbook = file => 'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(file);
   const q = "trashed = false and mimeType = 'application/vnd.google-apps.spreadsheet' and appProperties has { key='purpose' and value='flashcardsStudyV1' }";
   async function checkFile(file) {
     const fields = '?fields=id,ownedByMe,trashed,appProperties,capabilities(canEdit)';
@@ -144,6 +144,10 @@
     const file = mine.length ? mine[0] : await request(drive+'?fields=id','POST',{name:'Flashcards · Tiến độ học',mimeType:'application/vnd.google-apps.spreadsheet',appProperties:{purpose:'flashcardsStudyV1'}});
     if (!/^[\w-]{16,100}$/.test(file?.id || '')) throw new Error('Google chưa trả về Sheet hợp lệ.');
     await checkFile(file.id);
+    const book = await request(workbook(file.id)+'?fields=sheets(properties(sheetId,title,index))');
+    const tabs = (book.sheets || []).map(x=>x.properties).sort((a,b)=>a.index-b.index);
+    if (tabs.length !== 1 || !tabs[0]?.title) throw new Error('Sheet đồng bộ cần đúng một tab dữ liệu.');
+    tabRange = "'" + tabs[0].title.replace(/'/g,"''") + "'";
     return file.id;
   }
   const backup = () => {
@@ -164,7 +168,7 @@
     running = true;
     try {
       await checkFile(sheet);
-      const url = googleFile(sheet);
+      const endpoint = workbook(sheet)+'/values/'; const url=endpoint+encodeURIComponent(tabRange);
       const r = await request(url);
       const {out:remote} = decode(r.values || []);
       const local = snapshot();
@@ -194,7 +198,7 @@
             chunks.push(value.slice(i,end)); i=end;
           }
           if (chunks.length>80) throw new Error('Một mục quá lớn để đồng bộ. Dữ liệu vẫn lưu trên máy.');
-          upload.push({key,revision,h,row:[key,before?.[0] || '',revision,value === null ? 'delete' : 'put',...chunks]});
+          upload.push({key,revision,h,row:[key,before?.[0] || '-',revision,value === null ? 'delete' : 'put',...chunks]});
         }
       }
       // Keep meaningful work on a second device, but never seed defaults over authoritative data.
@@ -206,7 +210,7 @@
             if(b.length && size+cost>300000) break;
             b.push(upload[i++]); size+=cost;
           }
-          await request(url+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS','POST',{values:b.map(x=>x.row)});
+          await request(endpoint+encodeURIComponent(tabRange+'!A:A')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS','POST',{values:b.map(x=>x.row)});
         }
         if (upload.length) {
           const confirmed=decode((await request(url)).values || []);
