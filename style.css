@@ -11784,17 +11784,23 @@ body.dark-mode .cam-nav-tab.active,
 }
 
 /* Notes for the self-contained Speaking lessons only. */
-.speaking-self-study .lesson-read-first {
+:is(.speaking-self-study, .writing-self-study) .lesson-read-first {
   margin: 0 0 12px;
   color: var(--text-main);
   line-height: 1.5;
 }
-.speaking-self-study .lesson-points > li { overflow-wrap: anywhere; }
-.speaking-self-study .lesson-note {
+:is(.speaking-self-study, .writing-self-study) .lesson-points > li { overflow-wrap: anywhere; }
+:is(.speaking-self-study, .writing-self-study) .lesson-note {
   margin-left: -20px;
   padding: 10px 12px;
   border-radius: 10px;
   list-style: none;
   background: var(--bg-subtle);
 }
-.speaking-self-study .lesson-note-try { border-inline-start: 3px solid currentColor; }
+:is(.speaking-self-study, .writing-self-study) .lesson-note-try { border-inline-start: 3px solid currentColor; }
+
+.course-quick-write { margin-block-start: 14px; display: grid; gap: 6px; min-width: 0; }
+.course-quick-write label { font-weight: 600; }
+.course-quick-write textarea { width: 100%; min-width: 0; box-sizing: border-box; resize: vertical; }
+.course-quick-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font-size: .875rem; }
+.course-quick-meta output { white-space: nowrap; font-variant-numeric: tabular-nums; }

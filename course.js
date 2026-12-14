@@ -890,7 +890,7 @@
   function saveDraft(id, text) {
     const d = loadDrafts();
     d[id] = text;
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); return true; } catch (e) { return false; }
   }
 
   // ---------- Danh sách bài ----------
@@ -1041,9 +1041,17 @@
   }
 
   // Cách học riêng cho từng loại bài: xem chủ động → tự nhớ lại → luyện có chữa → ôn ngắt quãng
-  const hasStandaloneNotes = (skill, lesson) => skill === 'speaking' && /^hs\d{2}$/.test(lesson.id) && !!lesson.video;
+  const hasQuickWriting = (skill, lesson) => skill === 'writing' && /^hw\d{2}$/.test(lesson.id) && !!lesson.video;
+  const hasStandaloneNotes = (skill, lesson) => hasQuickWriting(skill, lesson) ||
+    (skill === 'speaking' && /^hs\d{2}$/.test(lesson.id) && !!lesson.video);
 
   function studySteps(skill, lesson) {
+    if (hasQuickWriting(skill, lesson)) return [
+      'Đọc Ý chính để biết hôm nay tập câu hoặc đoạn nào. Xem ví dụ tiếng Anh và cách ví dụ triển khai ý.',
+      'Viết vào ô Thử ngay. Đọc lại theo yêu cầu cuối đề rồi sửa một chỗ. Ô này không cần AI hay video.',
+      'Khi muốn viết dài hơn, làm phần Luyện tập bên dưới. Video ở cuối bài để xem thêm.',
+      'Bấm Hoàn thành bài học khi đã tự viết và xem lại bài của mình.'
+    ];
     if (hasStandaloneNotes(skill, lesson)) return [
       'Đọc Ý chính: nhận ra dạng câu hỏi, xem cách trả lời rồi đọc to ví dụ tiếng Anh.',
       'Làm mục Thử ngay mà không nhìn ví dụ. Nói lại một lần và sửa đúng chỗ bị khựng hoặc còn thiếu ý.',
@@ -1178,17 +1186,36 @@
       </section>`;
   }
 
-  function renderLessonPoints(lesson, standalone) {
+  const quickDraftKey = id => 'quick:' + id;
+  const quickWords = text => (text.match(/\S+/g) || []).length;
+  function renderQuickWriting(lesson) {
+    const draft = loadDrafts()[quickDraftKey(lesson.id)] || '';
+    const id = 'course-quick-' + lesson.id;
+    return `<div class="course-quick-write">
+      <label for="${id}">Bài viết ngắn của bạn</label>
+      <textarea id="${id}" class="writing-textarea is-short" lang="en" rows="5"
+        data-quick-draft="${lesson.id}" maxlength="12000" spellcheck="false"
+        aria-describedby="${id}-help" placeholder="Write your answer here…">${esc(draft)}</textarea>
+      <div class="course-quick-meta">
+        <span id="${id}-help">Nháp tự lưu trên trình duyệt này. Không cần đăng nhập hay dùng AI.</span>
+        <output data-quick-count for="${id}">${quickWords(draft)} từ</output>
+      </div>
+      <p data-quick-error class="video-error" role="status" hidden>Chưa lưu được. Hãy sao chép bài viết trước khi rời trang.</p>
+    </div>`;
+  }
+  function renderLessonPoints(skill, lesson, standalone) {
+    const quick = hasQuickWriting(skill, lesson);
     const notes = lesson.points.map(x => {
       const label = standalone && /^(Ví dụ|Thử ngay):\s*/.exec(x);
       if (!label) return `<li>${esc(x)}</li>`;
       const kind = label[1] === 'Ví dụ' ? 'example' : 'try';
       return `<li class="lesson-note lesson-note-${kind}"><strong>${esc(label[1])}:</strong> ${esc(x.slice(label[0].length))}</li>`;
     }).join('');
-    return `<section class="ios-card lesson-card${standalone ? ' speaking-self-study' : ''}">
+    return `<section class="ios-card lesson-card${quick ? ' writing-self-study' : standalone ? ' speaking-self-study' : ''}">
       <h4>Ý chính</h4>
-      ${standalone ? '<p class="lesson-read-first">Đọc, xem ví dụ rồi tự nói. Không cần mở video để làm bài.</p>' : ''}
+      ${quick ? '<p class="lesson-read-first">Xem cách làm, đọc ví dụ rồi tự viết. Không cần mở video.</p>' : standalone ? '<p class="lesson-read-first">Đọc, xem ví dụ rồi tự nói. Không cần mở video để làm bài.</p>' : ''}
       <ul class="lesson-points">${notes}</ul>
+      ${quick ? renderQuickWriting(lesson) : ''}
     </section>`;
   }
 
@@ -1214,7 +1241,7 @@
             <ol class="study-steps">${studySteps(skill, lesson).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
           </section>` : ''}
         ${standalone ? '' : renderVideo(skill, lesson)}
-        ${renderLessonPoints(lesson, standalone)}
+        ${renderLessonPoints(skill, lesson, standalone)}
         ${renderExamples(skill, lesson)}
         ${renderPractice(skill, lesson)}
         ${standalone ? renderVideo(skill, lesson) : ''}
@@ -1281,7 +1308,13 @@ Return ONLY a JSON object:
     container.dataset.courseBound = '1';
 
     container.addEventListener('input', e => {
-      if (e.target.dataset.lesson) saveDraft(e.target.dataset.lesson, e.target.value);
+      const input = e.target;
+      if (input.dataset.quickDraft) {
+        const panel = input.closest('.course-quick-write');
+        const ok = saveDraft(quickDraftKey(input.dataset.quickDraft), input.value);
+        panel.querySelector('[data-quick-count]').textContent = quickWords(input.value) + ' từ';
+        panel.querySelector('[data-quick-error]').hidden = ok;
+      } else if (input.dataset.lesson) saveDraft(input.dataset.lesson, input.value);
     });
 
     container.addEventListener('change', e => {

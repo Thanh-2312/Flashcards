@@ -13,12 +13,12 @@ window.TEACHER_COURSE = {
       title: 'Giới thiệu IELTS Writing Task 1',
       goal: 'Biết đề Task 1 trông thế nào, 7 dạng biểu đồ, 4 tiêu chí chấm và bố cục 4 đoạn.',
       points: [
-        'Bài thi Writing dài 60 phút: dành 20 phút cho Task 1 và 40 phút cho Task 2.',
-        'Đề nào cũng có câu "Summarise the information by selecting and reporting the main features, and make comparisons where relevant": chọn và báo cáo những điểm chính, so sánh khi cần, không viết hết mọi con số. Viết ít nhất 150 từ.',
-        '7 dạng đề: Line graph (biểu đồ đường), Pie chart (biểu đồ tròn), Bar chart (biểu đồ cột), Table (bảng số liệu), Process (quy trình do con người tạo ra hoặc quy trình tự nhiên như vòng đời một con vật), Map (bản đồ một khu vực qua các năm) và Mixed charts (kết hợp 2 dạng). Nhớ tên tiếng Anh để dùng ở câu mở bài.',
-        '4 tiêu chí, mỗi tiêu chí chiếm 25%: Task Achievement (báo cáo đúng thông tin quan trọng nhất, không sai số liệu, đủ 150 từ), Coherence and Cohesion (các câu nối với nhau hợp lý, nhóm thông tin hợp lý), Lexical Resource (dùng từ đồng nghĩa thay vì lặp từ, đúng collocation, đúng chính tả, tránh từ không trang trọng), Grammatical Range and Accuracy (kết hợp câu đơn với câu phức, đúng thì, đúng từ loại, đúng dấu câu).',
-        'Task 1 không nêu ý kiến cá nhân: không viết "I think" hay "In my opinion", chỉ báo cáo lại biểu đồ.',
-        'Bố cục 4 đoạn và không có kết luận: Mở bài 1 câu (paraphrase đề) → Tổng quan khoảng 2 câu (2 điểm nổi bật nhất, không đưa số liệu) → Thân bài 1 và Thân bài 2 (mỗi đoạn 2–3 câu, 3–5 số liệu). Khoảng 8–9 câu là đủ 150 từ.'
+        "Trong IELTS Academic Task 1, bạn viết báo cáo ít nhất 150 từ. Nên dành khoảng 20 phút trong 60 phút thi Writing cho phần này. Các bài tập ngắn dưới đây chỉ luyện từng bước, chưa cần viết đủ 150 từ.",
+        "Nhìn đề để biết phải tìm gì. Với biểu đồ đường (line graph), cột (bar chart), tròn (pie chart), bảng (table) hoặc dạng kết hợp (mixed charts), tìm điểm nổi bật và so sánh. Với quy trình (process), lần theo các bước. Với bản đồ (map), tìm vị trí và thay đổi chính.",
+        "Một cách chia bài dễ nhớ: mở bài nói hình cho biết gì; tổng quan nêu điều đáng chú ý nhất; hai đoạn thân bài đưa bằng chứng theo nhóm. Khi đã có tổng quan rõ ràng, bạn không cần lặp lại ý đó ở cuối.",
+        "Ví dụ: Năm 2020, thư viện A cho mượn 800 cuốn sách, B cho mượn 400 cuốn. Mở bài: “The table compares the number of books lent by two libraries in 2020.” Tổng quan: “Overall, Library A lent twice as many books as Library B.”",
+        "Tự rà theo bốn tiêu chí: nêu đúng trọng tâm và số liệu; sắp xếp ý dễ theo dõi; dùng từ đúng nghĩa; viết câu đa dạng, đúng ngữ pháp. Nếu bảng chỉ cho biết số sách, đừng tự giải thích vì sao người đọc thích thư viện A.",
+        "Thử ngay: Biểu đồ cột cho biết số sinh viên ba khoa năm 2023: Luật 600, Kinh tế 900, Toán 300. Viết một câu mở bài và một câu tổng quan bằng tiếng Anh. Câu đầu đã nêu đối tượng và năm chưa? Câu sau đã so sánh thay vì chỉ nhắc lại đề chưa?"
       ],
       examples: [
         { kind: 'note', text: 'Paraphrase là dùng từ đồng nghĩa và cấu trúc khác để viết lại đề mà giữ nguyên nghĩa. Đây là cách viết câu mở bài.' },
@@ -37,14 +37,11 @@ window.TEACHER_COURSE = {
       title: 'Từ vựng và cấu trúc miêu tả xu hướng',
       goal: 'Viết được câu tăng, giảm, dao động, ổn định và tại 1 điểm bằng 3 công thức khác nhau, đúng giới từ khi đưa số liệu.',
       points: [
-        'Bài cực kỳ quan trọng vì dùng cho phần lớn các dạng Task 1 có xu hướng. 5 nhóm: tăng, giảm, dao động, giữ ổn định, tại 1 điểm.',
-        'Chỉ cần học 4 từ tăng (increase, climb, rise, grow) và 4 từ giảm (decrease, decline, drop, fall). Chuẩn bị sẵn V2: rose, grew, dropped (gấp đôi p), fell. Danh từ: increase, climb, rise, growth; decrease, decline, drop, fall.',
-        'Thêm trạng từ mức độ để được điểm cao: rất mạnh dramatically/enormously; mạnh significantly/considerably; nhẹ slightly/minimally; liên tục constantly/continuously; dần dần gradually/steadily. Bỏ -ly thì thành tính từ (gradual, slight...).',
-        'Công thức 1: Time, S + V + adv + number. Công thức 2: Time, there was + a/an + adj + n + in + S + number (dịch là "sự tăng/giảm", tính từ đặt trước danh từ). Công thức 3: Time (The period from... to...) + saw + a/an + adj + n + in + S + number. Ba câu cùng nghĩa nhưng lối hành văn khác nhau, cần xen kẽ.',
-        'Thời gian: from... to... hoặc between... and... (between đi với and, không đi với to). Dùng between cho thời gian để tránh lặp from... to... hai lần trong câu.',
-        'Giới từ đưa số liệu: tăng/giảm dùng from A to B, to B (chỉ điểm đến) hoặc by + số chênh lệch; dao động dùng between A and B; giữ ổn định dùng at. around = about = khoảng.',
-        'Dao động: fluctuate, vary (danh từ fluctuation, variation). Ổn định: remain/stay stable, remain unchanged (danh từ stability, no change), thêm relatively cho hay; ổn định chỉ dùng công thức 1 và 2 (There was a period of stability in...).',
-        'Tại 1 điểm: was/were hoặc stood at. Điểm đầu started at, điểm cuối ended at, cao nhất reached a peak of, thấp nhất hit a low of (hit giữ nguyên ở quá khứ).'
+        "Đọc các mốc từ trái sang phải. Tăng dùng rise hoặc increase; giảm dùng fall hoặc drop; lên xuống nhiều lần dùng fluctuate; không đổi dùng remain stable. Nếu chỉ biết một mốc, dùng stood at để nêu giá trị tại đó.",
+        "Giới từ quyết định người đọc hiểu con số thế nào. “From 50 to 80” là từ 50 lên 80; “by 30” là tăng thêm 30. Với năm, ghép “from… to…” hoặc “between… and…”.",
+        "Ví dụ: Năm 2018 có 50 cửa hàng, năm 2022 có 80. “The number of shops rose from 50 to 80 between 2018 and 2022.” Hai cách khác: “There was a rise of 30 in the number of shops.” Hoặc: “The period from 2018 to 2022 saw an increase in the number of shops from 50 to 80.”",
+        "Đổi động từ thành danh từ thì đổi cả từ bổ nghĩa: “rose slightly” thành “a slight rise”. Không kết luận tăng đều nếu chỉ có số đầu và cuối. Nếu đường lên xuống quanh một mức, dùng “fluctuated between 50 and 60”; nếu nằm ngang, dùng “remained stable at 50”.",
+        "Thử ngay: Số cửa hàng năm 2019, 2020, 2021, 2022 lần lượt là 90, 65, 65, 75. Viết hai câu: dùng “by” để nêu mức giảm ban đầu, rồi mô tả giai đoạn không đổi và mức cuối. Kiểm tra xem bạn có nhầm số cửa hàng còn lại với số đã giảm không."
       ],
       examples: [
         { kind: 'model', text: 'Between 1990 and 1993, the number of X increased gradually from around 2 to about 10.', vi: 'Công thức 1.' },
@@ -67,14 +64,11 @@ window.TEACHER_COURSE = {
       title: 'Cấu trúc so sánh đơn giản',
       goal: 'So sánh số liệu bằng 5 cấu trúc: nối 2 câu, 2 vế trong 1 câu, so sánh nhất, hơn, bằng.',
       points: [
-        'Task 1 được chấm cả việc có so sánh các số liệu với nhau hay không, nên cần 5 cấu trúc: so sánh giữa 2 câu, 2 vế trong 1 câu, so sánh nhất, so sánh hơn, so sánh bằng.',
-        'Hai câu cùng xu hướng: Câu 1. Similarly, / Likewise, câu 2. Thay vì lặp lại năm, dùng in the same year.',
-        'Hai câu trái xu hướng: Câu 1. By contrast, / In contrast, câu 2. Sau các từ nối này luôn có dấu phẩy.',
-        'Hai vế trong 1 câu: Vế 1, while / whereas vế 2. Dấu phẩy đặt trước while/whereas, không đặt dấu phẩy ngay sau nó.',
-        'So sánh nhất: The number of X + be + highest/lowest. Nhiều học viên quên to be trước tính từ.',
-        'So sánh hơn: The number of X + be + higher/lower than + that of Y (dùng that of để không lặp the number of). Thêm mức độ: significantly higher (cao hơn nhiều), slightly higher (cao hơn một chút).',
-        'So sánh bằng: The number of X + be + the same as + that of Y; hoặc The figures for X and Y + be + the same / similar.',
-        'the number of + danh từ đếm được số nhiều (cars, computers); the amount of + danh từ không đếm được (money, water).'
+        "Trước khi so sánh, kiểm tra hai số có cùng đơn vị và cùng đo một thứ không. Dùng “the number of” với thứ đếm được như cars, “the amount of” với thứ không đếm được như water. Cả hai cụm thường đi với động từ số ít.",
+        "Nếu muốn viết hai câu, dùng “Similarly,” khi hai nhóm giống nhau hoặc “By contrast,” khi chúng trái ngược. Nếu gộp vào một câu, đặt “while” hoặc “whereas” giữa hai vế có đủ chủ ngữ và động từ.",
+        "Ví dụ: Năm 2022, lớp A có 30 sinh viên, B có 20, C có 20. “Class A had the most students, whereas classes B and C each had 20.” Từ “each” cho biết mỗi lớp có 20 người, không phải cả hai lớp cộng lại.",
+        "Muốn so hai con số, có thể viết “The figure for A was higher than that for B.” Với hai số bằng nhau, dùng “The figures for B and C were the same.” Dùng “similar” nếu chúng chỉ gần bằng nhau.",
+        "Thử ngay: Năm 2024, số người đi làm bằng xe buýt, tàu và xe đạp lần lượt là 900, 600 và 600. Viết hai câu, một câu so sánh hơn và một câu nói hai nhóm bằng nhau. Đọc lại xem mỗi con số thuộc phương tiện nào."
       ],
       examples: [
         { kind: 'model', text: 'The number of X increased to around 600 in 1990. Similarly, the number of Y rose to about 700 in the same year.' },
@@ -97,13 +91,11 @@ window.TEACHER_COURSE = {
       title: 'Line graph (quá khứ)',
       goal: 'Viết trọn một bài line graph ở thì quá khứ: mở bài paraphrase, tổng quan 2 điểm nổi bật, dàn ý và 2 đoạn thân bài không lặp từ.',
       points: [
-        'Trước khi viết, phân tích đề: biểu đồ nói về cái gì, đơn vị là gì (ví dụ terawatt hours), các đường là gì. Bài mẫu: sản lượng điện ở Pháp theo nguồn (thermal, nuclear, hydroelectric, renewables) 1980–2012.',
-        'Mở bài = paraphrase đề: The graph → The line graph; bỏ chữ below; shows → compares / indicates / illustrates (có s vì chủ ngữ số ít); X production → the production of X / the amount of X produced; between 1980 and 2012 → from 1980 to 2012 hoặc over a period of 32 years.',
-        'Tổng quan (bắt đầu bằng Overall,): với line graph, tìm đường nổi nhất (cao nhất, thấp nhất, dao động nhiều nhất) và xu hướng chung. Nếu các đường có quá nhiều xu hướng khác nhau thì chỉ cần nêu cao nhất và thấp nhất, không đưa số liệu.',
-        'Lỗi hay gặp: viết "Nuclear power was highest". Bài nói về lượng điện sản xuất từ nguồn đó, nên phải viết electricity production from nuclear power was highest.',
-        'Lập dàn ý thân bài trước khi viết: có thể chia theo đường hoặc theo năm. Bài mẫu chia: Body 1 là năm đầu (1980) + điểm nổi bật nhất giai đoạn đầu (năm sau đó nuclear vượt thermal); Body 2 là xu hướng còn lại của từng đường, chọn điểm nổi nhất (đỉnh) chứ không nhất thiết là năm cuối.',
-        'Tránh lặp "lượng điện được sản xuất": đảo số liệu lên đầu câu (about 120 terawatt hours of electricity was produced from...), đổi chủ ngữ (nuclear power stations produced..., renewable energy provided a negligible amount), dùng the figure for X, và xen kẽ 3 cách viết electricity production / the production of electricity / the amount of electricity produced.',
-        'Cụm nên học nguyên khối: In the same year; One year later / two years later; A overtook B as the primary source of electricity; provided a negligible amount; for the rest of the period; over the whole 32-year period; during the last seven years.'
+        "Với biểu đồ đường trong quá khứ, ghi ra đại lượng, đơn vị, tên từng đường và giai đoạn. Mở bài có thể dùng “The line graph compares…” vì bạn đang giới thiệu hình. Khi kể điều đã xảy ra, dùng quá khứ đơn.",
+        "Nhìn toàn bộ đường trước khi chép số: đường nào tăng hoặc giảm, có đổi vị trí dẫn đầu không? Dùng phần tổng quan để nêu bức tranh đó. Thân bài có thể chia theo nhóm đường hoặc theo hai giai đoạn trước và sau một thay đổi lớn.",
+        "Ví dụ: Năm 2010, điện gió đạt 10 GWh, điện than 40 GWh. Năm 2020, hai số này là 50 và 30 GWh. “Overall, wind power overtook coal as the larger source of electricity. Electricity generation from wind rose from 10 to 50 GWh.”",
+        "“Overtook” cho thấy thứ hạng đã đảo ngược; câu sau đưa số để chứng minh. Nếu chỉ có hai năm, bạn biết đến năm cuối vị trí đã đổi, nhưng không biết chính xác năm nào hai đường cắt nhau.",
+        "Thử ngay: Lượt khách đến hai bảo tàng năm 2005 và 2015, tính bằng nghìn lượt: A 80 → 60, B 40 → 90. Viết một câu tổng quan và hai câu chi tiết. Kiểm tra thì quá khứ, đơn vị và tên bảo tàng dẫn đầu ở mỗi mốc."
       ],
       examples: [
         { kind: 'model', text: 'The line graph compares the amount of electricity produced in France over a period of 32 years.', vi: 'Mở bài.' },
@@ -124,14 +116,11 @@ window.TEACHER_COURSE = {
       title: 'Line graph (quá khứ và tương lai)',
       goal: 'Viết bài line graph có cả năm quá khứ và tương lai: tổng quan ở hiện tại đơn, thân bài 1 ở quá khứ, thân bài 2 dùng công thức dự đoán.',
       points: [
-        'Đề mẫu: số người Anh đi lại hằng ngày (commuters) bằng xe hơi, xe buýt, xe lửa từ 1970 đến 2030, có cả năm quá khứ lẫn năm tương lai. travel each day dịch là đi lại hằng ngày, không phải đi du lịch.',
-        'Mở bài: The graph → The line graph; shows → compares; the average number of → figures for; UK commuters travelling each day → daily travel by people in the UK; by car, bus or train → using three different forms of transport; between 1970 and 2030 → over a period of 60 years.',
-        'Tổng quan 2 câu: đường nổi nhất (xe hơi phổ biến nhất) + xu hướng chung (xe hơi, xe lửa tăng; xe buýt giảm). Đề có cả quá khứ và tương lai thì tổng quan nói về cả giai đoạn nên dùng thì hiện tại đơn. by far đặt trước so sánh nhất để nhấn mạnh "hơn hẳn"; Also để nối thêm ý.',
-        'Phương tiện giao thông: means / form / mode of transport. Trong suốt giai đoạn: during / throughout / over the period shown. Người dùng xe hơi: people who use the car = car users.',
-        'Dàn ý chia theo năm để so sánh được các đường với nhau: Body 1 viết giai đoạn quá khứ (năm đầu 1970, rồi xu hướng tới năm 2000), Body 2 viết giai đoạn tương lai (năm 2030) bằng công thức dự đoán.',
-        'Tránh lặp "số người": đưa số liệu lên làm chủ ngữ (around 5 million UK commuters travelled by car), dùng bị động (the bus and train were used by... respectively), đổi cách gọi (people driving to work, commuting rail passengers, train users, bus users), dùng công thức there was a small drop in...',
-        'Công thức dự đoán: S + be + predicted / expected / estimated / projected / likely + to V. The number of + danh từ số nhiều vẫn là chủ ngữ số ít nên dùng is.',
-        'Lưu ý nhỏ: có số cụ thể thì hundred, thousand, million, billion không thêm s (5 million people), không có số mới thêm s (millions of people = hàng triệu người). respectively (lần lượt) đặt cuối câu, sau số liệu. Đi lại bằng: travel / go / commute by + phương tiện; mỗi ngày: every day, each day, per day, on a daily basis (học thuật hơn).'
+        "Tìm ranh giới giữa số đã ghi nhận và số dự báo, thường nằm ở chỗ đường liền chuyển thành đường đứt hoặc có nhãn “projected”. Đừng mặc định mọi mốc trên biểu đồ đều là kết quả thực tế.",
+        "Mở bài nêu đại lượng và khoảng thời gian. Tổng quan chọn xu hướng lớn, nói rõ phần nào chỉ là dự kiến. Thân bài có thể chia thành số đã có và số dự báo để tránh lẫn thì.",
+        "Ví dụ: Số người đi tàu mỗi ngày là 2 triệu năm 2010, 3 triệu năm 2020 và dự báo 5 triệu năm 2030. “The number of daily rail passengers rose from 2 million in 2010 to 3 million in 2020. It is projected to reach 5 million by 2030.”",
+        "“It” chỉ “the number”, nên viết “is projected to reach”. Nếu chủ ngữ là “passenger numbers”, hãy dùng “are expected to reach”. Khi đứng sau một số cụ thể, “million” không thêm s.",
+        "Thử ngay: Lượt khách tàu điện mỗi ngày: 600.000 năm 2015, 750.000 năm 2025, dự báo 1 triệu năm 2035. Viết hai câu tách phần đã ghi nhận và phần dự báo. Kiểm tra xem câu cuối có khiến người đọc tưởng con số đó đã xảy ra không."
       ],
       examples: [
         { kind: 'model', text: 'The line graph compares figures for daily travel by people in the UK using three different forms of transport over a period of 60 years.', vi: 'Mở bài.' },
@@ -154,14 +143,11 @@ window.TEACHER_COURSE = {
       title: 'Pie chart (không có thời gian)',
       goal: 'Viết bài pie chart không có năm: dùng cấu trúc so sánh thay cho từ xu hướng, diễn đạt phần trăm theo nhiều cách, chia thân bài theo phần nổi bật.',
       points: [
-        'Biểu đồ không có năm thì không dùng từ tăng, giảm, dao động, ổn định (bài 2) mà dùng cấu trúc so sánh cao, thấp (bài 3). Đề mẫu: lượng nước dùng cho dân cư (residential), công nghiệp (industry), nông nghiệp (agriculture) ở San Diego, California và trên thế giới.',
-        'Không lặp water usage: dùng water use, water consumption, the amount of water used, the amount of water consumed (+ for + lĩnh vực).',
-        'Một ý 60% có 4 cách viết: (1) the amount of water used for X accounts for / makes up / takes up 60%; (2) bị động: 60% of water is used for X (water không đếm được nên dùng is); (3) đổi số sang chữ: the majority of water is used for X; (4) chủ động: X consumes 60% of the total amount of water used.',
-        'Đổi số liệu sang chữ: trên 60% là phần lớn (the majority of); 50% là một nửa (half); khoảng 30–33% là một phần ba (a third); 25% là một phần tư (a quarter).',
-        'Mở bài: The pie charts → The three pie charts (đếm số biểu đồ); bỏ below; compare → show; ghi thêm "for three different sectors (...)" trong ngoặc; the rest of the world → the world as a whole.',
-        'Tổng quan: biểu đồ tròn chỉ cần nhìn phần lớn nhất, nhỏ nhất của từng hình, không đưa số liệu. Chiếm tỷ lệ cao nhất: account for the highest proportion. Hai ý trái nhau nối bằng By contrast, và đổi cấu trúc câu thứ hai để không lặp.',
-        'Dàn ý: Body 1 viết các phần nổi nhất (cao nhất, thấp nhất: dân cư và nông nghiệp), Body 2 viết phần còn lại, không nổi bật (công nghiệp). Câu nối 2 ý ngược nhau: The opposite trend can be seen when we look at... Mở Body 2: Turning to the remaining sector, we can see that...',
-        'the figures for + 2 nơi trở lên (có s), the figure for + 1 nơi (không s). respectively đặt cuối câu. Chủ ngữ là việc dùng nước hay một lĩnh vực là số ít nên động từ thêm s (accounts, takes, consumes).'
+        "Biểu đồ tròn cho biết mỗi phần chiếm bao nhiêu trong một tổng. Trước hết, hỏi “100% ở đây là gì?”. Nếu hai hình cùng mô tả một thời điểm, bạn chỉ so sánh tỷ trọng giữa các nhóm, không viết “tăng” hay “giảm”.",
+        "Với từng hình, chọn phần lớn nhất và nhỏ nhất. Xem hai hình giống nhau ở đâu, khác nhau ở đâu. Đưa khác biệt lớn vào tổng quan; thân bài có thể nhóm các phần chênh lệch rõ trước, những phần gần nhau sau.",
+        "Ví dụ: Ở A, các hộ gia đình dùng 60% lượng nước; ở B là 25%. “Households account for 60% of water use in A, compared with a quarter in B.” Cũng có thể viết “In A, 60% of the water is used by households.”",
+        "“A quarter” là 25%, “half” là 50%, “a majority” là trên một nửa. Tỷ trọng cao hơn chưa chắc đồng nghĩa với dùng nhiều lít nước hơn, vì tổng lượng nước của hai nơi có thể khác nhau.",
+        "Thử ngay: Hai biểu đồ tròn không ghi năm. Cơ cấu rác theo cách xử lý ở A: tái chế 55%, chôn lấp 30%, đốt 15%; ở B: 25%, 60%, 15%. Viết hai câu: so sánh cách xử lý phổ biến nhất ở mỗi nơi và nêu điểm giống nhau. Bạn đã so đúng tỷ lệ của từng thành phố chưa?"
       ],
       examples: [
         { kind: 'model', text: 'The three pie charts show the amount of water used for three different sectors (the residential sector, industry and agriculture) in San Diego County, California, and the world as a whole.', vi: 'Mở bài.' },
@@ -185,13 +171,11 @@ window.TEACHER_COURSE = {
       title: 'Pie chart (có thời gian)',
       goal: 'Viết bài pie chart qua nhiều năm: từ vựng chi tiêu, 3 cách nói một tỷ lệ, tổng quan lớn nhất/nhỏ nhất, gấp đôi, gấp ba, gấp bốn.',
       points: [
-        'Pie chart có năm: vừa so sánh lớn nhỏ vừa nói được xu hướng. Năm trong quá khứ thì viết thì quá khứ đơn. Đề mẫu: chi tiêu hằng năm của một trường ở Anh năm 1981, 1991, 2001 (insurance = bảo hiểm, teachers\' salaries = lương giáo viên, furniture and equipment = trang thiết bị, resources = tài liệu, other workers\' salaries = lương nhân viên khác).',
-        'Từ vựng chi tiêu: spending, expenditure, the proportion / percentage of spending, the proportion of budget spent (budget = ngân sách). Luôn đi với on, không dùng for: spending on clothes.',
-        'Một ý 3 cách: Spending on insurance accounted for 40% of the school\'s budget. / Around 40% of the school\'s budget was spent on insurance (bị động). / The school spent around 40% of its budget on insurance (chủ động).',
-        'Mở bài: The three pie charts → The pie charts; show → compare (không s vì chủ ngữ số nhiều); spending → expenditure; by a particular UK school → by a school in the UK; in 1981, 1991 and 2001 → in three different years. Không cần đổi hết, đổi khoảng 70% là được.',
-        'Tổng quan: khoản lớn nhất và nhỏ nhất trong cả 3 năm: made up / accounted for / took up the largest proportion (the smallest percentage) of... in all three years. Các khoản có xu hướng mỗi cái một kiểu thì bỏ, tổng quan chỉ ghi điều chung nhất.',
-        'Dàn ý: Body 1 viết các khoản lớn nhất (2 khoản lương), Body 2 viết các khoản còn lại. Khoản nào lúc tăng lúc giảm thì không tả chi tiết, chỉ nói dao động (fluctuated / varied) rồi nêu điểm cao nhất hoặc thấp nhất của nó.',
-        'Gấp nhiều lần: double (gấp đôi), triple (gấp ba), increase fourfold / fivefold / sixfold... + to + số liệu. Cao nhất: was highest (at...) hoặc reached a peak of... (đổi cách để không lặp). Thêm: This figure..., over the 20-year period.'
+        "Khi mỗi hình tròn đại diện cho một năm, hãy đọc theo hai hướng: khoản nào chiếm nhiều nhất trong từng năm và tỷ trọng của cùng một khoản đổi ra sao qua các năm.",
+        "Với ngân sách, có thể chọn chủ ngữ là người chi, khoản chi hoặc phần ngân sách: “The school spent… on books”, “Spending on books accounted for…” hoặc “… of the budget was spent on books”. Chọn cấu trúc giúp người đọc nhận ra ngay bạn đang so sánh gì.",
+        "Ví dụ: Tỷ trọng dành cho sách tăng từ 10% năm 2010 lên 20% năm 2020. “The share of the school budget spent on books doubled from 10% to 20%.” Cùng số liệu đó, có thể viết “It rose by 10 percentage points.”",
+        "Phân biệt “gấp đôi” với “tăng 10 điểm phần trăm”. Đây là hai cách nói về cùng một thay đổi. Không kết luận số tiền mua sách đã gấp đôi nếu không biết ngân sách từng năm. Gấp ba dùng “tripled”, gấp bốn dùng “increased fourfold”.",
+        "Thử ngay: Tỷ trọng ngân sách gia đình năm 2000 và 2020: nhà ở 40% → 45%, đi lại 5% → 15%, các khoản khác 55% → 40%. Viết hai câu: khoản nào đứng đầu mỗi năm và tỷ trọng đi lại tăng gấp mấy lần. Kiểm tra bạn đang tả tỷ trọng, không phải số tiền."
       ],
       examples: [
         { kind: 'model', text: 'The pie charts compare the changes in annual expenditure by a school in the UK in three different years.', vi: 'Mở bài.' },
@@ -213,13 +197,11 @@ window.TEACHER_COURSE = {
       title: 'Table (không có thời gian)',
       goal: 'Viết bài table chỉ có một năm: đọc bảng theo hàng và cột để tìm điểm nổi bật, chọn lọc số liệu, dùng spend the most/the least on.',
       points: [
-        'Bảng chỉ có một năm (hoặc không có năm) thì không có thay đổi theo thời gian, nên không dùng từ xu hướng, chỉ so sánh. Đề mẫu: chi tiêu của người tiêu dùng cho thực phẩm/đồ uống/thuốc lá, quần áo/giày dép, giải trí/giáo dục ở 5 nước năm 2002.',
-        'Mở bài: gives information on → compares (thay cả cụm 3 từ, không giữ lại information on; có s vì chỉ 1 bảng); spending → expenditure; different items → categories hoặc goods and services; từ 5 nước trở xuống thì nêu tên từng nước; giữ năm.',
-        'Tổng quan cho table: nhìn từng hàng rồi từng cột, tìm số lớn nhất, nhỏ nhất. Theo hàng: khoản nào được chi nhiều nhất, ít nhất ở mọi nước. Theo cột: nước nào chiếm nhiều số lớn nhất (Turkey) → chi tiêu của nước đó nhìn chung cao hơn các nước khác.',
-        'Cấu trúc chi tiêu: spend the most (money) on / spend the least (money) on; A spends more than B; expenditure on X was the lowest; the proportion of spending on X was highest in...',
-        'Dàn ý: chia theo nước (nhóm chi nhiều, nhóm chi ít) hoặc theo khoản mục. Bài mẫu chia theo khoản mục: Body 1 là 2 khoản nổi nhất (lớn nhất và nhỏ nhất), Body 2 là khoản còn lại.',
-        'Không đưa hết số liệu: mỗi khoản chỉ chọn số lớn nhất, nhỏ nhất và số nổi bật; các số gần bằng nhau thì gộp (the other countries spent around 6.5% each on average). Cả bài khoảng 8 số liệu là vừa. Làm tròn: 28.91% → nearly 29%, 15.77% → 15.8%.',
-        'Mở Body 2 bằng câu giới thiệu chủ đề: In terms of... (terms luôn có s) hoặc Turning to... Thêm: was slightly lower, at nearly 29%; the lowest proportion was seen in... (bị động); while / whereas để không lặp.'
+        "Với bảng chỉ có một năm, đọc từng hàng để tìm khoản lớn nhất của mỗi nơi. Sau đó đọc xuống một cột để biết nơi nào chiếm tỷ lệ cao nhất cho cùng một khoản. Không có mốc thứ hai để nói tăng hay giảm.",
+        "Mở bài nêu bảng so sánh gì, ở đâu, năm nào và theo đơn vị nào. Tổng quan có thể nêu điểm chung của các hàng. Trong thân bài, nhóm theo khoản mục để so sánh các nơi mà không phải liệt kê từng ô.",
+        "Ví dụ: Năm 2021, tiền thuê nhà chiếm 28,9% thu nhập của các hộ ở A và 18% ở B. “Households in A spent nearly 29% of their income on rent, compared with 18% in B.” “Nearly” cho biết số thật thấp hơn 29% một chút.",
+        "Khi chỉ có tỷ lệ, hãy viết “spent the largest share of their income on…” thay vì khẳng định nơi đó chi nhiều tiền nhất. Hai tỷ lệ giống nhau có thể gộp bằng “both” hoặc “each”.",
+        "Thử ngay: Năm 2022, tỷ lệ thu nhập dành cho nhà ở và đi lại lần lượt là A: 35% và 12%; B: 25% và 12%; C: 20% và 8%. Viết một câu nêu điểm chung của cả ba nơi và một câu so sánh chi phí đi lại. Đã gộp được hai nơi cùng tỷ lệ chưa?"
       ],
       examples: [
         { kind: 'model', text: 'The table compares consumer expenditure on three different categories in Ireland, Italy, Spain, Sweden and Turkey in 2002.', vi: 'Mở bài.' },
@@ -241,13 +223,11 @@ window.TEACHER_COURSE = {
       title: 'Table (có thời gian)',
       goal: 'Viết bài table qua nhiều năm: tổng quan có số lớn nhất và xu hướng chung, chia thân bài theo nhóm nước cùng xu hướng, giảm bớt số liệu bằng by.',
       points: [
-        'Table có năm: vừa chọn số lớn nhất, nhỏ nhất vừa nói xu hướng (tăng, giảm, dao động, ổn định). Đề mẫu: lượng chất thải (triệu tấn) của 6 nước năm 1980, 1990, 2000. Dấu * là không có số liệu (figure not available), không phải số 0.',
-        'Từ vựng chất thải, học theo cụm: waste production = the production of waste = the amount of waste produced = waste output; cut its waste output = cắt giảm lượng chất thải.',
-        'Mở bài: shows → compares (có s vì 1 bảng); giữ nguyên đơn vị (in millions of tonnes); countries → nations; over a twenty-year period → in three different years (1980, 1990 and 2000).',
-        'Tổng quan: nước có số lớn nhất ở mọi năm (the US produced the largest amount of waste in all three years); nước nhỏ nhất mỗi năm một khác thì bỏ. Xu hướng: chỉ Hàn Quốc giảm → Korea was the only country that cut its waste output. Nối 2 câu bằng It is also noticeable that... (cũng đáng chú ý là).',
-        'Dàn ý chia theo nước: Body 1 các nước cùng xu hướng (Mỹ, Nhật, Ba Lan, Bồ Đào Nha cùng tăng), Body 2 các nước nổi bật hoặc khác xu hướng (Ireland tăng hơn 8 lần, Hàn Quốc giảm). Chỉ cần năm đầu và năm cuối, không cần năm giữa.',
-        'Bớt số liệu: thay from 4 to 6.6 bằng số chênh lệch với by: climbed by 2.6 and 3 million tonnes respectively. amounts có s khi nói về 2 nước.',
-        'Đổi cấu trúc giữa các câu: X rose from... to...; Similarly, Japan saw a considerable increase in its waste output; During the same period,...; there was a significant decline in...; rose more than eightfold (gấp 8 lần). Câu mở Body 2: The trends for Ireland and Korea were noticeably different (trends có s vì 2 nước; noticeably = hẳn).'
+        "Với bảng có nhiều năm, đọc ngang từng hàng để tìm xu hướng của một đối tượng, rồi đọc dọc từng năm để tìm đối tượng dẫn đầu. Xem chú thích trước: ô không có dữ liệu không đồng nghĩa với số 0.",
+        "Tổng quan nêu xu hướng chung và ngoại lệ đáng chú ý. Thân bài có thể dành một đoạn cho nhóm cùng tăng, đoạn sau cho nhóm giảm hoặc đổi hướng. Chọn mốc giữa nếu nó giúp chỉ ra một bước ngoặt.",
+        "Ví dụ: Lượng rác của A tăng từ 4 lên 7 triệu tấn trong giai đoạn 2000–2020. B giảm từ 5 xuống 3 triệu tấn. “Between 2000 and 2020, waste output rose by 3 million tonnes in A but fell by 2 million tonnes in B.”",
+        "Sau “by” là mức chênh lệch, không phải số cuối. Nếu thiếu mốc đầu, chỉ so sánh những năm có đủ số và nêu rõ giai đoạn ngắn hơn. Đừng điền số cho năm bị thiếu.",
+        "Thử ngay: Lượt khách tàu điện, đơn vị triệu lượt, năm 2000 / 2010 / 2020: A 10 / 14 / 18; B 8 / 7 / 5; C không có số / 3 / 6. Viết hai câu: so mức thay đổi của A và B bằng “by”, rồi nêu thay đổi của C. Kiểm tra mốc bắt đầu của C."
       ],
       examples: [
         { kind: 'model', text: 'The table compares waste production (in millions of tonnes) in six nations in three different years (1980, 1990 and 2000).', vi: 'Mở bài.' },
@@ -268,13 +248,11 @@ window.TEACHER_COURSE = {
       title: 'Bar chart (không có thời gian)',
       goal: 'Viết bài bar chart một năm: tổng quan bằng cách so sánh khoản mục và so màu cột, chia thân bài theo các cột có cùng kiểu, dùng gấp đôi that of.',
       points: [
-        'Bar chart chỉ có 1 năm thì không nói tăng giảm, chỉ so sánh cao thấp. Đề mẫu: chi tiêu của Pháp và Anh cho 5 loại hàng tiêu dùng (xe hơi, máy tính, sách, nước hoa, máy ảnh) năm 2010, đơn vị bảng Anh (pounds sterling).',
-        'Mở bài: The chart → The bar chart; bỏ below; shows → compares (có s vì 1 biểu đồ); expenditure → the spending of; two countries → nêu tên France and the UK; consumer goods → five categories, kể tên trong ngoặc. the UK, the US, the Philippines có the; France không có the.',
-        'Tổng quan cho bar chart, 2 bước: (1) so sánh các khoản mục với nhau: khoản nào cao nhất, thấp nhất chung cho cả 2 nước (cả hai chi nhiều nhất cho xe hơi); (2) trong từng khoản, so màu cột xem nước nào cao hơn ở đa số khoản (Anh cao hơn ở 3/5 khoản) → nhìn chung Anh chi nhiều hơn. Không tìm ra điểm chung thì bỏ.',
-        'Đổi cách gọi để không lặp: France → the French (người Pháp); the UK → the British, people in the UK. A spends more money on X than B.',
-        'Dàn ý: Body 1 các khoản có cùng kiểu cột (Anh cao hơn Pháp: xe hơi, sách, máy ảnh), Body 2 các khoản ngược lại (Pháp cao hơn: máy tính, nước hoa), mở bằng câu giới thiệu: France spent more money on the remaining goods than the UK.',
-        'Gấp đôi: be double that of... / be over double that of... (hơn gấp đôi). Cao hơn: be (slightly) higher than that of... amounts có s khi nói về tiền của 2 nước; this category thay cho tên khoản vừa nhắc; bị động: Above £380,000 was spent by the French on computers.',
-        'Số xấp xỉ: about, around, some, approximately; above (trên), below (dưới).'
+        "Với biểu đồ cột chỉ có một năm, đọc tên nhóm trên trục ngang, đơn vị trên trục dọc và chú giải màu. So chiều cao các cột cùng màu để tìm mức cao nhất của từng nơi. Sau đó so hai cột đứng cạnh nhau để biết nơi nào cao hơn ở mỗi khoản.",
+        "Tổng quan nêu điểm chung hoặc khác biệt lớn nhất. Trong thân bài, nhóm các khoản mà A chi nhiều hơn B rồi chuyển sang các khoản ngược lại. A dẫn đầu ở nhiều khoản hơn chưa đủ để khẳng định tổng chi của A lớn hơn.",
+        "Ví dụ: Năm 2020, A chi 8 triệu đô la cho công viên, B chi 4 triệu. “In 2020, spending on parks in A was double that in B, at $8 million and $4 million respectively.”",
+        "“That” thay cho “spending on parks”. “Respectively” nghĩa là lần lượt, nên thứ tự số liệu phải khớp với thứ tự hai nơi. Nếu số thứ nhất chỉ xấp xỉ gấp đôi, dùng “almost double” hoặc “just over double” tùy hướng chênh lệch.",
+        "Thử ngay: Chi ngân sách năm 2021, đơn vị triệu đô la, theo thứ tự thành phố A / B: đường sá 18 / 9, trường học 12 / 10, thư viện 3 / 6. Viết hai câu, gộp hai khoản A chi nhiều hơn và so sánh khoản còn lại bằng “double”. Kiểm tra tên nơi đứng trước “double”."
       ],
       examples: [
         { kind: 'model', text: 'The bar chart compares the spending of France and the UK on five categories (cars, computers, books, perfumes and cameras) in 2010.', vi: 'Mở bài.' },
@@ -296,13 +274,11 @@ window.TEACHER_COURSE = {
       title: 'Bar chart (có thời gian)',
       goal: 'Viết bài bar chart qua nhiều năm: tổng quan có cột dẫn đầu và xu hướng nổi bật nhất, nhóm cột lớn và cột nhỏ, dùng các cụm doanh số, vượt qua, dẫn đầu.',
       points: [
-        'Bar chart có năm thì nói được tăng, giảm, dao động, ổn định. Đề mẫu: doanh số toàn cầu (triệu chiếc) của 5 thương hiệu điện thoại lớn nhất (Samsung, Apple, Nokia, LG, ZTE) năm 2009, 2011, 2013. Đọc kỹ đơn vị trên trục (units sold, millions).',
-        'Mở bài: The chart → The bar chart; shows → compares; the global sales of → the number of mobile phones sold worldwide; the top five brands → the five most popular brands; between 2009 and 2013 → over a period of four years hoặc in the years 2009, 2011 and 2013.',
-        'Tổng quan: cột dẫn đầu và việc đổi ngôi (Nokia sold the most mobile phones between 2009 and 2011, but Samsung became the best-selling brand in 2013) + xu hướng nổi bật nhất do mình chọn (Samsung and Apple saw the biggest rises in sales). Xu hướng mỗi cột một kiểu thì chọn điều nổi bật nhất, không có quy định cứng.',
-        'Dàn ý: nhóm các cột có hình dáng giống nhau: Body 1 hai thương hiệu lớn (Nokia, Samsung), Body 2 ba thương hiệu nhỏ. Mỗi đoạn bắt đầu bằng năm đầu tiên, rồi xu hướng qua các năm và điểm nổi bật (vượt qua, dẫn đầu).',
-        'Cụm hay: which was almost double the number of handsets sold by... (gần gấp đôi); Over the following four years (trong 4 năm sau đó); sales figures (doanh số); fell by approximately 200 million units; saw a rise in its sales by a similar amount (tăng một lượng tương tự); became the market leader with the figure reaching... (with the figure + V-ing).',
-        'Từ thay thế: mobile phone = handset; brand = vendor; vượt qua: overtake / surpass / exceed. Mở Body 2: Turning to the other three mobile phone brands, we can see that...',
-        'Kết Body 2 gọn bằng 3 xu hướng trong 1 câu: Apple\'s sales figures rose to..., while LG saw a decline in its sales and the figures for ZTE grew only slightly.'
+        "Với biểu đồ cột qua nhiều năm, tìm cột cao nhất ở mốc đầu và mốc cuối. Sau đó theo dõi từng nhóm để thấy nhóm nào tăng nhiều nhất, nhóm nào giảm hoặc gần như không đổi.",
+        "Nếu vị trí dẫn đầu thay đổi, đưa việc đổi ngôi vào tổng quan. Dành một đoạn thân bài cho hai nhóm cạnh tranh vị trí này, rồi so sánh các nhóm còn lại. Nhìn kỹ trục: “units sold” là số sản phẩm bán ra, không phải số tiền thu được.",
+        "Ví dụ: Năm 2015, A bán 8 triệu điện thoại, B bán 5 triệu. Năm 2020, A bán 6 triệu, B bán 9 triệu. “By 2020, B had overtaken A, selling 9 million phones compared with A’s 6 million.”",
+        "“By 2020” cho biết đến mốc đó B đã vượt A, không khẳng định thời điểm chính xác. Nếu so mức thay đổi, lấy số cuối trừ số đầu: doanh số tính theo số máy của B tăng 4 triệu chiếc, không phải 9 triệu.",
+        "Thử ngay: Lượt khách ba công viên năm 2010 / 2015 / 2020, đơn vị triệu lượt: X 7 / 6 / 5, Y 4 / 5 / 8, Z 2 / 2 / 2. Viết một câu tổng quan và hai câu chi tiết. Kiểm tra bạn đã chỉ ra việc đổi ngôi, có số chứng minh và không bỏ quên Z."
       ],
       examples: [
         { kind: 'model', text: 'The bar chart compares the number of mobile phones sold worldwide by the five most popular brands in the years 2009, 2011 and 2013.', vi: 'Mở bài.' },
@@ -323,13 +299,11 @@ window.TEACHER_COURSE = {
       title: 'Mixed charts (biểu đồ tròn và bảng)',
       goal: 'Viết bài kết hợp 2 biểu đồ: mỗi biểu đồ một đoạn thân bài, đúng thì cho từng biểu đồ, nói nguyên nhân bằng nhiều cấu trúc.',
       points: [
-        'Mixed charts kết hợp 2 biểu đồ. Bài mẫu: biểu đồ tròn (các nguyên nhân chính khiến đất nông nghiệp kém năng suất) và bảng (các nguyên nhân đó ảnh hưởng thế nào tới Bắc Mỹ, châu Âu, châu Đại Dương trong những năm 1990). Biểu đồ không có năm → hiện tại đơn; bảng có năm → quá khứ đơn.',
-        'Từ vựng: land degradation (sự thoái hoá đất), unproductive land (đất kém năng suất), degraded land (đất bị thoái hoá); over-grazing (chăn thả quá mức), deforestation (phá rừng), over-cultivation (trồng trọt quá mức).',
-        'Nói nguyên nhân: The main reason for X is... / The cause of X is... (reason đi với for, cause đi với of); X is caused by...; X is degraded because of / due to + danh từ (because + mệnh đề có S + V). Động từ "gây ra": cause / lead to / result in. "Chính": main, major, primary.',
-        'Mở bài 2 vế nối bằng while: The pie chart indicates..., while the table illustrates...; reasons → causes; agricultural land → farmland; becomes less productive → becomes degraded; these causes → these factors; three regions → kể tên.',
-        'Tổng quan: mỗi biểu đồ một ý. Biểu đồ tròn: phần lớn nhất (the primary cause of land degradation is over-grazing). Bảng có cột tổng thì chỉ cần nhìn cột tổng (Europe had a higher proportion of unproductive land than the other two regions).',
-        'Dàn ý mixed charts: Body 1 viết biểu đồ 1, Body 2 viết biểu đồ 2. Bảng có cột tổng thì nói số tổng trước, rồi nguyên nhân chính của từng khu vực.',
-        'Mỗi câu một cấu trúc: 35% of land is degraded because of...; Deforestation causes...; the proportion of degraded land due to... is slightly lower; Other causes account for only 7%; accounted for a very small proportion (đổi small → large khi cần); the majority of land in this region was degraded due to...'
+        "Khi đề có biểu đồ tròn và bảng, hãy hỏi từng hình đang chia cái gì cho cái gì. Một hình có thể cho biết tỷ trọng của từng nguyên nhân trong tổng số vụ, còn bảng cho biết tỷ lệ khu vực chịu ảnh hưởng. Hai loại phần trăm này không cộng được với nhau.",
+        "Mở bài có thể nối hai vế bằng “while”. Tổng quan nêu một điểm nổi bật của mỗi hình. Dành một đoạn thân bài cho từng hình; nếu bảng có cột tổng, so cột đó trước rồi mới chọn chi tiết. Chọn thì dựa vào mốc thời gian riêng của từng hình.",
+        "Ví dụ: Biểu đồ không ghi năm: phá rừng gây ra 40% số vụ sạt lở. Bảng năm 2015: vùng A có 12% diện tích bị sạt lở, vùng B có 5%. “Deforestation accounts for 40% of landslides. In 2015, landslides affected 12% of the land in A, compared with 5% in B.”",
+        "“The main cause of…” là nguyên nhân chính của một hiện tượng; “because of” đi với cụm danh từ. Chỉ nêu nguyên nhân khi đề đã cho. Đừng gán tỷ lệ của toàn bộ biểu đồ cho riêng một vùng.",
+        "Thử ngay: Biểu đồ không ghi năm: nguyên nhân các chuyến bay bị hủy ở một hãng gồm thời tiết 60%, kỹ thuật 25%, lý do khác 15%. Bảng năm 2024: tỷ lệ chuyến bị hủy tại sân bay A là 8%, B là 3%. Viết hai câu, mỗi hình một ý. Kiểm tra 60% là tỷ lệ trong nhóm chuyến nào."
       ],
       examples: [
         { kind: 'model', text: 'The pie chart indicates the major causes of farmland degradation, while the table illustrates how these factors affected North America, Europe and Oceania during the 1990s.', vi: 'Mở bài.' },
@@ -351,13 +325,11 @@ window.TEACHER_COURSE = {
       title: 'Mixed charts (biểu đồ đường và bảng)',
       goal: 'Viết bài kết hợp biểu đồ đường và bảng nhiều cột khác chủ đề: chọn đúng ý cho tổng quan, dùng phân số, "gấp ... lần" và câu giải thích nối 2 dữ liệu.',
       points: [
-        'Đề mẫu: lượng nước dùng toàn cầu theo lĩnh vực 1900–2000 (biểu đồ đường: nông nghiệp, công nghiệp, sinh hoạt, đơn vị km³) và việc tiêu thụ nước ở Brazil và CHDC Congo năm 2000 (bảng: dân số, đất được tưới tiêu, lượng nước dùng mỗi người).',
-        'Ôn từ vựng nước (bài 6): water use / usage / consumption for..., the amount of water used / consumed for... Lĩnh vực: agriculture, the agricultural sector; industry, the industrial sector; the residential sector, homes, households. Đổi sang tính từ: industrial water consumption, domestic water consumption.',
-        'Mở bài: The graph and the table → The charts; give information about → compare; water use worldwide → the amount of water used for agriculture, industry and homes around the world; two different countries → kể tên 2 nước.',
-        'Tổng quan: mỗi biểu đồ 1 ý. Biểu đồ đường có năm: xu hướng chung (cả 3 lĩnh vực đều tăng → global water consumption rose significantly) + đường cao nhất (agriculture accounted for the largest proportion of water used). Bảng có các cột khác chủ đề (dân số, đất, nước) thì không so theo hàng, cột được; chỉ dùng cột chính của đề là lượng nước mỗi người.',
-        'Dàn ý: Body 1 biểu đồ đường (năm đầu 1900, rồi xu hướng tới 2000); Body 2 bảng (dân số, đất tưới tiêu, nước mỗi người).',
-        'Phân số và so sánh: were around one fifth of that amount (bằng 1/5 con số đó); A has + số lần + more + danh từ + than B: Brazil had 265 times more irrigated land than the Congo (times = lần); was significantly higher than that in...; dùng reach + số liệu thay cho từ tăng.',
-        'Câu nối 2 dữ liệu trong bảng: ..., and this could be explained by the fact that... populations có s khi nói về dân số 2 nước.'
+        "Với biểu đồ đường và bảng, xác định điểm chung trước. Chẳng hạn, cả hai hình đều nói về nước, nhưng đường biểu diễn tổng lượng nước qua các năm, còn bảng so sánh lượng dùng trên mỗi người tại một thời điểm.",
+        "Ở phần tổng quan, chọn một xu hướng nổi bật từ biểu đồ và một so sánh sát chủ đề từ bảng. Thân bài đầu mô tả các đường; thân bài sau so từng cột có cùng đơn vị. Không đem số dân so trực tiếp với số mét khối.",
+        "Ví dụ: Nước dùng cho nông nghiệp tăng từ 6 lên 9 km³ trong giai đoạn 2000–2020. Năm 2020, A dùng 300 m³/người, B dùng 100 m³/người. “Agricultural water use rose by 3 km³ over the period. In 2020, water use per person in A was three times that in B.”",
+        "Cùng một tỷ lệ, có thể đảo chiều: “The figure for B was one third of that for A.” Nếu bảng còn cho biết dân số, bạn có thể so sánh thêm nhưng không tự kết luận dân số là nguyên nhân của khác biệt.",
+        "Thử ngay: Điện dùng trong công nghiệp cả nước tăng từ 40 lên 65 TWh từ 2000 đến 2020. Năm 2020, mức tiêu thụ điện bình quân ở A là 4.000 kWh/người, B là 2.000 kWh/người. Viết một câu về mức tăng và một câu so sánh theo bội số. Kiểm tra đơn vị của từng câu."
       ],
       examples: [
         { kind: 'model', text: 'The charts compare the amount of water used for agriculture, industry and homes around the world and water use in Brazil and the Democratic Republic of Congo.', vi: 'Mở bài.' },
@@ -378,14 +350,11 @@ window.TEACHER_COURSE = {
       title: 'Process (quy trình do con người tạo ra)',
       goal: 'Viết bài quy trình bằng dàn mẫu có sẵn: mở bài, tổng quan đếm số bước, 2 thân bài theo giai đoạn, câu bị động ở hiện tại đơn.',
       points: [
-        'Process (man-made): quy trình do con người làm, thường là sản xuất hoặc tái chế một sản phẩm. Đề mẫu: 3 giai đoạn tái chế chai thuỷ tinh. Quy trình viết ở hiện tại đơn và dùng rất nhiều câu bị động (be + V3).',
-        'Dàn mẫu nên học thuộc (tiết kiệm thời gian, ý nào ra ý đó): Mở bài: The diagram illustrates the process of + danh từ / V-ing. Tổng quan: Overall, there are + số + main stages (steps) in this process, beginning with... and ending with... (sau of, with là danh từ hoặc V-ing).',
-        'Body 1: In the first stage of the process,... After that,... Next,... Body 2: In the next stage of the process,... Following this,... Then,...',
-        'Tổng quan: đếm số bước hoặc giai đoạn, xem bước đầu và bước cuối: the collection of waste glass bottles (việc thu gom chai cũ), the delivery of new bottles (việc phân phối chai mới).',
-        'Chia thân bài linh hoạt: Body 1 viết giai đoạn 1, Body 2 viết các giai đoạn còn lại (hoặc Body 1 giai đoạn 1–2, Body 2 giai đoạn 3).',
-        'Mẹo: bước nào là rửa, làm sạch thì thêm "to remove any impurities" (để loại bỏ tạp chất) cho câu dài và hay hơn. Thông tin chi tiết trong hình đưa vào ngoặc: (between 600 and 800 degrees).',
-        'Động từ bị động hay dùng: are collected at a collection point; are transported / delivered to; undergo further processing (trải qua các bước xử lý tiếp theo); are washed with high-pressure water; are sorted by colour into...; are crushed into pieces; are heated at a high temperature in a furnace; is mixed with; is moulded into; are filled with; are packaged; ready for sale. Nối nơi chốn bằng where.',
-        'glass bottle đứng trước danh từ khác thì như tính từ, không thêm s (glass bottle recycling); nói chung về chai thì có s (recycling glass bottles). molten glass = thuỷ tinh nóng chảy.'
+        "Lần theo mũi tên của quy trình sản xuất. Ghi nguyên liệu đầu vào, sản phẩm cuối và các bước biến đổi ở giữa. Nếu sơ đồ chia sẵn thành giai đoạn lớn, có thể dùng cách chia đó để tóm tắt rồi mô tả chi tiết.",
+        "Mở bài có thể dùng “The diagram shows how…”. Tổng quan nêu điểm đầu và cuối. Trong thân bài, nhóm các bước chuẩn bị nguyên liệu rồi chuyển sang khâu chế biến hoặc đóng gói. Không thêm máy móc, nhiệt độ hay mục đích mà sơ đồ không nêu.",
+        "Ví dụ: Chai thủy tinh cũ được thu gom, rửa rồi nghiền. “First, used glass bottles are collected and washed. They are then crushed into small pieces.” “They” chỉ những chiếc chai, giúp câu sau nối tự nhiên với câu trước.",
+        "Khi vật liệu được xử lý, dùng bị động hiện tại: “is/are + phân từ quá khứ”. So sánh “the bottles are washed” với “the glass is heated”. Nếu không biết ai làm, không cần tự thêm “workers”.",
+        "Thử ngay: Quy trình làm nước táo có bốn bước: rửa táo → ép lấy nước → lọc nước táo → đóng chai. Viết một câu tổng quan và hai câu mô tả các bước bằng tiếng Anh. Kiểm tra thứ tự, rồi rà xem “apples” và “juice” đã đi với đúng “are/is” chưa."
       ],
       examples: [
         { kind: 'model', text: 'The diagram illustrates the process of recycling glass bottles.', vi: 'Mở bài.' },
@@ -406,13 +375,11 @@ window.TEACHER_COURSE = {
       title: 'Process (quy trình tự nhiên, vòng đời)',
       goal: 'Viết bài vòng đời một con vật bằng dàn mẫu: tổng quan có số giai đoạn và tổng thời gian, thân bài dùng cụm sinh học và mốc thời gian.',
       points: [
-        'Process (natural): thường là vòng đời của một con vật hoặc một quá trình trong tự nhiên. Đề mẫu: vòng đời của con ong mật (honey bee). Viết ở hiện tại đơn.',
-        'Dàn mẫu: Mở bài: The diagram illustrates different stages in the life of + con vật. Tổng quan: Overall, there are + số + main stages in the development of + con vật, from... to... Body 1: In the first stage of the life cycle,... After that,... Next,... Body 2: In the next stage of the life cycle,... Following this,... Then,... and the life cycle starts again (vòng đời lặp lại nên kết bằng câu này).',
-        'Tổng quan: đếm số giai đoạn. Con vật đẻ trứng thì viết from egg to mature adult insect (đổi honey bee thành insect để không lặp). Hình có ghi tổng thời gian thì thêm vào tổng quan: the complete life cycle lasts / takes between 34 and 36 days (last, take + thời gian = kéo dài).',
-        'Chia thân bài theo số giai đoạn: 6 giai đoạn chia 3–3; 5 giai đoạn chia 2–3 hoặc 3–2.',
-        'Cụm vòng đời: the female honey bee lays one or two eggs (đẻ trứng); each egg hatches into a nymph (nở thành); experiences some physical changes (trải qua một số thay đổi về hình thể, cụm band 7+); grows quickly in size; sheds its skin = moults (lột da); takes place (diễn ra); develops into (phát triển thành); reaches full maturity (trưởng thành hoàn toàn).',
-        'Mốc thời gian không lặp: ... days later (two days later), between nine and ten days later, and again another nine days later, in the following four days. Số lần: once, twice, three times, four times...',
-        'Chủ ngữ số ít thì động từ thêm s/es: each egg hatches, the nymph develops, the life cycle lasts.'
+        "Đọc sơ đồ vòng đời theo mũi tên cho đến khi quay về điểm xuất phát. Phân biệt các dạng sống với hành động chuyển tiếp: “egg” là trứng, “hatches” là nở. Không đếm lại bước đầu khi vòng lặp khép kín.",
+        "Tổng quan nêu các giai đoạn chính, điểm đầu và lúc chu kỳ lặp lại. Chỉ nêu tổng thời gian nếu sơ đồ cho đủ thông tin. Đừng lấy thời gian từ trứng đến con trưởng thành làm thời gian của cả vòng đời nếu còn giai đoạn sinh sản.",
+        "Ví dụ: Sơ đồ bướm có trứng → sâu → nhộng → bướm trưởng thành → đẻ trứng. “Each egg hatches into a caterpillar, which later develops into a pupa. An adult butterfly then emerges, and the cycle repeats when females lay eggs.”",
+        "Quá trình tự nhiên thường dùng hiện tại đơn chủ động. “Each egg hatches” có chủ ngữ số ít, còn “the eggs hatch” là số nhiều. Nếu đề cho mốc thời gian, dùng “three days later” để tính từ sự kiện vừa nêu.",
+        "Thử ngay: Sơ đồ vòng đời ếch: trứng → nòng nọc → ếch con → ếch trưởng thành → ếch cái đẻ trứng. Viết ba câu bằng tiếng Anh, dùng “tadpole” cho nòng nọc và “froglet” cho ếch con. Kiểm tra có đủ các giai đoạn, có quay về trứng và không tự thêm thời gian."
       ],
       examples: [
         { kind: 'model', text: 'The diagram illustrates different stages in the life of a honey bee.', vi: 'Mở bài.' },
@@ -433,14 +400,11 @@ window.TEACHER_COURSE = {
       title: 'Từ vựng và cấu trúc cho Map',
       goal: 'Nắm 5 nhóm cấu trúc tả bản đồ: dân số, tuyến đường, vị trí, chiều dài và 6 kiểu thay đổi (giữ nguyên, mở rộng, thu hẹp, phá bỏ thay thế, di chuyển, xây mới).',
       points: [
-        'Bài nền cho 2 bài Map tiếp theo, nên chép riêng vào vở để ôn trước khi thi. 5 nhóm: dân số, tuyến đường, vị trí, chiều dài, các thay đổi cụ thể.',
-        'Dân số: The population of Lakeside is 60,000. / Lakeside has a population of 60,000 (dùng a, không dùng the). / Lakeside has 60,000 inhabitants (inhabitants = people).',
-        'Tuyến đường: The main road runs through / passes through / goes through Lakeside from north to south; hoặc The main road crosses Lakeside (cross không đi với through).',
-        'Vị trí: north, south, east, west; northwest, northeast, southeast, southwest (tiếng Việt nói "tây bắc" nhưng tiếng Anh viết northwest); in the middle of / in the central part of. Động từ: is located / is situated / is / lies in the north of the town.',
-        'Chiều dài: Lakeside\'s total length is around 250 km. / Lakeside has a length of around 250 km (length là danh từ). / Lakeside is around 250 km long (long là tính từ).',
-        'Giữ nguyên: remained unchanged / still existed. Mở rộng: was extended / expanded / widened, became bigger; kéo dài: was lengthened. Thu hẹp: was narrowed, became smaller; rút ngắn: was shortened. Thêm mức độ slightly hoặc significantly (was significantly extended) để ghi điểm.',
-        'Phá bỏ và thay thế. Lấy cái cũ làm chủ ngữ: The industrial zone was demolished (destroyed, knocked down) and replaced by / to make way for a new car park; rừng, cây thì dùng was cleared / cut down / chopped down. Lấy cái mới làm chủ ngữ: A new car park was built to replace / was constructed on the original site of the industrial zone.',
-        'Di chuyển: was moved / relocated to the east of the town. Xây mới: A new school was built / constructed... Năm trong quá khứ thì chia quá khứ đơn (bị động was/were + V3).'
+        "Chọn một mốc cố định để người đọc hình dung vị trí. “In the north of the town” là trong khu phía bắc thị trấn; “north of the station” là ở phía bắc nhà ga. Đường nối hai phía có thể tả bằng “runs from west to east”.",
+        "Để tả quy mô, dùng “has a population of 30,000” cho dân số và “is 2 km long” cho chiều dài. Nếu bản đồ ghi năm đã qua, đổi thành “had” và “was”. Chỉ đưa số được cung cấp, không đoán khoảng cách trên hình.",
+        "Ví dụ: Năm 2005 có nhà kho ở phía đông bến xe. Năm 2020 vị trí ấy là công viên. “In 2005, a warehouse stood east of the bus station. By 2020, it had been replaced by a park.”",
+        "Đối chiếu từng vị trí: giữ nguyên dùng “remained unchanged”; mở rộng “was expanded”; thu hẹp “was narrowed” với đường; chuyển chỗ “was relocated”; xây mới “was built”. Với “A was replaced by B”, A là cái cũ, B là cái mới.",
+        "Thử ngay: Năm 2010, một trường học nằm ở phía bắc con sông. Đến 2020, trường vẫn ở đó, đường ven sông được mở rộng và chợ cũ được thay bằng nhà ga. Viết ba câu tả vị trí và thay đổi. Kiểm tra xem bạn có đảo ngược chợ và nhà ga không."
       ],
       examples: [
         { kind: 'model', text: 'Lakeside has a population of 60,000.' },
@@ -466,12 +430,11 @@ window.TEACHER_COURSE = {
       title: 'Map (bài mẫu thị trấn Lakeside)',
       goal: 'Viết trọn bài map bằng dàn mẫu: tổng quan bằng danh từ (the expansion of...), chia thân bài theo vị trí, áp các cấu trúc thay đổi của bài 16.',
       points: [
-        'Map thường cho 2–4 bản đồ của cùng một nơi ở các thời điểm khác nhau; bài viết so sánh các thay đổi. Đề mẫu: thị trấn Lakeside năm 2000 và 2009. Mở vở ôn lại cấu trúc bài 16 trước khi viết.',
-        'Dàn mẫu: Mở bài: The maps illustrate some changes to + nơi + over a period of + số + years. Tổng quan: Overall, + nơi + experienced considerable changes during the period shown. The most noticeable differences between the two maps are... Body 1: As can be seen from the maps,... Body 2: Turning to the other features, we can see that...',
-        'Tổng quan: nhìn lướt cả 2 bản đồ, không đi vào chi tiết, chọn 1–2 thay đổi nổi bật nhất và viết bằng danh từ: the expansion of (sự mở rộng), the disappearance of (sự biến mất).',
-        'Chia thân bài theo vị trí: bắc / nam, đông / tây, hoặc theo một đường ranh có sẵn trên bản đồ (bài mẫu chia theo 2 bên dòng sông).',
-        'Lập dàn ý theo nhóm thay đổi: giữ nguyên, phá bỏ và thay thế, di chuyển, biến mất, mở rộng, thu hẹp; rồi áp công thức bài 16. Nhiều thay đổi cùng loại thì gộp 2 cái vào 1 câu để tránh câu đơn: The derelict warehouses and the old town were demolished to make way for a new car park and offices.',
-        'disappeared là chủ động (không có be); demolished, destroyed, knocked down, cleared, expanded, relocated dùng bị động (was/were + V3). Nối câu: During the same period. Từ hay: derelict (bị bỏ hoang); a large area of the woodland was cleared; the lake became a small pond.'
+        "Với hai bản đồ, tìm đường ranh không đổi như sông hoặc đường chính. So từng khu trước và sau: công trình nào còn, công trình nào mất, mặt bằng nào đổi mục đích sử dụng? Cách này giúp bạn tránh kể cả bản đồ cũ rồi lặp lại từng vị trí ở bản đồ mới.",
+        "Mở bài nêu địa điểm và hai năm. Tổng quan nêu thay đổi có thể hình dung được, chẳng hạn khu dân cư mở rộng và đất nông nghiệp thu hẹp. “The town changed considerably” chưa cho người đọc biết thay đổi đó là gì.",
+        "Ví dụ: Từ 2000 đến 2015, khu công nghiệp mở rộng và rừng phía tây biến mất. “The most striking changes were the expansion of the industrial area and the loss of woodland in the west.” Hai cụm danh từ sau “were” đặt hai thay đổi ngang hàng.",
+        "Trong hai đoạn thân bài, mỗi đoạn theo một phía của đường ranh. Gộp các thay đổi giống nhau nếu không làm mất vị trí. “The woods disappeared” là câu chủ động; “the woods were cleared” là câu bị động và chỉ dùng khi có căn cứ cho thấy rừng bị dọn.",
+        "Thử ngay: Năm 1990, phía bắc đường chính có ruộng và trường học; phía nam có hai nhà kho. Năm 2020, khu nhà ở thay ruộng, trường còn nguyên, cả hai kho được thay bằng một bãi xe. Viết một câu tổng quan, rồi mỗi phía một câu. Rà lại vị trí trường và số nhà kho."
       ],
       examples: [
         { kind: 'model', text: 'The maps illustrate some changes to the town of Lakeside over a period of nine years (2000-2009).', vi: 'Mở bài.' },
@@ -492,12 +455,11 @@ window.TEACHER_COURSE = {
       title: 'Map (3 bản đồ: quá khứ và hiện tại)',
       goal: 'Viết bài 3 bản đồ có cả năm quá khứ và hiện tại: đúng thì cho từng đoạn, chia thân bài theo giai đoạn, dùng cấu trúc tách rời, nhập vào, kết nối.',
       points: [
-        'Đề có 3 bản đồ, vừa có năm quá khứ (1925, 1975) vừa có hiện tại (today): sự phát triển của làng Headly và Fonton. Dùng lại dàn mẫu Map của bài 17.',
-        'Mở bài: The maps illustrate some changes to Headly village and Fonton in three different time periods (1925, 1975 and the present); today → the present.',
-        'Tổng quan: có cả quá khứ lẫn hiện tại nên dùng hiện tại hoàn thành: have experienced considerable changes during the period shown. Thay đổi chính viết bằng danh từ: the expansion of transportation routes (tuyến giao thông) and the appearance of new facilities (cơ sở vật chất).',
-        'Dàn ý 3 bản đồ: Body 1 = 1925 đến 1975 (quá khứ đơn), Body 2 = từ 1975 đến nay. Mỗi đoạn tập trung vào nơi có nhiều thay đổi nhất.',
-        'Cấu trúc: A and B were completely separated (hoàn toàn tách rời); had a railway line running through it / a small road crossing it from west to north; were significantly expanded; A was replaced by B; was extended to the east to connect with...; were constructed.',
-        'Phần hiện tại: A has merged with B to become... (nhập vào thành); has been extended; have been built near... Kiểm tra thì từng đoạn: năm quá khứ thì dùng had, không dùng has.'
+        "Ba bản đồ có hai lần chuyển mốc. Đánh dấu thay đổi giữa năm đầu và năm giữa, rồi giữa năm giữa và hiện tại. Một công trình đã có trên bản đồ thứ hai thì không thể được mô tả là mới xuất hiện ở bản đồ thứ ba.",
+        "Khi nói về năm đã kết thúc, dùng quá khứ đơn: “was built in 1980”. Khi nhìn từ mốc đó đến nay, dùng hiện tại hoàn thành: “has been extended since 1980”. Để tả vị trí hiện nay, dùng hiện tại đơn: “now runs through…”.",
+        "Ví dụ: Hai làng tách biệt năm 1950, có cầu nối năm 1980, nay cầu đã được mở rộng. “In 1950, the two villages were separate. A bridge was built between them in 1980. Since then, the bridge has been widened.”",
+        "Tổng quan có thể nhấn vào giao thông hoặc sự mở rộng khu dân cư. Phân biệt “are connected by a road” (có đường nối) với “have merged into one town” (đã nhập thành một thị trấn). Một con đường không đủ để kết luận hai nơi đã nhập lại.",
+        "Thử ngay: Năm 1960 làng A và B chưa có đường nối. Năm 1990 có đường nối hai làng. Từ đó đến nay đường được kéo dài đến bờ biển và hai trạm xe buýt được xây thêm. Viết ba câu theo thứ tự thời gian. Kiểm tra thì sau “in 1990” và “since then”, cùng số ít hoặc nhiều của chủ ngữ."
       ],
       examples: [
         { kind: 'model', text: 'The maps illustrate some changes to Headly village and Fonton in three different time periods (1925, 1975 and the present).', vi: 'Mở bài.' },
@@ -518,14 +480,12 @@ window.TEACHER_COURSE = {
       title: 'Giới thiệu chung về IELTS Writing Task 2',
       goal: 'Nắm format đề, cấu trúc 4 đoạn, 4 tiêu chí chấm và 7 dạng đề của Writing Task 2.',
       points: [
-        'Có 60 phút cho cả bài Writing, làm task nào trước cũng được. Nên dành 20 phút cho Task 1 và 40 phút cho Task 2, vì Task 2 chiếm 2/3 số điểm. Task 2 phải viết ít nhất 250 chữ.',
-        'Đề gồm 2 phần: (1) 1–2 câu nêu chủ đề (môi trường, năng lượng, tội phạm...), (2) yêu cầu cho thí sinh. Dòng "Give reasons for your answer and include any relevant examples..." đề nào cũng có, chỉ cần tập trung vào phần trong khung.',
-        'Cấu trúc 4 đoạn như văn tiếng Việt: Mở bài 2 câu (câu 1 paraphrase chủ đề bằng từ và cấu trúc đồng nghĩa; câu 2 trả lời đúng yêu cầu của đề). Thân bài 1 và Thân bài 2, mỗi đoạn khoảng 5 câu (4–6 câu). Kết luận khoảng 1 câu tóm tắt; cách nhanh là paraphrase lại mở bài.',
-        'Task Response (25%): trả lời đủ mọi yêu cầu của đề và đủ 250 chữ. Không để ý yêu cầu (nhất là dạng Agree or Disagree) thì rất khó đạt 6.5 trở lên.',
-        'Coherence and Cohesion (25%): từ nối phù hợp giữa câu và đoạn, thông tin mạch lạc, có triển khai làm rõ ý chính, ví dụ liên quan đến luận điểm.',
-        'Lexical Resource (25%): từ đồng nghĩa đa dạng và chính xác, không lặp lại quá nhiều từ của đề, đúng collocation và chính tả, không dùng từ không trang trọng, không viết tắt (viết do not, không viết don\'t).',
-        'Grammatical Range and Accuracy (25%): đa dạng câu đơn, câu ghép, câu phức; đúng loại từ, đúng thì, đúng dấu câu. Khoảng 80–90% câu dùng hiện tại đơn; quá khứ đơn hoặc hiện tại hoàn thành tuỳ trạng từ đi kèm.',
-        '7 dạng đề sẽ học: Causes – Solutions; Effects (Problems) – Solutions; Discuss both views and give your opinion; Agree or Disagree; Positive or Negative; Advantages outweigh Disadvantages; 2-part questions.'
+        "Task 2 là bài luận ít nhất 250 từ, thường dành khoảng 40 phút trong 60 phút thi Writing. Điểm phần này có trọng số gấp đôi Task 1. Khi tập từng kỹ năng dưới đây, bạn chỉ cần viết đúng phần được giao.",
+        "Đọc câu cuối trước để biết phải làm gì. Sau đó quay lại gạch chân chủ đề và những từ giới hạn phạm vi như “all” (tất cả) hay “only” (chỉ). Chẳng hạn, thích đọc sách là một chuyện; có nên bắt mọi sinh viên đọc cùng một cuốn lại là chuyện khác.",
+        "Khóa học chia đề thành bảy nhóm để dễ luyện: nguyên nhân và giải pháp, vấn đề và giải pháp, bàn hai quan điểm, đồng ý đến mức nào, đánh giá một xu hướng, cân nhắc lợi hại và trả lời hai câu hỏi. Có đề kết hợp nhiều yêu cầu.",
+        "Bạn có thể chia bài thành bốn đoạn. Mở bài nêu vấn đề và câu trả lời của bạn. Mỗi đoạn thân bài giải thích một ý bằng lý do và ví dụ. Kết bài nhắc lại điều bạn đã chứng minh, không thêm một ý mới.",
+        "Ví dụ: “Should all university students take a course in personal finance?” → “I believe every student should learn to manage a budget because even those who live at home need to make everyday spending decisions.” Cụm “every student” trả lời đúng phạm vi “all”, còn “because” mở đường cho phần giải thích.",
+        "Thử ngay: “Should students be allowed to use phones during lessons?” Viết hai câu mở bài bằng tiếng Anh: giới thiệu vấn đề rồi nêu quan điểm. Tự kiểm theo bốn tiêu chí: đã trả lời đúng chuyện dùng điện thoại trong giờ chưa, hai câu có nối ý không, dùng từ có đúng không, ngữ pháp và dấu câu có ổn không?"
       ],
       examples: [
         { kind: 'note', text: 'Some people think that all university students should study whatever they like. Others, however, believe that they should only be allowed to study subjects that will be useful in the future, such as those related to science and technology. Discuss both these views and give your own opinion.', vi: 'Đề mẫu: 2 câu đầu là chủ đề, câu cuối là yêu cầu.' },
@@ -544,12 +504,11 @@ window.TEACHER_COURSE = {
       title: 'Cách lập dàn ý thân bài hiệu quả',
       goal: 'Biết cách triển khai một đoạn thân bài khoảng 5 câu khi có 1, 2 hoặc 3 ý tưởng.',
       points: [
-        'Mỗi thân bài khoảng 5 câu. Cách triển khai phụ thuộc vào số ý tưởng bạn có: 1, 2 hay 3 ý.',
-        'Chỉ có 1 ý, cách 1: Câu 1 ý chính → Câu 2 triển khai → Câu 3 triển khai tiếp → Câu 4 ví dụ → Câu 5 chốt hoặc kết quả. Để triển khai, liên tục tự hỏi: tại sao? như thế nào? kết quả, hậu quả ra sao?',
-        'Chỉ có 1 ý, cách 2: Câu 1 ý chính → Câu 2 triển khai → Câu 3 điều ngược lại (nếu điều ngược lại xảy ra thì sao?) → Câu 4 ví dụ → Câu 5 chốt.',
-        'Có 2 ý: mỗi ý kèm 1 câu triển khai hoặc ví dụ, rồi 1 câu chốt. Nếu phần triển khai đã có nhiều ví dụ thì không cần câu chốt.',
-        'Có 3 ý: mỗi ý kèm 1 câu triển khai hoặc ví dụ; hoặc dùng khung Câu giới thiệu → Ý 1 → Ý 2 → Ý 3 → Câu chốt. Khung này hay dùng cho đề yêu cầu nêu giải pháp.',
-        'Không đưa quá nhiều ý: tối đa khoảng 3 ý cho một đoạn.'
+        "Trước khi viết thân bài, thử nói gọn điều bạn muốn người đọc tin trong một câu. Nếu câu đó là “Đi xe buýt giúp sinh viên tiết kiệm”, các câu sau cần giải thích họ tiết kiệm khoản nào, chứ chưa cần bàn về ô nhiễm.",
+        "Khi chỉ có một ý, tự hỏi “Vì sao?”, “Bằng cách nào?” rồi “Điều đó dẫn tới gì?”. Nếu vẫn bí, thử hình dung tình huống ngược lại: không có xe buýt thì sinh viên phải trả thêm tiền gì?",
+        "Ví dụ: “A student bus pass can reduce travel costs. It covers unlimited trips for a fixed monthly fee. A student who attends classes on two campuses can therefore travel between them without paying for each extra journey.”",
+        "Câu đầu nêu lợi ích, câu thứ hai giải thích cách tính tiền, câu cuối cho thấy ai thực sự được lợi. Nếu có hai hoặc ba ý, chỉ giữ những ý cùng làm rõ luận điểm và có thể giải thích được. Không cần cố viết cho đủ năm câu.",
+        "Thử ngay: “Why do some students prefer studying in a library?” Chọn một lý do. Viết ba câu tiếng Anh: nêu lý do, giải thích rồi kể một tình huống cụ thể. Đọc lại câu cuối: nếu đổi “library” thành “café” mà ví dụ vẫn y hệt, bạn có thể làm rõ đặc điểm nào của thư viện?"
       ],
       examples: [
         { kind: 'note', text: 'Ý chính: chế độ ăn không lành mạnh gây béo phì → người ta quá bận, không nấu ở nhà nên ăn thức ăn nhanh → thức ăn nhanh nhiều dầu mỡ nên tăng cân nhanh → ví dụ: trẻ em ăn nhiều gà rán, khoai tây chiên ở KFC → chốt: ngày càng nhiều người bị thừa cân, béo phì.', vi: '1 ý, cách 1 (hỏi tại sao liên tục).' },
@@ -568,14 +527,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Causes – Solutions (nguyên nhân và giải pháp)',
       goal: 'Nắm khung bài mẫu cho dạng nêu nguyên nhân và giải pháp, rồi viết được bài về béo phì ở trẻ em với từ vựng ghi điểm.',
       points: [
-        'Phải dịch được đề trước đã: Childhood obesity is becoming a serious problem in many countries. What are the causes of this, and what solutions can be offered? (béo phì ở trẻ em: nguyên nhân là gì, giải pháp nào có thể đưa ra?).',
-        'Mở bài 2 câu: câu 1 paraphrase topic bằng từ đồng nghĩa (childhood obesity → child obesity, a serious problem → a serious public health challenge, countries → nations); câu 2 học thuộc: This essay will look at the primary causes of this and suggest some possible solutions to this problem.',
-        'Thân bài 1 (nguyên nhân): There are a number of reasons for... The first reason is... Another reason is... Thân bài 2 (giải pháp): There are several actions that could be taken to mitigate the problem mentioned above. Firstly,... Secondly,... Finally,...',
-        'Kết bài 1 câu: In conclusion, there are various factors leading to... and measures can be implemented to tackle this issue. Khung này đã có sẵn nhiều từ đồng nghĩa ghi điểm: reasons = causes, actions/measures = solutions, mitigate/tackle = giải quyết.',
-        'Lập dàn ý bằng cách hỏi liên tục: như thế nào? hậu quả gì? tại sao? Giải pháp phải nối với nguyên nhân: nêu 2 nguyên nhân (ăn uống không lành mạnh, lối sống thụ động) thì phải có giải pháp cho cả 2.',
-        'Đừng dịch từng từ: học theo cụm (unhealthy eating habits, sedentary lifestyles, gain weight, a healthy diet, an imbalanced diet, junk food, take regular exercise, burn calories). Phân biệt weigh (động từ: nặng bao nhiêu) và weight (danh từ: cân nặng).',
-        'Cấu trúc ngữ pháp: cause somebody to do something; X is high in / low in...; instead of + V-ing; It is important / necessary for somebody to do something (thay cho should); educate somebody about something; encourage somebody to do something; so that + S + V; bị động should be + V3.',
-        'Dùng từ đồng nghĩa để tránh lặp: children → kids, limit → restrict, harmful → detrimental (điểm cao hơn), unhealthy food → junk food.'
+        "“What causes this problem?” hỏi vì sao vấn đề xảy ra. “What can be done about it?” hỏi ai có thể làm gì để thay đổi nguyên nhân đó. Hãy ghép từng nguyên nhân với một giải pháp trước khi viết.",
+        "Với đề về béo phì ở trẻ em, một hướng là: ít chỗ chơi an toàn → trẻ ít vận động → trường mở sân sau giờ học và bố trí người trông coi. Đây là một nguyên nhân có thể góp phần vào vấn đề, không phải lời giải thích duy nhất.",
+        "Ví dụ: “A lack of safe play areas can discourage children from exercising outdoors. Schools could keep their playgrounds open after class so that children have a safe place to be active.”",
+        "“Discourage somebody from doing something” nghĩa là khiến ai ngại làm gì. “So that” cho thấy biện pháp sẽ giúp ích thế nào. Khi viết cả bài, bạn có thể gom nguyên nhân vào đoạn đầu, rồi nêu cách xử lý theo đúng thứ tự ở đoạn sau.",
+        "Thử ngay: “Many students arrive late for their first class. What causes this, and how could the problem be solved?” Viết ba câu: nguyên nhân, cách nguyên nhân đó làm sinh viên đi muộn, giải pháp. Kiểm tra: giải pháp có nhắm đúng nguyên nhân bạn vừa giải thích không?"
       ],
       examples: [
         { kind: 'model', text: 'Child obesity is becoming a serious public health challenge in many nations. This essay will look at the primary causes of this and suggest some possible solutions to this problem.', vi: 'Mở bài.' },
@@ -595,14 +551,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Problems – Solutions (vấn đề và giải pháp)',
       goal: 'Viết bài vấn đề – giải pháp theo dàn mẫu của cô: mở bài 2 câu, thân bài 1 nêu vấn đề, thân bài 2 nêu giải pháp, kết luận 1 câu.',
       points: [
-        'Dạng đề: cho một xu hướng (đề mẫu: tuổi thọ trung bình ở các nước phát triển đang tăng), hỏi xu hướng đó gây ra vấn đề gì cho cá nhân và xã hội, rồi đề xuất giải pháp. Bài 4 đoạn: mở bài, 2 thân bài, kết luận.',
-        'Mở bài: câu 1 paraphrase đề (In the developed world → In industrialized nations; average life expectancy is increasing → people are living longer than ever before; mở đầu It is true that...). Câu 2 học thuộc: Although there will undoubtedly be some negative consequences of this trend, measures can be taken to mitigate these potential problems.',
-        'Thân bài 1 (vấn đề): There are a number of problems related to this trend. The main issue is that... + triển khai hoặc ví dụ. Another problem is... + triển khai. Finally,...',
-        'Thân bài 2 (giải pháp): However, there are several actions that could be taken to solve the problems mentioned above. Firstly,... Secondly,... Finally,... Thay "the government should" bằng "it is important for the government to..." cho đa dạng.',
-        'Kết luận 1 câu học thuộc: In conclusion, various measures can be implemented to tackle the problems that are certain to arise as + xu hướng (as the populations of countries grow older).',
-        'Cách nghĩ ý: dừng video, tự liệt kê vấn đề trước. Mỗi vấn đề đi theo chuỗi nguyên nhân → hậu quả (nhiều người nghỉ hưu → ít lao động trẻ → chính phủ thu ít thuế hơn); mỗi giải pháp đáp lại một vấn đề (tăng tuổi nghỉ hưu → làm lâu hơn, đóng thêm thuế, giảm chi lương hưu).',
-        'Từ vựng già hoá dân số: people of retirement age, be eligible to receive a pension, younger working adults, receive less money in taxes, a rise in the demand for healthcare, be allocated to, a decline in population growth, look after their elderly relatives, prevent sb from V-ing, increase the retirement age, reduce the cost of government pensions, encourage immigration of working people, national budgets.',
-        'Ngữ pháp ghi điểm: rút gọn mệnh đề quan hệ chủ động (..., reducing the cost of government pensions = which reduces...); therefore đặt giữa câu (governments will therefore receive...); as = because.'
+        "Đề “What problems does this cause?” đã cho sẵn một sự thay đổi và hỏi nó gây khó khăn gì. Nếu đề nói dân số đang già đi, giải thích vì sao tuổi thọ tăng sẽ lệch câu hỏi. Hãy nghĩ xem dịch vụ nào có thể chịu thêm áp lực.",
+        "Chọn một nhóm chịu ảnh hưởng rồi tả khó khăn họ gặp. Khi đề hỏi tiếp về giải pháp, nêu người thực hiện, hành động cụ thể và cách hành động ấy giảm khó khăn.",
+        "Ví dụ: “As more people need regular check-ups, patients may have to wait longer for appointments. Local clinics could offer evening consultations to make more appointments available.”",
+        "Khó khăn cụ thể là bệnh nhân phải đợi lâu. Mở thêm giờ khám giúp tăng số lượt hẹn. Khi lập dàn ý, thử nối từng vấn đề ở đoạn đầu với một biện pháp ở đoạn sau; bỏ biện pháp không giải quyết được vấn đề nào đã nêu.",
+        "Thử ngay: “More tourists are visiting a small coastal town. What problems can this cause for residents, and how could they be addressed?” Viết bốn câu: hai câu tả một khó khăn của người dân, hai câu đề xuất và giải thích biện pháp. Bạn có vô tình chỉ kể vì sao khách thích đến đây không?"
       ],
       examples: [
         { kind: 'model', text: 'It is true that in industrialized nations, people are living longer than ever before. Although there will undoubtedly be some negative consequences of this trend, measures can be taken to mitigate these potential problems.', vi: 'Mở bài.' },
@@ -621,14 +574,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Discuss both views and give your opinion',
       goal: 'Viết bài thảo luận 2 quan điểm và nêu ý kiến riêng: thân bài 1 cho quan điểm mình không theo, thân bài 2 cho quan điểm mình chọn.',
       points: [
-        'Dạng đề: Some people think that ABC. Others, however, believe XYZ. Discuss both these views and give your own opinion. Phải bàn cả 2 quan điểm, dù mình theo bên nào, và nói rõ mình theo bên nào.',
-        'Mở bài 2 câu: It would be argued by some that XYZ (học thuật hơn Some people think; hoặc Some people would argue that...). In my opinion, however, ABC.',
-        'Thân bài 1 (quan điểm mình không theo): On the one hand, there are a number of reasons why some believe that XYZ. The first reason is that... + triển khai hoặc ví dụ. Another reason is that... + triển khai hoặc ví dụ.',
-        'Thân bài 2 (quan điểm của mình): On the other hand, I would argue that ABC. Rồi lý do, triển khai, ví dụ (Firstly,... Secondly,...).',
-        'Kết luận: In conclusion, although / while some people think that XYZ, I personally believe that ABC. Viết khác mở bài một chút, ví dụ đổi chủ động thành bị động (send students to → students should be sent to).',
-        'Đề mẫu: học trường một giới hay trường hai giới. Đồng nghĩa: separate schools = single-sex / single-gender schools (education); mixed schools = mixed-sex / mixed-gender / integrated / co-ed schools; send sb to / study at / enter / choose a school; boys and girls = male and female students.',
-        'Triển khai mỗi lý do thành chuỗi: dạy riêng → hầu như không có cơ hội nảy sinh tình cảm sớm → không bị sao nhãng → tập trung học hơn → kết quả cao hơn. Dùng might / may khi nói điều chỉ có thể xảy ra, để giảm độ chắc chắn.',
-        'Cụm hay: there is little chance for (hầu như không có cơ hội cho), be distracted, focus more on, higher academic results, different learning needs, teaching styles and subject choices, be focused entirely on either... or..., group work activities, opposite-sex classmates, a wide range of (= many), co-existence and gender equality, explore each other\'s perspectives, similarities and differences, it would be better for sb to V, bring more benefits to sb. Không mở câu bằng Because, viết This is because...'
+        "“Discuss both views and give your own opinion” giao ba việc: giải thích vì sao người ta chọn A, vì sao người khác chọn B, rồi nói rõ bạn thấy cách nào thuyết phục hơn. Chép lại hai quan điểm chưa phải là thảo luận.",
+        "Bạn có thể nêu lựa chọn ngay trong mở bài. Ở thân bài, dành một đoạn cho phía bạn không chọn và trình bày lý do tốt nhất của họ. Dùng đoạn sau để giải thích điều khiến bạn nghiêng về phía còn lại.",
+        "Ví dụ: “Some parents prefer single-sex schools because they believe their children may feel more comfortable speaking up in class. I favour mixed schools because pupils can practise working with classmates of different genders on everyday tasks.”",
+        "“They believe” cho thấy đây là lý do của một nhóm phụ huynh, không phải kết luận về mọi trẻ em. “I favour” đánh dấu quan điểm của người viết. Khi phát triển đoạn sau, hãy kể một hoạt động cụ thể để minh họa việc hợp tác.",
+        "Thử ngay: “Some people prefer to study alone, while others prefer group study. Discuss both views and give your own opinion.” Viết ba câu: một lý do cho mỗi bên, rồi một câu nêu lựa chọn và điều khiến bạn chọn. Che câu cuối đi: người của mỗi bên có nhận ra lập luận của họ không?"
       ],
       examples: [
         { kind: 'model', text: 'It would be argued by some that it is more beneficial to send students to single-sex schools. In my opinion, however, they should enter mixed-gender education.', vi: 'Mở bài.' },
@@ -647,14 +597,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Agree or Disagree (đồng ý hoàn toàn)',
       goal: 'Chọn 1 trong 3 hướng trả lời đề đồng ý hay không, viết bài đồng ý hoàn toàn: mỗi thân bài 1 lý do, có ví dụ cá nhân.',
       points: [
-        'Dạng đề: một nhận định + Do you agree or disagree? (hoặc To what extent do you agree or disagree?). Có 3 hướng: đồng ý hoàn toàn, không đồng ý hoàn toàn, đồng ý một phần.',
-        'Mở bài: câu 1 paraphrase topic; câu 2 trả lời yêu cầu: I completely agree with this point of view. / I completely disagree with this point of view. / While I accept that ABC, I also believe that XYZ.',
-        'Đồng ý hoặc không đồng ý hoàn toàn: thân bài 1 là lý do thứ nhất, thân bài 2 là lý do thứ hai vì sao bạn đồng ý (không đồng ý). Đồng ý một phần: thân bài 1 nói vì sao bạn đồng ý một phần với ABC, thân bài 2 nói vì sao bạn tin XYZ. Kết bài tóm tắt ý.',
-        'Đề có nhiều nhận định thì viết cho đủ từng nhận định (đề mẫu có 2: người ta làm việc nhiều giờ hơn; việc đó gây hại cho bản thân, gia đình, xã hội nên phải giới hạn giờ làm). Bỏ sót sẽ bị trừ điểm Task Response.',
-        'Dàn ý bài mẫu: Body 1 = trước đây làm 8 tiếng mỗi ngày, nay 10–14 tiếng + ảnh hưởng lên sức khoẻ, năng suất của người lao động + ví dụ người thân. Body 2 = ảnh hưởng lên gia đình và cộng đồng + ví dụ.',
-        'Ví dụ cá nhân làm bài thuyết phục: My cousin is a case in point (là ví dụ điển hình). Câu học thuật: chèn however, in my opinion vào giữa câu (This, in my opinion, adversely affects...); be likely to để giảm độ chắc chắn; 2 vế cùng chủ ngữ thì rút gọn: Working nearly twelve hours on a daily basis, he frequently feels exhausted...',
-        'Từ vựng thân bài 1: get more common, in today\'s society, have a severe impact on, not only... but also..., limit / restrict working hours, an average of eight hours per day, average daily working hours, adversely affect, suffer from various health issues ranging from fatigue to anxiety disorders or even stroke, failing health, sick leave, poor work performance, low productivity, make errors.',
-        'Từ vựng thân bài 2 và kết: have serious consequences for, at the family level, busy working schedules, prevent sb from V-ing, take frequent family trips, have meals together, be greatly weakened, make time for each other, in terms of community life, overworked, devote time to, hardly (hầu như không, khác hard), conservation work, working with a charity; In conclusion, I would argue that..., the frequency of, exert an adverse effect on, family bonds.'
+        "Đề “To what extent do you agree or disagree?” hỏi bạn đồng ý đến mức nào. Nếu hoàn toàn đồng ý, hãy nói rõ bạn ủng hộ chính xác điều gì, sau đó chọn hai lý do thực sự khác nhau để bảo vệ quan điểm ấy.",
+        "Đọc kỹ mọi vế. Nếu đề cho rằng giờ làm quá dài gây hại cho người lao động và gia đình nên cần giới hạn, hãy giải thích cả hai tác động và chỉ ra việc giới hạn giờ làm giúp ích ra sao.",
+        "Ví dụ: “I fully support limits on overtime. After a long shift, even an experienced driver may struggle to stay alert. A cap on overtime would give drivers more time to rest before returning to work.”",
+        "Ví dụ về tài xế làm rõ mối liên hệ giữa thời gian nghỉ và khả năng tập trung. Ở đoạn tiếp theo, có thể chuyển sang chuyện cha mẹ có thời gian chăm con. Kết bài nên giữ cùng mức độ đồng ý như mở bài.",
+        "Thử ngay: “All secondary schools should teach first aid. To what extent do you agree or disagree?” Tập viết theo hướng hoàn toàn đồng ý: một câu nêu lập trường và hai câu mở đầu cho hai đoạn thân bài. Kiểm tra xem hai lý do có khác nhau hay chỉ là hai cách nói “rất hữu ích”."
       ],
       examples: [
         { kind: 'model', text: 'Working longer hours is getting more common in today\'s society. I personally believe that this trend has a severe impact not only on the workers themselves but also on their families and the community as a whole. Therefore, I totally agree with the idea of limiting working hours.', vi: 'Mở bài.' },
@@ -673,14 +620,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Positive or negative development',
       goal: 'Trả lời đề "xu hướng này tích cực hay tiêu cực" theo 1 trong 3 hướng, viết bài vừa có lợi vừa có hại theo dàn mẫu của cô.',
       points: [
-        'Dạng đề: cho một xu hướng (đề mẫu: ở một số nước, ngày càng nhiều người chọn sống một mình) và hỏi Do you think this is a positive or negative development?',
-        'Mở bài: câu 1 paraphrase topic (In some countries → In some nations; many more people → an increasing number of people; live alone → live by themselves). Câu 2 trả lời: I personally believe that this trend is totally positive / beneficial; hoặc totally negative / harmful / detrimental; hoặc both positive and negative / has both benefits and drawbacks.',
-        'Chọn hoàn toàn tích cực thì 2 thân bài đều viết mặt tích cực; hoàn toàn tiêu cực thì 2 thân bài đều viết mặt tiêu cực; vừa có lợi vừa có hại thì 1 thân bài viết nhược điểm, 1 thân bài viết lợi ích.',
-        'Thân bài nhược điểm: There are two major disadvantages of... The first drawback is that... + triển khai, ví dụ. Another drawback is that... + triển khai, ví dụ. Thân bài lợi ích: Despite the negatives mentioned above, ... brings a wide range of benefits. Firstly,... Secondly,...',
-        'Kết bài 1 câu: In conclusion, in my opinion, ... has both beneficial and detrimental effects.',
-        'Ý tưởng bài mẫu. Nhược điểm: cô đơn, cô lập, lo lắng vì thiếu sự hỗ trợ của gia đình (người già, người ly hôn dễ trầm cảm); không an toàn khi gặp nguy hiểm (đau tim, bệnh đột ngột mà không ai phát hiện). Lợi ích: tự lập (trả hoá đơn, quản lý ngân sách, tự chăm sóc mình); bình yên và tự do sắp đặt cuộc sống (tự đặt quy định, tự quyết định).',
-        'Từ vựng: one-person households, experience feelings of loneliness, isolation and worry, the daily support from their family, the divorced, be at risk of depression, an increasingly severe problem, help them out of a dangerous situation, a heart attack or any other sudden illness, take sb to the hospital, independent and self-reliant, pay bills, manage their budget, inner peace, the freedom to design their own lives, create their own rules, make their own decisions, without worrying about other people\'s opinions, be free to V.',
-        'for instance = for example, có thể đặt giữa 2 dấu phẩy sau chủ ngữ cho học thuật: A person living alone, for instance, is free to...; since = because; ... are a case in point (là ví dụ điển hình).'
+        "“Is this a positive or negative development?” hỏi bạn đánh giá một xu hướng như thế nào. Nêu rõ xu hướng đó tốt, xấu hay có cả hai mặt, rồi giải thích tác động lên những người liên quan.",
+        "Muốn viết cả hai mặt, hãy tìm một thay đổi có thể dẫn đến hai kết quả khác nhau. Chẳng hạn, sống một mình đồng nghĩa với tự lo mọi việc. Điều này giúp một người rèn tính tự lập nhưng cũng khiến họ khó xoay xở khi ốm.",
+        "Ví dụ: “Living alone can help young adults become more independent, as they have to manage their own bills and meals. However, the same responsibilities can become a burden when they fall ill.”",
+        "“The same responsibilities” nối việc tự trả hóa đơn và tự lo bữa ăn với bất lợi ở câu sau. Khi kết bài, nói rõ bạn đánh giá thế nào sau khi cân nhắc hai mặt. Nếu đề hỏi thêm “Why?”, nhớ giải thích cả nguyên nhân của xu hướng.",
+        "Thử ngay: “More people are choosing to work from home. Is this a positive or negative development?” Viết ba câu: nêu một lợi ích, một bất lợi và đánh giá của bạn. Gạch chân cụm từ cho thấy bạn đánh giá xu hướng này ra sao, thay vì chỉ kể hai mặt."
       ],
       examples: [
         { kind: 'model', text: 'In some nations, an increasing number of people are choosing to live by themselves. I personally believe that this trend has both benefits and drawbacks.', vi: 'Mở bài.' },
@@ -699,14 +643,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Advantages outweigh disadvantages',
       goal: 'Viết bài "lợi ích có lớn hơn bất lợi không": thân bài 1 nêu bất lợi, thân bài 2 nêu lợi ích lớn hơn, mỗi ý có ví dụ cụ thể.',
       points: [
-        'Dạng đề: cho một xu hướng (đề mẫu: công nghệ mới đã thay đổi cách trẻ em dùng thời gian rảnh) rồi hỏi Do the advantages outweigh the disadvantages? (outweigh = lớn hơn). Mình phải chọn rõ bên nào lớn hơn.',
-        'Mở bài: câu 1 paraphrase (New technologies → Novel technological developments; have changed → have altered; the way → how; free time → leisure time). Câu 2: Despite some obvious disadvantages of this trend, I believe that these are outweighed by the advantages. Thấy bất lợi lớn hơn thì đổi chỗ 2 từ advantages / disadvantages.',
-        'Thân bài 1 (bất lợi): On the one hand, there are a number of major drawbacks when... The first drawback is that... + triển khai hoặc ví dụ. Another negative effect is that... + triển khai hoặc ví dụ.',
-        'Thân bài 2 (lợi ích, phần lớn hơn): On the other hand, I believe that the benefits are more significant than such disadvantages. Firstly,... Secondly,... Finally,... Mỗi ý có ví dụ cụ thể (cháu tôi xem kênh Discovery; trẻ học làm thí nghiệm qua chương trình Minute Earth).',
-        'Kết luận 1 câu: In conclusion, I would argue that ... brings more benefits than drawbacks.',
-        'Từ vựng bất lợi: technological devices, hi-tech gadgets, screen time activities, devote a large amount of time to, have an adverse impact on, suffer from various health problems such as eye strain, short-sightedness or obesity, online entertainment activities, browse the Internet, hang out with their peers, social isolation, seriously affect their later lives.',
-        'Từ vựng lợi ích: enrich their knowledge, learn a wide range of valuable skills, animals and their natural habitats, stimulate children\'s creativity and imagination, conduct simple experiments, educational programmes, make friends from all over the world, social networking sites.',
-        'Ngữ pháp: be more likely to (giảm độ chắc chắn); instead of + V-ing; by + V-ing (bằng cách); help sb (to) V; for example / for instance chèn sau chủ ngữ (My young niece, for example, knows...).'
+        "“Do the advantages outweigh the disadvantages?” hỏi liệu lợi ích có đáng kể hơn bất lợi hay không. Hai lợi ích nhỏ chưa chắc đã bù được một hậu quả lớn. Hãy chọn tiêu chí so sánh: tác động kéo dài bao lâu, ảnh hưởng tới ai hoặc có dễ khắc phục không.",
+        "Ở mở bài, nói rõ bên nào nặng ký hơn. Có thể trình bày bất lợi trước, sau đó giải thích lợi ích và so sánh trực tiếp. Nếu nghiêng về bất lợi, làm ngược lại.",
+        "Ví dụ: “A coding club can mean extra screen time for children. However, if sessions are short and supervised, I believe the lasting benefit of learning to solve problems outweighs this limited increase in screen time.”",
+        "Câu sau cho biết vì sao tác giả coi lợi ích lớn hơn: thời gian nhìn màn hình có thể giới hạn, còn kỹ năng giải quyết vấn đề dùng được lâu dài. Chú ý thứ tự: “A outweighs B” nghĩa là A đáng kể hơn B.",
+        "Thử ngay: “Some cities are replacing parking spaces with cycle lanes. Do the advantages outweigh the disadvantages?” Viết ba câu: nêu một bất lợi, một lợi ích và lý do bạn coi một bên quan trọng hơn. Nếu bỏ từ “outweigh”, người đọc còn hiểu vì sao bạn chọn bên đó không?"
       ],
       examples: [
         { kind: 'model', text: 'Novel technological developments have altered how children spend their leisure time. Despite some obvious disadvantages of this trend, I believe that these are outweighed by the advantages.', vi: 'Mở bài.' },
@@ -725,14 +666,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng 2-part question (đề có 2 câu hỏi)',
       goal: 'Viết bài cho đề có 2 câu hỏi: mở bài trả lời ngắn cả 2, mỗi thân bài trả lời đầy đủ 1 câu hỏi, không bỏ sót vế nào.',
       points: [
-        'Dạng đề có 2 yêu cầu. Đề mẫu: cấu trúc gia đình và vai trò các thành viên đang thay đổi. What kinds of changes can occur? Do you think these changes are positive or negative? Đây là bài Task 2 cuối của khoá.',
-        'Mở bài: câu 1 paraphrase topic (In recent years → In the past few decades; role → responsibilities; are gradually changing → have altered greatly). Câu 2 trả lời ngắn cả 2 câu hỏi: There are some important changes that have taken place, and I believe that these changes have both benefits and drawbacks (hoặc are totally positive / totally negative).',
-        'Thân bài 1 trả lời câu hỏi 1, thân bài 2 trả lời câu hỏi 2. Kết bài chỉ cần paraphrase lại mở bài.',
-        'Một câu hỏi có 2 vế (cấu trúc gia đình VÀ vai trò các thành viên) thì trả lời cả 2 vế, mở mỗi vế bằng In terms of... / Regarding... Bỏ sót vế nào là mất điểm Task Response.',
-        'Triển khai ý bằng cách tự hỏi "tại sao" và "kết quả là gì": chi phí sống tăng → người ta không sinh nhiều con → gia đình hạt nhân, gia đình 1 người phổ biến hơn.',
-        'Thân bài 2 (vừa lợi vừa hại): In my opinion, those changes have both positive and negative consequences. The major benefit is that... However,... Lợi: con trong gia đình nhỏ có cơ hội học tốt hơn, du học. Hại: bố mẹ đều đi làm, quá bận để chăm con.',
-        'Từ vựng gia đình: generations living under the same roof, nuclear families, one-person households, the cost of living, prevent sb from V-ing, take on the role of the primary breadwinner, homemaker, gain qualifications, pursue their own careers, family financial burdens are shared by both fathers and mothers, better education opportunities, study abroad, international qualifications, ensure them a better job, offspring (con cái), parental care and guidance, engage in criminal activities, ruin their future.',
-        'Ngữ pháp: undergo changes (trải qua thay đổi); too + tính từ + to V (too busy to take care of); both... and...; câu kết dùng be + tính từ: these changes are both beneficial and detrimental.'
+        "Với đề có hai câu hỏi, ghi nháp 1 và 2 rồi viết một câu trả lời ngắn cho mỗi câu. Kiểm tra thêm chữ “and”: đôi khi ngay trong câu thứ nhất đã có hai nội dung cần bàn.",
+        "Ví dụ: “How have family size and the roles of parents changed? Are these changes positive?” → “In some households, parents are raising fewer children and sharing childcare more evenly. I see these changes as positive because they can give each parent more time with each child.”",
+        "“Fewer children” trả lời phần quy mô gia đình, “sharing childcare” trả lời phần vai trò cha mẹ. Câu tiếp theo đánh giá hai thay đổi. Chỉ viết về số con sẽ bỏ sót một nửa câu hỏi đầu tiên.",
+        "Khi viết cả bài, dùng đoạn thân bài thứ nhất để phát triển câu trả lời 1, đoạn thứ hai để phát triển câu trả lời 2. Nếu đoạn sau đánh giá thay đổi, nhớ đánh giá đúng những thay đổi đã nêu ở đoạn trước.",
+        "Thử ngay: “How has online shopping changed the way people choose and pay for goods? Are these changes beneficial?” Viết ba câu: một câu về cách chọn, một câu về cách trả tiền, một câu đánh giá kèm lý do. So lại với ba từ “choose”, “pay” và “beneficial”."
       ],
       examples: [
         { kind: 'model', text: 'In the past few decades, the structure of a family and the responsibilities of its members have altered greatly. There are some important changes that have taken place, and I believe that these changes have both benefits and drawbacks.', vi: 'Mở bài.' },
@@ -751,13 +689,11 @@ window.TEACHER_COURSE = {
       title: 'Những cấu trúc quan trọng trong Writing Task 2',
       goal: 'Viết cùng một ý bằng nhiều cấu trúc khác nhau: nguyên nhân, giải pháp không dùng should, ảnh hưởng tốt và xấu.',
       points: [
-        'Video cập nhật của cô: các cấu trúc dùng lại được trong hầu hết bài Task 2. Mục đích là đổi cấu trúc liên tục, không lặp một kiểu câu trong cả bài.',
-        'A gây ra B (chủ động): A causes / leads to / results in / contributes to B. Ví dụ: Deforestation causes global warming. Đổi thêm từ đồng nghĩa: deforestation = forest clearance; global warming = climate change.',
-        'B do A gây ra (bị động): B is / are caused by A, hoặc B results from A. Ví dụ: Global warming results from increased carbon dioxide in the atmosphere. Lưu ý: result in = gây ra, result from = do... gây ra (ngược chiều nhau).',
-        'Một trong những nguyên nhân chính: One of the primary reasons for B is A / One of the primary causes of B is A. reason đi với for, cause đi với of; primary = principal = main = major.',
-        'Giải pháp thay cho should: It is necessary for sb to V; One of the most effective solutions to tackle this problem would be for sb to V; hoặc đổi sang bị động: More money should be spent on education.',
-        'Ảnh hưởng xấu: A has a negative effect on B (negative = severe = adverse = harmful = detrimental; effect = impact; dùng adverse thì đổi a thành an), hoặc A negatively affects B (negatively = severely = adversely = detrimentally). effect là danh từ, affect là động từ.',
-        'Ảnh hưởng tốt: A has a positive / beneficial effect on B, hoặc A positively / beneficially affects B. Chủ ngữ số nhiều thì have, affect không thêm s: Technological advances have a positive effect on our lives.'
+        "Muốn viết lại câu mà không đổi nghĩa, trước hết xác định đâu là nguyên nhân A, đâu là kết quả B. “A results in B” đi từ nguyên nhân tới kết quả. “B results from A” đi theo chiều ngược lại. “B is caused by A” cũng đặt kết quả lên đầu.",
+        "Ví dụ: “A shortage of buses can result in longer waits.” → “Longer waits can result from a shortage of buses.” Cả hai câu đều nói thiếu xe có thể khiến khách chờ lâu; giữ “can” để không biến một khả năng thành điều chắc chắn.",
+        "Để nói về tác động, chọn động từ “affect” hoặc danh từ “effect”: “Noise can affect sleep” và “Noise can have a negative effect on sleep”. Muốn nhấn mạnh lợi ích, có thể dùng “have a positive effect on”.",
+        "Đề xuất giải pháp không nhất thiết phải dùng “should”. Thử “One solution is for schools to start later.” Sau “for” là người thực hiện; sau “to” là động từ nguyên mẫu. Chỉ dùng “It is necessary for…” khi thực sự muốn nói biện pháp đó là cần thiết.",
+        "Thử ngay: Viết lại “Late-night deliveries can result in noise complaints” bằng “result from”. Sau đó viết một câu dùng “One solution is for…” để đề xuất cách giảm tiếng ồn. Tự kiểm: đã giữ đúng chiều nguyên nhân, giữ “can” và nêu rõ ai thực hiện chưa?"
       ],
       examples: [
         { kind: 'model', text: 'Deforestation causes global warming. / Deforestation leads to global warming. / Deforestation results in global warming. / Deforestation contributes to global warming.', vi: 'A gây ra B: 4 cách.' },
@@ -781,13 +717,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Agree or Disagree (không đồng ý hoàn toàn)',
       goal: 'Viết bài không đồng ý hoàn toàn: tách nhận định của đề thành từng phần, mỗi thân bài phản bác một phần bằng 2 lý do có ví dụ.',
       points: [
-        'Agree or Disagree là dạng ra nhiều nhất trong năm. Bài này là hướng không đồng ý hoàn toàn (bài 24 là đồng ý hoàn toàn, bài 30 là đồng ý một phần). Đề thi thật ngày 30/3/2017: nên cấm mọi hình thức quảng cáo vì quảng cáo vô ích, thậm chí gây hại.',
-        'Mở bài: Some people believe that + paraphrase nhận định (a ban on → a complete prohibition on; all forms of → all kinds of; society would benefit from X → X would benefit society; serves no useful purpose → is totally useless; can be damaging → can cause a lot of damage). Rồi: I totally disagree with this point of view.',
-        'Tách đề thành từng phần: nhận định có 2 phần (cấm quảng cáo có lợi cho xã hội; quảng cáo vô ích và gây hại) → Body 1 phản bác phần 1, Body 2 phản bác phần 2. Chia rõ như vậy thì viết không bị rối.',
-        'Mỗi thân bài mở bằng 1 câu giới thiệu (I believe that society would suffer a great deal if... / I also think that advertising brings a wide range of benefits to society without causing any harm), rồi 2 lý do: The first reason is that... Another reason is that... hoặc This can be explained by the fact that... Moreover,...',
-        'Ý tưởng bài mẫu: cấm quảng cáo → hàng triệu người mất việc; chính phủ mất một nguồn thu thuế lớn; quảng cáo cho người mua thông tin để chọn tốt hơn (chọn dầu gội); quảng cáo mở mang kiến thức (cháu xem quảng cáo đồ công nghệ).',
-        'Kết luận: In conclusion, for the reasons mentioned above, I would argue that... (paraphrase lại mở bài: a complete prohibition on → a total ban on). Bài mẫu do cô viết, khoảng 270 từ; cô cho biết bài được chấm band 8.5.',
-        'Cụm hay: suffer a great deal, be banned / prohibited / made illegal, create a range of job opportunities, face unemployment, have a severe impact on, make significant contributions to, lose a huge amount of tax revenue, advertising agencies, issue sb with a business licence, provide sb with information about, make better shopping choices, TV commercials = adverts = advertisements, digital gadgets = technological devices, enrich people\'s knowledge about various aspects of life, serve many useful purposes.'
+        "Khi hoàn toàn phản đối, xác định chính xác kết luận bạn bác bỏ và lý do đề dùng để bảo vệ nó. Chẳng hạn, “Nên cấm mọi quảng cáo vì quảng cáo vô ích” gồm một đề xuất và một nhận định. Hãy xử lý cả hai.",
+        "Trong đoạn đầu, giải thích vì sao lệnh cấm toàn diện có thể gây bất lợi. Sang đoạn sau, nêu một trường hợp quảng cáo thực sự có ích. Một ví dụ cụ thể đủ để bác bỏ chữ “mọi”; bạn không cần chứng minh tất cả quảng cáo đều tốt.",
+        "Ví dụ: “I completely disagree with a blanket ban on advertising. A new café, for instance, may rely on local adverts to reach its first customers. An advert that lists prices also helps customers compare options before they visit.”",
+        "“A blanket ban” là lệnh cấm không chừa trường hợp nào. Hai câu sau nhìn từ phía quán và phía khách. Khi đề còn nói quảng cáo có thể gây hại, hãy giải thích vì sao xử lý quảng cáo sai lệch phù hợp hơn cấm tất cả.",
+        "Thử ngay: “All homework should be abolished because it serves no purpose. To what extent do you agree or disagree?” Viết ba câu theo hướng phản đối: bác đề xuất, nêu một hậu quả nếu bỏ hết bài tập, rồi cho một ví dụ về bài tập có ích. Bạn đã trả lời cả “all” và “no purpose” chưa?"
       ],
       examples: [
         { kind: 'model', text: 'Some people believe that a complete prohibition on all kinds of advertising would benefit society because it is totally useless and can even cause a lot of damage. I totally disagree with this point of view.', vi: 'Mở bài.' },
@@ -806,14 +740,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng Agree or Disagree (đồng ý một phần)',
       goal: 'Viết bài đồng ý một phần: thân bài 1 nói vì sao bạn đồng ý một phần, thân bài 2 nêu ý kiến riêng mà bạn cho là tốt hơn.',
       points: [
-        'Hướng thứ 3 của dạng Agree or Disagree: đồng ý một phần, phần còn lại có ý kiến khác. Đề mẫu: The best way to solve the world\'s environmental problems is to increase the cost of fuel.',
-        'Mở bài: câu 1 paraphrase (It is believed that the most effective solution to combat environmental issues is to raise fuel prices). Câu 2: While I accept that ABC (this measure could have some effects in the short run), I also believe that XYZ (raising people\'s environmental awareness is by far the best approach).',
-        'Thân bài 1 nói vì sao bạn đồng ý một phần với ABC: On the one hand, I think that... + 2 lý do. Thân bài 2 nói vì sao bạn tin XYZ: On the other hand, I personally believe that this is not the best solution... This is because... Therefore, I think that...',
-        'Kết bài: In conclusion, although..., it seems to me that... is by far the most practical solution.',
-        'Mỗi thân bài mở bằng 1 câu giới thiệu. Nối lý do thứ hai bằng Another point that needs to be mentioned is that... (hay hơn The second reason is).',
-        'Ý tưởng bài mẫu: tăng giá nhiên liệu → nhà máy chuyển sang năng lượng thay thế → ít khí thải hơn; chi phí đi lại tăng → người ta đi xe buýt, đi chung xe, đạp xe. Nhưng giá nhiên liệu đã tăng mạnh mà số xe riêng vẫn tăng → cách tốt nhất là nâng cao ý thức, để mọi người tự hành động.',
-        'Từ vựng môi trường: combat environmental issues, raise fuel prices, in the short run, by far the best approach, alternative energy sources such as nuclear or renewables, replace fossil fuels, greenhouse gases and emissions, mitigate global warming and air pollution, commuting costs, carpool, cycle to work, private vehicles, exhaust fumes, at alarming rates, increase public awareness about the importance of protecting the earth, be fully aware of, be willing to take action, tackle environmental pollution, somewhat contribute to.',
-        'Ngữ pháp: rút gọn mệnh đề chủ động (..., mitigating global warming and air pollution) và bị động (exhaust fumes released into the environment); rising fuel prices mean... (rising là tính từ, prices số nhiều nên mean không có s); help (to) V. Bài mẫu do cô viết, cô cho biết đạt band 9.0.'
+        "Đồng ý một phần nghĩa là chỉ rõ bạn chấp nhận điều gì và dừng ở đâu. Với nhận định “Tăng giá nhiên liệu là cách tốt nhất để giảm ô nhiễm”, bạn có thể đồng ý rằng biện pháp này có ích nhưng không cho rằng nó tốt nhất.",
+        "Ví dụ: “While higher fuel prices may discourage some people from driving, I believe reliable public transport is a more effective way to reduce car use.”",
+        "“While” mở đầu phần bạn thừa nhận; sau dấu phẩy là quan điểm chính. Ở thân bài đầu, giải thích vì sao chi phí cao có thể khiến một số người bớt lái xe. Sang đoạn sau, xét những người vẫn phải đi làm nhưng không có tuyến xe buýt phù hợp.",
+        "Để bảo vệ lựa chọn, giải thích vì sao biện pháp thay thế khắc phục được hạn chế vừa nêu. Với ví dụ này, một tuyến xe đúng giờ giúp người đi làm có lựa chọn khác ngoài ô tô. Kết bài giữ nguyên mức độ đồng ý, đừng đổi thành phản đối hoàn toàn.",
+        "Thử ngay: “The best way to help students learn is to reduce class sizes. To what extent do you agree or disagree?” Viết ba câu: thừa nhận một lợi ích của lớp ít người, nêu một giới hạn, rồi đề xuất cách bạn thấy hiệu quả hơn và giải thích vì sao. Bạn đã trả lời chữ “best” chưa?"
       ],
       examples: [
         { kind: 'model', text: 'It is believed that the most effective solution to combat environmental issues is to raise fuel prices. While I accept that this measure could have some effects in the short run, I believe that raising people\'s environmental awareness is by far the best approach to deal with these problems.', vi: 'Mở bài.' },
