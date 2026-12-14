@@ -1046,6 +1046,12 @@
     (skill === 'speaking' && /^hs\d{2}$/.test(lesson.id) && !!lesson.video);
 
   function studySteps(skill, lesson) {
+    if (window.TEACHER_DEEP_LESSONS?.[lesson.id]) return [
+      'Đọc Ý chính theo từng mục. Dừng ở ví dụ và thử giải thích vì sao câu đó dùng được.',
+      skill === 'writing' ? 'Tự làm bài viết trước khi mở gợi ý. Chọn một lỗi trong bài làm để sửa lại.' :
+        'Tự nói thành tiếng trước khi mở gợi ý. Nghe lại hoặc nói lần hai để sửa chỗ bị khựng.',
+      'Video và phần luyện cũ vẫn ở bên dưới nếu bạn muốn học thêm.'
+    ];
     if (hasQuickWriting(skill, lesson)) return [
       'Đọc Ý chính để biết hôm nay tập câu hoặc đoạn nào. Xem ví dụ tiếng Anh và cách ví dụ triển khai ý.',
       'Viết vào ô Thử ngay. Đọc lại theo yêu cầu cuối đề rồi sửa một chỗ. Ô này không cần AI hay video.',
@@ -1203,7 +1209,50 @@
       <p data-quick-error class="video-error" role="status" hidden>Chưa lưu được. Hãy sao chép bài viết trước khi rời trang.</p>
     </div>`;
   }
+
+  function renderDeepContent(skill, lesson, detail) {
+    const id = lesson.id;
+    const drafts = loadDrafts();
+    const paragraphs = value => value.trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+    return `<section class="ios-card lesson-card lesson-deep">
+      <h4>Ý chính · Bài học đầy đủ</h4>
+      <p class="lesson-read-first">Đọc lần lượt các phần rồi tự làm bài. Nội dung bám theo bài giảng; phần áp dụng thêm và bộ bài luyện giúp bạn tập với tình huống mới.</p>
+      <p class="lesson-deep-jump"><a href="#deep-exercises-${id}">Đến bài tập tự luyện (${detail.exercises.length})</a></p>
+      ${detail.sections.map(({title, body}) => `<section class="lesson-deep-section">
+        <h5>${esc(title)}</h5>
+        <div class="lesson-deep-text">${paragraphs(body)}</div>
+      </section>`).join('')}
+      <section class="lesson-deep-practice" id="deep-exercises-${id}">
+        <h5>Bài tập tự luyện</h5>
+        <p class="lesson-deep-text">${skill === 'speaking' ? 'Nói thành tiếng trước. Bạn có thể ghi từ khóa hoặc chép lại câu đã nói vào ô bên dưới.' : 'Viết câu trả lời trước rồi mở gợi ý để tự chữa.'} Nháp chỉ lưu trên trình duyệt này.</p>
+        <ol class="lesson-deep-exercises">
+          ${detail.exercises.map(({title, prompt, answer}, i) => {
+            const key = `deep:${id}:${i+1}`, field = `deep-answer-${id}-${i+1}`;
+            return `<li><section>
+              <h6>${esc(title)}</h6>
+              <div class="lesson-deep-text">${paragraphs(prompt)}</div>
+              <div class="course-quick-write">
+                <label for="${field}">${skill === 'speaking' ? 'Ghi chú bài nói' : 'Bài làm của bạn'}</label>
+                <textarea id="${field}" class="writing-textarea is-short" rows="3" maxlength="12000" data-deep-draft="${key}">${esc(drafts[key] || '')}</textarea>
+                <p data-deep-error role="status" class="video-error" hidden>Chưa lưu được nháp. Hãy sao chép bài làm của bạn.</p>
+              </div>
+              <details class="lesson-deep-answer"><summary>Mở gợi ý và cách tự kiểm</summary>
+                <div class="lesson-deep-text">${paragraphs(answer)}</div>
+              </details>
+            </section></li>`;
+          }).join('')}
+        </ol>
+      </section>
+      ${hasQuickWriting(skill, lesson) ? `<details class="lesson-deep-answer">
+        <summary>Ô Thử ngay cũ và nháp đã lưu</summary>
+        <ul class="lesson-points">${lesson.points.filter(p => /^Thử ngay:/.test(p)).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        ${renderQuickWriting(lesson)}
+      </details>` : ''}
+    </section>`;
+  }
   function renderLessonPoints(skill, lesson, standalone) {
+    const detail = window.TEACHER_DEEP_LESSONS?.[lesson.id];
+    if (standalone && detail) return renderDeepContent(skill, lesson, detail);
     const quick = hasQuickWriting(skill, lesson);
     const notes = lesson.points.map(x => {
       const label = standalone && /^(Ví dụ|Thử ngay):\s*/.exec(x);
@@ -1309,7 +1358,11 @@ Return ONLY a JSON object:
 
     container.addEventListener('input', e => {
       const input = e.target;
-      if (input.dataset.quickDraft) {
+      if (input.dataset.deepDraft) {
+        const panel = input.closest('.course-quick-write');
+        const ok = saveDraft(input.dataset.deepDraft, input.value);
+        panel.querySelector('[data-deep-error]').hidden = ok;
+      } else if (input.dataset.quickDraft) {
         const panel = input.closest('.course-quick-write');
         const ok = saveDraft(quickDraftKey(input.dataset.quickDraft), input.value);
         panel.querySelector('[data-quick-count]').textContent = quickWords(input.value) + ' từ';

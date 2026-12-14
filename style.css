@@ -11804,3 +11804,25 @@ body.dark-mode .cam-nav-tab.active,
 .course-quick-write textarea { width: 100%; min-width: 0; box-sizing: border-box; resize: vertical; }
 .course-quick-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font-size: .875rem; }
 .course-quick-meta output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Expanded video lessons: authored text and offline self-practice. */
+.lesson-deep { min-inline-size: 0; }
+.lesson-deep .lesson-deep-section,
+.lesson-deep .lesson-deep-practice { border-block-start: 1px solid var(--border, #8a8a8a55); padding-block: 1rem; }
+.lesson-deep h5, .lesson-deep h6 { margin: 0 0 .55rem; color: inherit; }
+.lesson-deep h5 { font-size: 1.06rem; }
+.lesson-deep h6 { display: inline; font-size: 1rem; }
+.lesson-deep-text { line-height: 1.65; white-space: normal; overflow-wrap: anywhere; }
+.lesson-deep-text p { white-space: pre-line; margin: .35rem 0 .75rem; line-height: inherit; }
+.lesson-deep-jump { margin-block: .6rem 1rem; }
+.lesson-deep-jump a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+.lesson-deep-practice { scroll-margin-block-start: 6rem; }
+.lesson-deep-exercises { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
+.lesson-deep-exercises > li { margin-block-end: .85rem; padding: .75rem .65rem; border: 1px solid var(--border, #8a8a8a55); border-radius: .65rem; }
+.lesson-deep-answer { margin-block: .55rem .25rem; }
+.lesson-deep-answer > summary { cursor: pointer; padding-block: .35rem; text-decoration: underline; text-underline-offset: .16em; }
+.lesson-deep textarea { overflow-wrap: anywhere; }
+@media (max-width: 450px) {
+  .lesson-deep-exercises { padding-inline-start: 1rem; }
+  .lesson-deep-exercises > li { padding-inline: .45rem; }
+}
