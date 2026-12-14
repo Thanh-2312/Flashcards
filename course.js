@@ -1030,7 +1030,7 @@
           </div>
           <p class="group-foot">${canPickFolder
             ? 'Lần đầu, chọn thư mục chứa video bài giảng trên máy tính; các bài sau app tự mở đúng video.'
-            : 'Trên iPhone/iPad: lưu video vào ứng dụng Tệp rồi bấm "Chọn file video". Không có video trên máy này thì xem trên máy tính rồi học tiếp các phần dưới.'} File của bài này: ${esc(v.file)}</p>`}
+            : (hasStandaloneNotes(skill, lesson) ? 'Video là phần xem thêm. Trên iPhone/iPad, nếu đã lưu video trong ứng dụng Tệp, hãy bấm "Chọn file video".' : 'Trên iPhone/iPad: lưu video vào ứng dụng Tệp rồi bấm "Chọn file video". Không có video trên máy này thì xem trên máy tính rồi học tiếp các phần dưới.')} File của bài này: ${esc(v.file)}</p>`}
         ${mine && player.error ? `<p class="video-error">${esc(player.error)}</p>` : ''}
         ${v.chapters.length ? `
           <p class="how-label">Mục lục video</p>
@@ -1041,7 +1041,15 @@
   }
 
   // Cách học riêng cho từng loại bài: xem chủ động → tự nhớ lại → luyện có chữa → ôn ngắt quãng
+  const hasStandaloneNotes = (skill, lesson) => skill === 'speaking' && /^hs\d{2}$/.test(lesson.id) && !!lesson.video;
+
   function studySteps(skill, lesson) {
+    if (hasStandaloneNotes(skill, lesson)) return [
+      'Đọc Ý chính: nhận ra dạng câu hỏi, xem cách trả lời rồi đọc to ví dụ tiếng Anh.',
+      'Làm mục Thử ngay mà không nhìn ví dụ. Nói lại một lần và sửa đúng chỗ bị khựng hoặc còn thiếu ý.',
+      'Muốn tập thêm, chọn một câu ở phần Luyện tập. Video ở cuối bài nếu bạn muốn nghe giải thích thêm.',
+      'Bấm Hoàn thành bài học khi đã tự làm được bài tập. App sẽ nhắc ôn lại sau 1, 3, 7 và 14 ngày.'
+    ];
     const v = videoInfo(skill, lesson);
     const p = lesson.practice || {};
     const part = ((p.questions || [])[0] || {}).part || 1;
@@ -1170,7 +1178,22 @@
       </section>`;
   }
 
+  function renderLessonPoints(lesson, standalone) {
+    const notes = lesson.points.map(x => {
+      const label = standalone && /^(Ví dụ|Thử ngay):\s*/.exec(x);
+      if (!label) return `<li>${esc(x)}</li>`;
+      const kind = label[1] === 'Ví dụ' ? 'example' : 'try';
+      return `<li class="lesson-note lesson-note-${kind}"><strong>${esc(label[1])}:</strong> ${esc(x.slice(label[0].length))}</li>`;
+    }).join('');
+    return `<section class="ios-card lesson-card${standalone ? ' speaking-self-study' : ''}">
+      <h4>Ý chính</h4>
+      ${standalone ? '<p class="lesson-read-first">Đọc, xem ví dụ rồi tự nói. Không cần mở video để làm bài.</p>' : ''}
+      <ul class="lesson-points">${notes}</ul>
+    </section>`;
+  }
+
   function renderLesson(skill, lesson) {
+    const standalone = hasStandaloneNotes(skill, lesson);
     const list = trackOf(skill, lesson.id).lessons;
     const i = list.indexOf(lesson);
     const done = !!progress(skill)[lesson.id];
@@ -1190,13 +1213,11 @@
             <h4>Cách học bài này</h4>
             <ol class="study-steps">${studySteps(skill, lesson).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
           </section>` : ''}
-        ${renderVideo(skill, lesson)}
-        <section class="ios-card lesson-card">
-          <h4>Ý chính</h4>
-          <ul class="lesson-points">${lesson.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        </section>
+        ${standalone ? '' : renderVideo(skill, lesson)}
+        ${renderLessonPoints(lesson, standalone)}
         ${renderExamples(skill, lesson)}
         ${renderPractice(skill, lesson)}
+        ${standalone ? renderVideo(skill, lesson) : ''}
         <div class="lesson-footer">
           ${prev ? `<button type="button" class="btn-plain" data-act="open" data-id="${prev.id}">‹ Bài ${i}</button>` : '<span></span>'}
           ${done ? `<span class="lesson-done">Đã hoàn thành${nextReview}</span>`

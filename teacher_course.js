@@ -834,19 +834,18 @@ window.TEACHER_COURSE = {
       title: 'Giới thiệu kỳ thi IELTS Speaking và cách học khóa học',
       goal: 'Biết cấu trúc 3 phần thi, 4 tiêu chí chấm, những gì xảy ra trong phòng thi và cách tự học khóa này.',
       points: [
-        'Thi Speaking 11–14 phút, có thể trước, cùng ngày hoặc sau 3 kỹ năng còn lại vài ngày.',
-        'Part 1 (4–5 phút): giám khảo hỏi chủ đề quen thuộc (family, hobbies, friends...), thường 3 chủ đề, mỗi chủ đề 3–4 câu. Part 2: nhận tờ đề, giấy và bút chì, 1 phút chuẩn bị rồi nói khoảng 2 phút một mình, quá 2 phút giám khảo sẽ dừng. Part 3 (4–5 phút): hỏi đáp sâu hơn về chủ đề của Part 2, khá học thuật, cần chuẩn bị kỹ nếu muốn 6.5+.',
-        '4 tiêu chí: trôi chảy và mạch lạc, vốn từ vựng, ngữ pháp (đa dạng và chính xác), phát âm. Giọng Anh hay Mỹ đều được, miễn phát âm đúng và rõ.',
-        'Trọng tâm từng phần: Part 1 ưu tiên trôi chảy, mỗi câu trả lời khoảng 2 câu là đủ; Part 2 ưu tiên ý tưởng và từ vựng; Part 3 ưu tiên ý tưởng, từ vựng và cấu trúc.',
-        'Phần chào hỏi, hỏi tên, kiểm tra giấy tờ chỉ là khởi động, trả lời đơn giản. Phần tính điểm bắt đầu khi giám khảo bật máy ghi âm và nói "Now, in this first part of the test...".',
-        'Cách học: học đúng thứ tự video (bài sau dùng lại công thức bài trước), chép bài giảng vào một quyển vở riêng cho Speaking, highlight cấu trúc hay, ghi chú giải thích ngữ pháp, ôn cuối ngày và cuối tuần, trước bài mới tự đóng vai giám khảo hỏi lại bài cũ.',
-        'Kinh nghiệm của cô và một bạn mất gốc (đạt 6.0 sau 9 tháng): ôn theo dạng câu hỏi, ôn theo chủ đề, chép tay bài mẫu, học từ theo cụm (collocation) để không ghép sai, tự hỏi tự trả lời, đọc to bài mẫu mỗi ngày và tra ngay cách phát âm từ chưa biết.'
+        "Bạn sẽ nói chuyện với giám khảo trong 11–14 phút. Lúc chào hỏi và xác nhận họ tên, cứ trả lời ngắn gọn. Khi được hỏi về cuộc sống của mình, hãy thêm một chi tiết để người nghe hiểu bạn hơn.",
+        "Part 1 (4–5 phút) là hỏi đáp về những chuyện quen thuộc. Sang Part 2, bạn có 1 phút ghi ý theo thẻ đề, rồi tự nói 1–2 phút. Part 3 (4–5 phút) mở rộng chủ đề đó thành các câu hỏi cần giải thích hoặc so sánh.",
+        "Ví dụ: “Where do you study best?” → “I study best in the library. At home, I keep getting distracted by my phone.” Câu đầu trả lời ở đâu; câu sau cho biết vì sao bạn chọn chỗ đó.",
+        "Cùng chủ đề học tập, Part 2 có thể yêu cầu kể về một nơi bạn thích học. Sang Part 3, nếu được hỏi vì sao sinh viên cần thư viện, hãy nghĩ đến cả những bạn không có chỗ học yên tĩnh ở nhà.",
+        "Cả bài được đánh giá qua bốn mặt: nói có trôi chảy và dễ theo dõi không, dùng từ có đúng ý không, cấu trúc câu có đa dạng và chính xác không, phát âm có dễ nghe không. Không cần bắt chước một giọng cụ thể.",
+        "Thử ngay: Trả lời lại câu hỏi trên, đổi địa điểm và lý do. Nghe lại xem có chỗ nào phải đoán ý không. Ghi một cụm bạn muốn dùng lại, rồi hôm sau thử nói mà không nhìn mẫu."
       ],
       examples: [
         { kind: 'model', text: 'Good afternoon. I\'m fine, thanks. And you?', vi: 'Chào và trả lời "How are you?" đơn giản.' },
         { kind: 'model', text: 'My full name is Nguyen Van An, but you can call me An.', vi: 'Trả lời "What\'s your full name?"' },
         { kind: 'model', text: 'Yes, sure. Here you are.', vi: 'Khi giám khảo hỏi "Can I see your identification, please?"' },
-        { kind: 'note', say: false, text: 'Now, in this first part of the test, I\'m going to ask you some questions about yourself. Let\'s talk about... → bắt đầu tính điểm.' }
+        { kind: 'note', say: false, text: 'Now, in this first part of the test, I\'m going to ask you some questions about yourself. Let\'s talk about... → chuyển từ xác nhận thông tin sang câu hỏi về bạn.' }
       ],
       practice: {
         type: 'speak',
@@ -868,14 +867,11 @@ window.TEACHER_COURSE = {
       title: 'Bảng lý do thích và không thích',
       goal: 'Có sẵn một bảng lý do giải trí, giáo dục, sức khoẻ để giải thích "tại sao" cho hầu hết câu hỏi Speaking.',
       points: [
-        'Speaking luôn phải nói "tại sao" để kéo dài câu trả lời. Học một bảng lý do dùng chung cho rất nhiều câu hỏi giúp tiết kiệm thời gian và nhớ từ lâu.',
-        'Lý do thích chia 2 nhóm: giải trí (thoải mái, thư giãn) và giáo dục (học được điều gì đó, về tinh thần hoặc thể chất).',
-        'Khung câu: It\'s + tính từ (interesting, entertaining, exciting, thrilling, relaxing / educational, useful, practical); rồi triển khai bằng It helps me + V, It\'s a great way to + V, It gives me the chance to + V, I also get the opportunity to + V.',
-        'Cụm giải trí: reduce stress, relax, unwind, clear my head, recharge my batteries, express my inner feelings, escape from reality, escape from the hustle and bustle of the city, temporarily forget all the pressures from work/daily life.',
-        'Cụm giáo dục: learn various skills such as + danh từ (problem-solving, money management, stress management, teamwork, independent thinking skills) hoặc learn how to + V (deal with difficult situations more effectively, manage my money better, curb stress, work effectively in a team, think more independently); meet people from all walks of life, explore different cultures and traditions, widen my horizons, enrich my knowledge, challenge myself, become more confident and independent, become a better version of myself, become a more well-rounded person, develop my imagination and creativity.',
-        'Cụm sức khoẻ: keep fit, stay healthy, keep in shape, improve my health, strengthen my muscles, burn excess calories, maintain a healthy weight, prevent various health problems such as high blood pressure, stroke, heart attack or even cancer.',
-        'Lý do không thích: nói ngược lại. It\'s not + tính từ; It\'s + boring/terrible/scary/difficult/stressful/noisy; It makes me + stressed/exhausted/bored/tired; I have to + V (do lots of homework, deal with difficult customers...); It doesn\'t help me + V / It doesn\'t give me the chance to + V (sau doesn\'t bỏ s).',
-        'Có hại cho sức khoẻ: unhealthy, not good for my health, harmful to, detrimental to (good đi với for, harmful/detrimental đi với to); ... can lead to various health problems such as...'
+        "Khi bí lý do, hãy nghĩ đến lần gần nhất bạn làm việc đó. Sau khi làm xong, tâm trạng, kỹ năng hay sức khỏe của bạn thay đổi thế nào? Chọn một thay đổi dễ kể nhất.",
+        "Muốn nói về thư giãn, dùng “clear my head” (để đầu óc nhẹ nhõm hơn). Nếu học được cách làm gì, dùng “learn how to…”; nếu muốn nói về vận động, thử “keep fit” (giữ dáng, duy trì thể lực).",
+        "Ví dụ: “I like walking home after class. It helps me clear my head before I start my homework.” Chi tiết “trước khi làm bài tập” cho thấy đi bộ giúp bạn lúc nào, thay vì chỉ nói chung chung là “tốt”.",
+        "Nếu không thích, gọi tên điều gây khó chịu rồi nói nó ảnh hưởng đến bạn ra sao: “I don’t enjoy running in the heat. It makes me feel dizzy.” Người nói thấy chóng mặt khi chạy dưới trời nóng.",
+        "Thử ngay: Chọn một việc bạn thích và một việc bạn ngại làm. Nói mỗi việc thành hai câu. Sau “It helps me…” dùng động từ như “relax”; sau “It makes me feel…” dùng tính từ như “tired”."
       ],
       examples: [
         { kind: 'model', text: 'I think people like gardening because it\'s a great way to relax. Being in nature helps you temporarily forget all the pressures or worries from your daily life.' },
@@ -907,13 +903,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi Do you like X?',
       goal: 'Trả lời Do you like X? bằng câu mở đầu Yes/No đa dạng cộng lý do từ bảng lý do thích và không thích.',
       points: [
-        'Do you like...? là một trong những dạng phổ biến nhất Part 1: Do you like travelling / fast food / music / playing sports / your job?',
-        'Bước 1, trả lời Yes: Yes, definitely. / Yes, absolutely. Rồi: I love/enjoy + V-ing (hỏi like thì trả lời bằng love hoặc enjoy), I\'m interested in / keen on + V-ing, I\'m a big fan of + N/V-ing.',
-        'Bước 1, trả lời No: No, definitely not. / No, absolutely not. / No, not really. Rồi phủ định: I don\'t like/enjoy..., I\'m not interested in / keen on..., I\'m not a big fan of...',
-        'Bước 2, luôn thêm lý do lấy từ bảng lý do thích và không thích: Because / This is because + mệnh đề (có chủ ngữ và động từ); Because of + danh từ hoặc cụm danh từ (because of its harmful effects on my health).',
-        'Động từ làm chủ ngữ thì thêm -ing: Listening to music helps me relax. Watching movies is a great way to relax.',
-        'Tính từ -ing nói về tính chất của sự vật (This movie is so boring), tính từ -ed nói về cảm xúc của người (It makes me feel bored).',
-        'every day (viết tách) là trạng từ: I do it every day; everyday (viết liền) là tính từ: everyday life.'
+        "“Do you like…?” hỏi bạn có thích không. Nêu thái độ trước, rồi kể điều khiến bạn thích hoặc ngại. “Yes, I do” và “Not really” đều là những câu mở đầu tự nhiên.",
+        "Khi nói về hoạt động, có thể dùng “I enjoy cooking” hoặc “I’m keen on cooking”. Nếu nói về một thứ, dùng “I’m a big fan of jazz”. Muốn nói không thích lắm, thêm “not”: “I’m not a big fan of jazz.”",
+        "Ví dụ: “Do you like cooking?” → “Yes, I do. I enjoy cooking because I can make dishes just the way I like them.” Bạn thích nấu vì có thể nêm nếm đúng ý mình.",
+        "Sau “because” là một mệnh đề có chủ ngữ và động từ: “because I can choose the ingredients”. Sau “because of” chỉ cần một cụm danh từ: “because of the fresh ingredients”. Tránh ghép thành “because of I can…”.",
+        "Thử ngay: Trả lời “Do you like crowded cafés?” theo cả hai hướng. Chọn một câu rồi đổi lý do từ “because it’s noisy” sang “because of the noise”."
       ],
       examples: [
         { kind: 'model', text: 'Yes, definitely. I really love travelling because it gives me the chance to meet different people and explore different cultures and traditions. I also get the opportunity to learn various skills such as problem-solving or money management skills.' },
@@ -944,11 +938,11 @@ window.TEACHER_COURSE = {
       title: 'Chiến thuật Favourite và Hardly ever',
       goal: 'Có phương án dự phòng để kéo dài câu trả lời Yes/No khi không nghĩ ra lý do.',
       points: [
-        'Khi gặp Do you like X? mà quên hoặc không áp dụng được lý do trong bảng lý do thích/không thích, dùng 2 chiến thuật dự phòng: Yes → Favourite, No → Hardly ever.',
-        'Favourite: My favourite + N + is/are + ... rồi thêm một ví dụ cụ thể trả lời who (với ai), when (khi nào), where (ở đâu), how (như thế nào).',
-        'Nói về dự định không chắc chắn thì dùng would thay cho will: I would visit this country one day in the future.',
-        'Hardly ever: I hardly ever + V (hiếm khi làm X), rồi I prefer + Y + rather than + X để nói thứ mình thích hơn. Sau prefer và rather than, nếu là động từ thì dùng V-ing.',
-        'Tránh lặp lại từ trong câu hỏi: thay business books bằng books about start-ups, entrepreneurship or things like that; thay rock music bằng this kind of music.'
+        "Nếu nghe “Do you like…?” mà chưa nghĩ ra lý do, hãy kể một thói quen. Khi thích, chọn thứ mình thích nhất trong nhóm đó. Khi không thích, kể việc mình thường làm thay thế.",
+        "Ví dụ: “Do you like sport?” → “Yes. My favourite sport is badminton. I play with my flatmate on Friday evenings.” Từ một chủ đề rộng, bạn đã thu hẹp thành một môn, một người chơi cùng và một thời điểm.",
+        "Nếu không thích: “Not really. I hardly ever watch football. I’d rather play it with friends.” Bạn hầu như không xem bóng đá vì thích tự đá hơn. “Hardly ever” đã có nghĩa là rất hiếm khi, không thêm “don’t”.",
+        "Nhớ phân biệt sở thích với tần suất. Nếu rất thích nhưng không có thời gian, bạn vẫn có thể nói “I love it, but I hardly ever get the chance.”",
+        "Thử ngay: Với “Do you like watching films?”, nói một lần theo hướng phim yêu thích và một lần theo hướng ít xem, thích làm gì khác. Mỗi lần thêm một chi tiết thật."
       ],
       examples: [
         { kind: 'model', text: 'Yes, definitely. I love playing sports. My favourite sport is badminton. I usually play badminton with my brother at the weekend at a sports centre near where I live.' },
@@ -979,12 +973,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi What kind of X do you like most?',
       goal: 'Trả lời câu hỏi "thích loại nào nhất" bằng câu mở đầu dài, tự nhiên rồi thêm lý do từ bảng lý do.',
       points: [
-        'Câu hỏi thường gặp: What kinds of books / movies / music do you like most? What kind of food do you like to eat most? What types of clothes do you like to wear most? (types = kinds).',
-        'Các bước: nói thẳng loại mình thích nhất → nêu lý do hoặc chi tiết, ví dụ (lấy từ bảng lý do thích: giải trí, giáo dục, sức khoẻ).',
-        'Câu ngắn: I like / love / enjoy + X + most. Câu dài hơn để câu trả lời không bị cụt: I love all kinds of X, but if I had to choose one, it would (it\'d) have to be... / I would go for... / I would opt for... (go for = opt for = choose).',
-        'try not to + V: cố gắng không làm gì (I try not to eat out too often); try to + V: cố gắng làm gì (They try to achieve a healthy work-life balance); try + V-ing: thử làm gì (You should try using a different shampoo).',
-        'food không đếm được khi nói về đồ ăn nói chung (home-cooked food, a lot of food and drink); foods đếm được khi nói về từng loại riêng (I\'m allergic to certain foods).',
-        'Cụm về quần áo, dùng lại được ở Part 2: comfortable and easy to wear (thoải mái, dễ mặc), be out of fashion (lỗi mốt), trendy and stylish (hợp mốt, phong cách).'
+        "“What kind of…?” hoặc “What type of…?” hỏi về một loại cụ thể. Nếu đề hỏi sách, “I like reading” chưa đủ rõ. Hãy chọn truyện trinh thám, tiểu sử, truyện tranh hoặc một thể loại bạn biết.",
+        "Nói thẳng bằng “I like … best”. Nếu bạn thích nhiều loại, mở bằng “If I had to choose, I’d go for…” (nếu phải chọn, mình sẽ chọn…). Sau đó giải thích nét riêng của loại ấy.",
+        "Ví dụ: “What kind of books do you like most?” → “I’d go for detective stories. I like trying to solve the mystery before the detective does.” Điểm hấp dẫn ở đây là được tự đoán lời giải, không chỉ là “sách thú vị”.",
+        "Đổi chủ đề thì đổi cả lý do: với đồ ăn có thể nói về hương vị, với quần áo nói về cảm giác khi mặc. “Home-cooked food” là đồ ăn nấu ở nhà nói chung; “different foods” là các loại thức ăn khác nhau.",
+        "Thử ngay: Trả lời “What kind of music do you like most?” Nêu thể loại, rồi thêm một lúc bạn thường nghe và lý do nó hợp với lúc đó."
       ],
       examples: [
         { kind: 'model', text: 'Well, I love to read all kinds of books, but if I had to choose one, I would opt for business books, because by reading business books, I can learn how to deal with difficult situations more effectively, how to work as a team and how to think more independently.' },
@@ -1016,12 +1009,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi Do you prefer X or Y?',
       goal: 'Chọn một phương án, nêu ưu điểm của cái mình thích (và nhược điểm của cái kia) rồi thêm một ví dụ cụ thể.',
       points: [
-        'Câu hỏi thường gặp: Do you prefer writing letters or sending emails? / watching movies at home or going to the cinema? / talking on the phone or chatting online? / travelling alone or in a group? / studying in the morning or in the evening?',
-        'Bước 1, chọn một phương án: I prefer X. / I prefer X to Y. / I prefer X rather than Y (to và rather than đều là "hơn là"). X, Y là động từ thì dùng V-ing: I prefer sending emails to writing letters.',
-        'Bước 2, lý do: nêu ưu điểm của cái mình thích. Câu trả lời còn ngắn thì thêm nhược điểm của cái kia, nối bằng while hoặc whereas: ..., while writing letters is more time-consuming. Cuối cùng thêm một ví dụ thật cụ thể (nhanh hơn bao lâu, tốn bao nhiêu thời gian).',
-        'Nói về thời gian: It takes + thời gian (+ for sb) + to V. or so = khoảng (several seconds or so).',
-        'Cụm hay: love the feeling of + V-ing; send sth to sb; have someone to + V (have someone to share experiences with, have someone to help you); in case of an emergency (trong trường hợp khẩn cấp); function (v) dùng cho cơ quan, cơ thể hoạt động: my brain functions most effectively...',
-        'Tránh lặp từ trong câu hỏi: sending emails → it; in a group → with my friends; alone → on my own; in the morning → from 8 am to 11 am, during that time of day.'
+        "“Do you prefer X or Y?” yêu cầu chọn giữa hai phương án. Chọn một tiêu chí để so, chẳng hạn thời gian, chi phí hoặc khả năng tập trung. Như vậy lý do của bạn sẽ giải thích được vì sao X hợp hơn Y.",
+        "Dùng “I prefer X to Y”. Giữ hai vế cùng dạng: “I prefer tea to coffee” hoặc “I prefer studying alone to studying in a group”. Không dùng “prefer X than Y”.",
+        "Ví dụ: “Do you prefer studying in the morning or at night?” → “I prefer studying in the morning. I can finish a chapter before breakfast, whereas at night I keep rereading the same page.”",
+        "“Whereas” nối hai điều trái ngược. Đọc xong một chương vào buổi sáng nhưng tối cứ phải đọc lại một trang là cách cho thấy sự khác biệt về mức độ tập trung.",
+        "Thử ngay: Chọn nhắn tin hay gọi điện. Dùng “I prefer … to …”, rồi kể một tình huống bạn cần báo tin gấp. Bạn còn chọn cách cũ không? Vì sao?"
       ],
       examples: [
         { kind: 'model', text: 'I prefer sending emails to writing letters because it\'s much faster, while writing letters is more time-consuming. For example, it can take several days or even weeks for the recipients to receive them, whereas it only takes several seconds or so to receive an email.' },
@@ -1054,14 +1046,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi Is X popular in your country?',
       goal: 'Trả lời Có, Không hoặc Còn tuỳ, kèm chi tiết về số lượng hoặc chia trường hợp theo người, thể loại, khu vực.',
       points: [
-        'Câu hỏi thường gặp: Is football / chocolate popular in your country? Are bikes / foreign language films / zoos popular in your country? Chủ ngữ số ít thì trả lời it\'s, số nhiều thì they are.',
-        'Có 3 hướng trả lời: Có + lý do, chi tiết; Không + lý do, chi tiết; Còn tuỳ + chia trường hợp.',
-        'Có: Yes, it\'s / they are very popular (in Vietnam). Phổ biến tức là có nhiều, nên chi tiết dùng từ chỉ số lượng lớn: the majority of, most, many, a lot of, a large number of, a large proportion / percentage of, hoặc số cụ thể (60–70%) với account for + %.',
-        'Mệnh đề quan hệ rút gọn dạng bị động: movies which are shown every month → movies shown every month (bỏ which và to be, giữ V3).',
-        'Không: No, not really. / No, it\'s not really popular. Chi tiết dùng từ chỉ số lượng ít: not many, very few / very little, a small number / proportion / percentage of, 20–30%, nobody / no one / no, hardly ever / rarely.',
-        'Còn tuỳ: Well, I think it really depends. / It depends on different types of people. Chia theo tuổi (young people, the younger generation, people aged 20 to 30 / older people, elderly people, the older generation, people aged 65 or over), giới tính (men, males / women, females), thu nhập (the rich, people from privileged social backgrounds / the poor, people from poor family backgrounds), nơi sống (urban dwellers, people living in big / major / large cities / rural dwellers, people living in the countryside, in rural areas).',
-        'Với vật, sự việc thì chia theo thể loại (modern / traditional music; fast food, home-cooked food, street food) hoặc theo khu vực (major cities, urban areas / small villages, rural areas; capital cities, coastal cities, mountain towns). Chia thế nào là tuỳ câu hỏi.',
-        'Không lặp popular with: Men are much more interested in..., while women prefer..., and older people seem to love... Cụm hay: can see sb + V-ing; commute / travel by + phương tiện; on a daily basis; can\'t stand sth (rất ghét, không chịu nổi).'
+        "“Is X popular in your country?” hỏi nhiều người có thích hoặc thường làm việc đó không, chứ không chỉ hỏi về bạn. Hãy nghĩ xem bạn thường thấy ai làm việc đó, ở đâu.",
+        "Nếu khá phổ biến, dùng “a lot of people…”; nếu ít gặp, dùng “very few people…”. Khi chỉ biết tình hình ở nơi mình sống, nói rõ “where I live”. Đừng tự đặt ra một tỷ lệ phần trăm.",
+        "Ví dụ: “Are bikes popular where you live?” → “It depends on the area. I see lots of students cycling around campus, but very few people ride bikes on the main road.”",
+        "“It depends on the area” nghĩa là tùy khu vực. Hai nơi trong ví dụ là khuôn viên trường và đường lớn. Bạn cũng có thể so hai nhóm tuổi hoặc hai hoàn cảnh, miễn chúng liên quan đến câu hỏi.",
+        "Thử ngay: Trả lời “Is street food popular in your country?” bằng một cảnh bạn nhìn thấy gần trường. Nếu chọn “It depends”, hãy nói rõ tùy điều gì và cho thấy hai trường hợp khác nhau."
       ],
       examples: [
         { kind: 'model', text: 'Yes, they are very popular in Vietnam. I think foreign movies account for about 60 to 70 percent of the total number of movies shown every month.' },
@@ -1093,13 +1082,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi What is the best time to do X?',
       goal: 'Nói thời điểm tốt nhất kèm lý do, hoặc trả lời Còn tuỳ (tôi thấy thế này, người khác thấy thế kia), biết kéo dài bằng cách so sánh với thời điểm không tốt.',
       points: [
-        'Câu hỏi thường gặp: What is the best time of day to study / to work out? What is the best time for rock climbing or mountain biking? What is the best time of year to find a good job in your country? What time of year is best for travelling in your country?',
-        'Hướng 1: nói thẳng thời điểm tốt nhất + lý do, chi tiết. Hướng 2: Còn tuỳ: It depends on people\'s preferences / schedules / the type of job you are talking about, rồi chia: For me, for example,... However, some people think...',
-        'Cấu trúc: X is the best time for + N/V-ing hoặc to + V; The best time for/to... is... Đổi best để không lặp: the greatest / perfect / ideal time, my favourite time to..., hoặc We should / can do X + thời điểm.',
-        'Thêm chi tiết: thủ sẵn vài hoạt động (mountain climbing, camping, fishing, sightseeing); nói rõ tháng: the summer months, which last from April to July (last + thời gian = kéo dài bao lâu); the period from June to August.',
-        'Kéo dài câu trả lời: nói thời điểm A tốt nhất rồi so sánh với thời điểm B không tốt: During the rainy season, the ground is very slippery, so it\'s quite dangerous.',
-        'find + myself / themselves... + tính từ = thấy bản thân thế nào: I find myself most energetic during this time. make it + adj (for sb) + to V: Technology has made it easier for us to keep in touch with our loved ones. Rút gọn mệnh đề quan hệ chủ động: which makes it safer → making it safer.',
-        'Không lặp thời điểm: in the morning → from 8 to 11 am → during this time. Cụm hay: the dramatic increase / significant rise in + the number of (đếm được) / the amount of (không đếm được); all year round (quanh năm); as long as (miễn là); be qualified for the job you\'re applying for.'
+        "Trước khi chọn thời điểm, nghe xem đề hỏi lúc nào trong ngày (“time of day”) hay mùa, tháng nào trong năm (“time of year”). Nêu thời điểm rồi giải thích vì sao làm việc đó lúc ấy thuận lợi.",
+        "Hai cách nói tự nhiên: “Morning is the best time to study” và “Morning is the best time for studying”. Sau “to” dùng động từ nguyên mẫu, sau “for” có thể dùng danh từ hoặc động từ thêm đuôi -ing.",
+        "Ví dụ: “What’s the best time of day to go running?” → “For me, it’s just after sunrise. The streets are quiet then, and it’s not too hot yet.” Đường vắng và trời còn mát là hai lý do cụ thể để chọn sáng sớm.",
+        "Nếu mỗi người một lịch, nói “It depends on your schedule”, rồi đối chiếu: bạn chạy sáng vì vào học muộn, còn bạn cùng phòng chỉ rảnh sau giờ làm.",
+        "Thử ngay: Chọn thời điểm phù hợp để đến thăm quê bạn. Nêu một hoạt động du khách có thể làm lúc ấy và một bất tiện nếu đến vào mùa khác."
       ],
       examples: [
         { kind: 'model', text: 'I think the summer months, which last from April to July, are the greatest time to travel around my country. This is because the weather during these months is hot and sunny, which is very suitable for outdoor activities, such as mountain climbing, camping, fishing or sightseeing.' },
@@ -1131,13 +1118,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi When was the first/last time you did X?',
       goal: 'Nói thời điểm bằng 4 cách (hoặc "không nhớ rõ nhưng đoán là"), rồi kể ngắn chi tiết và cảm nhận.',
       points: [
-        'Câu hỏi thường gặp: When was the first time you used a computer? When was the last time you went on holiday? When did you last have visitors at your house? When was the first time you spoke with someone in a foreign language? When was the last time you did something in a hurry?',
-        'Các bước: nói rõ thời điểm (năm nào, tháng nào, lúc nào) + lý do hoặc chi tiết (ở đâu, với ai, làm gì, cảm thấy thế nào).',
-        '4 cách nói thời điểm: (1) As far as I can remember, the first / last time I did X was + thời gian; (2) I first / last did X when...; (3) It\'s been + khoảng thời gian + since I first / last did X; (4) ngắn nhất: About 10 years ago. / Just a month ago.',
-        'Muốn dài hơn nữa: mở đầu bằng I\'m not really sure, but I guess... hoặc I can\'t remember exactly, but I guess... rồi nối với 1 trong 4 cách trên.',
-        'Kết bằng cảm nhận: It was an exciting trip, and we had a great time together. / We were all happy and really enjoyed the party. / What a shame! (thật xấu hổ).',
-        'Cấu trúc: buy sb sth (They bought me a new bike); spend + time + V-ing, spend + time/money + on + danh từ (The government should spend more money on space projects); come over to + V (đến nhà ai để làm gì); hold a conversation for + thời gian.',
-        'on time = đúng giờ, không sớm không trễ; just in time = vừa kịp, ngay trước khi quá muộn.'
+        "Nghe kỹ “first” (lần đầu) hay “last” (lần gần nhất). Mở bằng một mốc thời gian, rồi kể một chuyện nhỏ xảy ra lần đó. Tập trung vào lần được hỏi, đừng chuyển sang kể thói quen.",
+        "Bạn có thể nói “Last Sunday”, “I first tried it when I was ten”, “The last time I went was in June” hoặc “It’s been a year since I last went”. Chọn một cách là đủ.",
+        "Ví dụ: “When did you last take a train?” → “About three months ago. I took the night train to Hue and woke up just in time to see the sunrise.” Bạn đi tàu đêm và thức dậy vừa kịp ngắm bình minh.",
+        "Không nhớ chính xác? Dùng “I can’t remember exactly, but I think…” rồi ước lượng. Kể việc đã xảy ra bằng thì quá khứ: “take” thành “took”, “wake up” thành “woke up”.",
+        "Thử ngay: Kể lần đầu bạn nói tiếng Anh với người lạ. Nêu lúc nào, ở đâu và một cảm giác lúc đó. Sau đó đổi “first” thành “last” và kể một lần khác."
       ],
       examples: [
         { kind: 'model', text: 'Well, as far as I can remember, I first used a computer when I was in Grade 9. My dad bought me a desktop computer for my birthday and I was very excited.' },
@@ -1169,13 +1154,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi Did you do X when you were a child?',
       goal: 'Trả lời Có hoặc Không ở thì quá khứ, đổi cách nói "khi còn nhỏ" và thêm chi tiết bằng các cấu trúc find, record, help, encourage.',
       points: [
-        'Câu hỏi thường gặp: Did you enjoy doing art lessons when you were a child? Did you often listen to music when you were a child? Did you enjoy singing when you were younger? Did you do household work when you were a child? Did you see your grandparents often when you were a child? (often đọc /ˈɒfn/ hoặc /ˈɒftən/ đều được).',
-        'Trả lời Có hoặc Không, cách nào cũng thêm lý do hoặc chi tiết. Ngắn: Yes, I did. / No, I didn\'t. / No, not really. Dài: Yes, I sang a lot when I was a child. Cả câu trả lời dùng quá khứ đơn (told, was, sang).',
-        'Đổi cách nói "khi còn nhỏ": when I was a kid, when I was very small / little, when I was three years old, when I was in primary school, hoặc dài: I can\'t remember exactly how old I was, but I was probably about four or five years old.',
-        'find sb/sth + tính từ = thấy cái gì thế nào: I found it quite boring; We found the beds very comfortable (khác find myself + tính từ ở bài trước). record sb/sth + V-ing: She recorded me singing. Điểm số: get quite good / high marks in + môn; get quite poor / low marks in + môn.',
-        'Nhấn mạnh hành động: did + V nguyên mẫu (I did listen to some children\'s songs; He did love her); ở hiện tại dùng do / does + V (I do love you).',
-        'help sb with sth hoặc help sb (to) V; encourage sb to V. Việc nhà: household work = household chores (sweeping the floor, doing the dishes); become more independent and responsible.',
-        'Số + danh từ đứng trước danh từ khác thì làm tính từ, không thêm s: a 15-minute walk, a two-week trip, a 10-year-old boy.'
+        "“Did you… when you were a child?” hỏi về tuổi thơ. Trả lời “Yes, I did” hoặc “No, I didn’t”, rồi đưa người nghe về một thời điểm cụ thể như “when I was in primary school” (khi mình học tiểu học).",
+        "Khi kể chuyện đã qua, dùng “I helped” hoặc “I sang”. Sau “didn’t” thì động từ trở về dạng gốc: “I didn’t sing”, không phải “I didn’t sang”.",
+        "Ví dụ: “Did you help with the housework as a child?” → “Yes, I did. My dad taught me to cook rice when I was eight. After that, I helped him with dinner most evenings.”",
+        "Ở đây bạn kể được ai chỉ mình việc gì và thói quen sau đó. “Help someone with something” là giúp ai một việc; “encourage someone to do something” là khuyến khích ai làm gì.",
+        "Thử ngay: Hồi nhỏ bạn có thích hát không? Thêm một ký ức cụ thể. Nếu muốn kể cảm giác lúc đó, dùng “I found it fun” (mình thấy vui) hoặc “I found it embarrassing” (mình thấy ngượng)."
       ],
       examples: [
         { kind: 'model', text: 'Yes, I did. My mom told me that when I was three years old, I sang a lot. She even recorded me singing, and we still have the recording at home.' },
@@ -1207,13 +1190,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi Is X suitable for...?',
       goal: 'Trả lời Có, Không hoặc Còn tuỳ cho câu hỏi "có phù hợp không", đưa 1–2 lý do và chia trường hợp bằng If..., then...',
       points: [
-        'Câu hỏi thường gặp: Is your hometown suitable for young people to live in? Are computers suitable for young children? Are outdoor sports / bicycles suitable for people of all ages? Do you think it\'s appropriate for museums to sell things to visitors? (appropriate = suitable).',
-        'Có: Yes, I think so. / Yes, it\'s very suitable... / Yes, it would be a great idea... + lý do. Có 2 lý do thì nối bằng Plus, / Moreover, / In addition,',
-        'Không: No, I don\'t think so. / No, not really. / No, it\'s not really suitable... / No, I don\'t think it\'s a good idea... + lý do hoặc ví dụ.',
-        'Còn tuỳ: Well, I think it depends on what they use computers for. Chia 2 trường hợp: If..., then I would say yes. But if..., then... are not really suitable for them.',
-        'Cụm hay: need money for their operation and maintenance; give sb sth as a gift; loved ones = friends and family members; there are not many job opportunities; that\'s the reason why...; in search of a better job (tìm kiếm); easy to use and environmentally friendly; anyone from kids to the elderly.',
-        'Cụm về thể thao mạo hiểm: extreme sports such as rock climbing or bungee jumping are not for everyone; those who have undergone appropriate training (đã qua đào tạo bài bản); ensure that = make sure that; physically and mentally strong.',
-        'adj + enough + to V = đủ... để làm gì, enough đứng sau tính từ: strong enough to take part in those risky sports; I think he\'s strong enough to lift this bag.'
+        "Khi nghe “Is X suitable for…?” hoặc “Is X appropriate for…?”, hãy xác định hai điều: phù hợp với ai và để làm gì. Ví dụ, một nơi yên tĩnh có thể hợp để học nhưng chưa chắc hợp để tổ chức tiệc.",
+        "Nếu câu trả lời rõ ràng, chọn “Yes, I think so” hoặc “I don’t think so” rồi nêu lý do. Nếu còn tùy, dùng “It depends on…” và nói rõ điều kiện làm bạn đổi ý.",
+        "Ví dụ: “Are bicycles suitable for young children?” → “It depends on where they ride. A quiet park is fine if an adult is with them, but a busy road is too risky.”",
+        "Cùng một chiếc xe, công viên và đường đông lại cho hai kết luận khác nhau. Khi đặt điều kiện, dùng “if” (nếu). Muốn nói “đủ lớn để…”, dùng “old enough to…”, đặt “enough” sau tính từ.",
+        "Thử ngay: Quê bạn có phù hợp với sinh viên không? Hãy xét tiền thuê nhà và đường đi học. Nếu câu trả lời là “tùy”, nêu hai trường hợp có kết luận khác nhau."
       ],
       examples: [
         { kind: 'model', text: 'Yes, it would be a great idea because museums need money for their operation and maintenance. Plus, many people want to buy something at the places they visit to give to their loved ones as a gift.' },
@@ -1245,12 +1226,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi Is it easy/difficult to do X?',
       goal: 'Trả lời Dễ, Khó hoặc "Ban đầu khó, lúc sau dễ" (cách cô dùng nhiều nhất), kèm chi tiết hoặc phần khó nhất.',
       points: [
-        'Câu hỏi thường gặp: Is it difficult to learn to play a musical instrument? Is it difficult to learn another language? Is it hard to learn to ride a bike? Is it easy to travel around your city? Is it easy to learn to swim? (hard = difficult).',
-        'Dễ: It\'s very / quite / really easy (simple) to + V, hoặc It\'s not really difficult (hard, challenging) to + V. Rồi giải thích vì sao dễ, có thể thêm một ý However,...',
-        'Khó: It\'s very / quite / really difficult (hard, challenging), hoặc It\'s not really easy (simple) to + V. Triển khai bằng phần khó nhất: I think the hardest part is...',
-        'Ban đầu khó, lúc sau dễ (cách cô thích nhất vì dễ kéo dài và khoe được từ vựng): It\'s always quite difficult at the beginning when you try something new. X is not an exception. At first, + khó khăn..., but after a while, things begin to get a bit easier.',
-        'Cụm hay: catch a bus, take a taxi or hire a motorbike to get around the city (get around = travel around); the traffic gets crazy during rush hour; be afraid of water; breathe underwater; memorise new words, sentence structures and grammatical points; pronunciation is the hardest part for beginners; fall off your bike; your fingers can hurt a lot.',
-        'Tốn thời gian: It takes + thời gian + for sb/sth + to V (It took three months for the project to be completed); It takes + sb + thời gian + to V (It took us three hours to get there). Lấy làm ví dụ: Take... as an example (Take Hoi An as an example) hoặc For example,...'
+        "“Is it easy to…?” và “Is it difficult to…?” hỏi mức độ khó. Đừng chỉ nói “Yes” vì câu hỏi có thể đảo chiều. Gọi tên việc dễ hoặc khó nhất để người nghe hiểu bạn đang nói phần nào.",
+        "Nếu thấy khó, thử “The hardest part is…” (phần khó nhất là…). Nếu ban đầu khó nhưng sau đó đỡ hơn, dùng “At first…” để kể trở ngại và “After a while…” để kể điều đã thay đổi.",
+        "Ví dụ: “Is it hard to learn to swim?” → “At first, I kept swallowing water. Once I learnt to breathe out underwater, swimming got much easier.”",
+        "Bạn đã chỉ ra bước ngoặt: học cách thở ra dưới nước. Muốn bổ sung thời gian, nói “It took me two weeks to get the hang of it” (mình mất hai tuần mới quen cách làm).",
+        "Thử ngay: Việc nghe tiếng Anh có khó không? Chọn một chỗ bạn hay vấp, như không nghe ra ranh giới giữa các từ. Kể một cách bạn đã thử và nó giúp được gì."
       ],
       examples: [
         { kind: 'model', text: 'Yes, it\'s very easy to travel around Ho Chi Minh City. You can catch a bus, take a taxi or hire a motorbike to get around the city. However, the traffic is not always good. It gets crazy during rush hour.' },
@@ -1282,12 +1262,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi What do you dislike about X?',
       goal: 'Nói điều mình không thích bằng 3 cách: nói thẳng, nói vòng (thích nói chung nhưng...), hoặc liệt kê vài điều.',
       points: [
-        'Câu hỏi thường gặp: What do you dislike about parties? What don\'t you like about your job? (What don\'t you like = What do you dislike) What do you dislike about eating in restaurants / living in a big city? What don\'t you like about listening to live music?',
-        'Cách 1, nói thẳng: I don\'t really like / love... + lý do, chi tiết. Ngắn gọn nhất.',
-        'Cách 2, nói vòng (cô thích nhất vì kéo dài được): Well, generally speaking, I love X, but sometimes... hoặc Well, generally speaking, I love X, but the only thing I don\'t really like about X is (that)...',
-        'Cách 3, liệt kê: Well, there are a few things that I don\'t really love about X. First, / Firstly, / The first thing is... Second, / The second thing is... Finally,...',
-        'Kết gọn ý: ..., but apart from that, I\'m fine (ngoài điều đó ra thì tôi ổn). Khó, dễ cho ai: It\'s hard / difficult / easy (for sb) to + V: It\'s really hard for me to calculate my spending at the end of the month.',
-        'Cụm hay: loud music, too much drinking, get drunk, behave weirdly; they don\'t take cards (không nhận thanh toán thẻ), pay in cash, pay by card; work overtime, exhausted; the air is seriously polluted; put on a face mask; get stuck in traffic jams; on the way to and from work; the crowd shout and even scream.'
+        "“What do you dislike about…?” hỏi cụ thể điểm nào khiến bạn không thích. Nêu đúng điểm đó, rồi cho biết nó gây bất tiện gì. Bạn vẫn có thể thích những mặt khác của cùng một việc.",
+        "Nói thẳng bằng “I don’t really like…”. Nếu nhìn chung vẫn thích, dùng “I enjoy…, but…”. Nếu có nhiều điều muốn nói, chọn hai ý rõ nhất thay vì đọc cả danh sách.",
+        "Ví dụ: “What do you dislike about going to concerts?” → “I love live music, but I hate the queues. Last time, I missed the first song because I was still waiting outside.”",
+        "Người nói thích nghe nhạc trực tiếp nhưng ngại xếp hàng. Chi tiết lỡ mất bài đầu tiên giúp người nghe hiểu hàng dài gây phiền thế nào.",
+        "Thử ngay: Chọn một điểm bạn không thích ở thành phố mình sống. Nói tác động của nó theo mẫu “It’s hard for me to…” (mình khó mà…). Đừng dừng ở câu “The traffic is bad”."
       ],
       examples: [
         { kind: 'model', text: 'Well, I don\'t really like going to parties where there\'s loud music and too much drinking. People talk a lot and even behave weirdly when they get drunk.' },
@@ -1319,14 +1298,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi How often do you do X?',
       goal: 'Nói mức độ thường xuyên bằng đúng từ chỉ tần suất, rồi thêm chi tiết khi nào, với ai, làm gì.',
       points: [
-        'Câu hỏi thường gặp: How often do you go out with friends? / watch programmes or read articles about wild animals? / buy new clothes for yourself? / sing now? / make telephone calls?',
-        'Công thức: mức độ thường xuyên + lý do, chi tiết (khi nào, với ai, làm gì). Bắt buộc có từ chỉ tần suất, và nên nói khác câu hỏi: thay "I make telephone calls every day" bằng "I have to call my clients every day to...".',
-        'Rất thường xuyên: always, all the time, every day, almost every day, five days a week, very often / very frequently, a lot. Thường xuyên: usually, often, regularly, frequently, quite often, 2 or 3 times a week.',
-        'Thỉnh thoảng: sometimes, occasionally, once or twice a week, not often, don\'t usually, every two months, every now and then, once in a while. Hiếm khi: rarely, seldom, hardly ever, almost never, once in a blue moon. Không bao giờ: never. Thứ tự giảm dần: always → usually / normally → often → sometimes → occasionally → hardly ever → never.',
-        'none of làm chủ ngữ: văn trang trọng dùng động từ số ít (None of these pens works), văn nói thường dùng số nhiều (none of us have to work).',
-        'call (động từ) + người, không có giới từ: My brother called me from Spain; call (danh từ): make a call to sb. contact (động từ) + người: I\'ve been trying to contact you all day; contact (danh từ): have contact with, keep in contact with sb.',
-        'too + tính từ / trạng từ + to V = quá... nên không...: I\'m too shy to sing; He is too weak to lift the bag (too đã mang nghĩa phủ định).',
-        'Cụm hay: go out for dinner, go to see a movie; wildlife and their habitats; prey and predators; documentaries; I\'m not a big fan of shopping; clothes that feel comfortable.'
+        "“How often…?” hỏi bao lâu một lần. Nói tần suất trước. “On Sundays” cho biết bạn làm vào hôm nào; “every Sunday” mới nói rõ tuần nào bạn cũng làm.",
+        "Nếu nhớ số lần, dùng “once a week” (mỗi tuần một lần), “twice a month” (mỗi tháng hai lần) hoặc “every two weeks” (hai tuần một lần). Không nhớ chính xác thì dùng “often”, “sometimes”, “hardly ever” hoặc “never”.",
+        "Ví dụ: “How often do you call your parents?” → “I usually call them twice a week, on Wednesdays and Sundays. That’s when we’re all free after dinner.” Lịch cả nhà cùng rảnh giải thích vì sao bạn gọi vào hai ngày đó.",
+        "“Usually” thường đứng trước động từ chính: “I usually call home”. Với động từ “be”, đặt sau: “I’m usually free after dinner”. “Hardly ever” là hầu như không, khác với “never” là không bao giờ.",
+        "Thử ngay: Trả lời “How often do you eat out?” một lần bằng số lần cụ thể, một lần bằng từ chỉ tần suất. Thêm người bạn hay đi cùng hoặc lý do khiến lịch thay đổi."
       ],
       examples: [
         { kind: 'model', text: 'We just meet once a week at the weekend when none of us have to work. We usually go out for dinner or go to see a movie.' },
@@ -1358,13 +1334,11 @@ window.TEACHER_COURSE = {
       title: 'Dạng câu hỏi How has X changed?',
       goal: 'Nói X thay đổi nhiều hay ít, so sánh quá khứ với hiện tại bằng đúng thì (quá khứ đơn, hiện tại, hiện tại hoàn thành).',
       points: [
-        'Câu hỏi thường gặp: How has your hometown changed in recent years? How has education changed in the past 10 years? How have shops changed in your town in the last five years? How have TV shows in your country changed over the years? In what ways have families in your country changed in recent years? (In what ways = How).',
-        'Thay đổi nhiều: (I have to say that) it has changed a lot / a great deal / quite a bit / significantly. Rồi nói quá khứ thế nào, bây giờ thế nào.',
-        'Thay đổi ít: It hasn\'t changed much. / It has changed very slightly. Rồi: The only change is that...',
-        'Thì đi theo mốc thời gian: in the past, several years ago, ten years ago, a decade / a few decades ago, not so long ago → quá khứ đơn; now, today, these days, nowadays → hiện tại đơn hoặc tiếp diễn; recently, in recent years → hiện tại hoàn thành (have/has + V3). Bị động hiện tại hoàn thành: have/has been + V3 (have been constructed).',
-        'Hiện tại hoàn thành dùng cho việc đã bắt đầu trong quá khứ, vẫn còn ở hiện tại và có thể tiếp tục. Đổi "in recent years" để không lặp: in recent times, over the past few years / decades, since I was a child.',
-        'So sánh bằng: as + tính từ / trạng từ + as; không bằng: not as... as (e-learning was not as popular as it is now). access (động từ) + sth; danh từ: have access to sth. an increasing number of = more and more (học thuật hơn).',
-        'Cụm hay: the main streets have become much wider; high-rise buildings = tall buildings; small and family-run shops; take card payments; dominate our television screens; globalisation and the influence of Western cultures; three or four generations lived under the same roof; nuclear and single-parent families; take on the role of the family breadwinner; take on childcare responsibilities.'
+        "“How has X changed?” hỏi sự khác nhau giữa trước đây và bây giờ. Chọn một điểm dễ hình dung, như thời gian đi học. So cùng điểm đó ở cả hai mốc thì người nghe sẽ thấy điều gì thực sự thay đổi.",
+        "Nhìn từ quá khứ đến nay, nói “It has changed a lot” hoặc “It hasn’t changed much”. Đến mốc đã qua như “five years ago”, kể bằng thì quá khứ. Chuyển sang “now” thì nói về hiện tại.",
+        "Ví dụ: “How has transport in your neighbourhood changed?” → “It’s improved a lot. Five years ago, I had to take two buses to campus. Now there’s a direct bus.”",
+        "“It’s improved” là “It has improved”. Việc trước đây phải đổi xe, bây giờ có tuyến đi thẳng giải thích rõ chữ “improved”. Nếu thay đổi ít, dùng “The only change is that…” rồi nêu đúng một điểm.",
+        "Thử ngay: So sánh cách bạn học tiếng Anh hồi cấp ba và hiện nay. Ghi hai từ khóa “then” và “now”, nói về cùng một việc ở cả hai mốc rồi kiểm tra thì của động từ."
       ],
       examples: [
         { kind: 'model', text: 'I have to say that it has changed a great deal. A few decades ago, the main streets were very narrow, and there were not many tall buildings. But recently, the main streets have become much wider, and lots of shopping malls and high-rise buildings have been constructed.' },
@@ -1397,14 +1371,12 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả người, khung 5 phần (bài mẫu: ông của tôi)',
       goal: 'Nói đủ 2 phút cho mọi đề tả người bằng khung 5 phần: mở đầu, thông tin cơ bản, cốt lõi (tính cách), cảm nhận, kết.',
       points: [
-        'Part 2: nhận cue card có đề "Describe..." và phần You should say với 2–4 gợi ý (bullet points), được 1 phút chuẩn bị rồi nói khoảng 2 phút. Cô chia Part 2 thành 7 chủ đề chính; bài này là tả người (người chăm sóc bạn khi nhỏ, người nổi tiếng muốn gặp, một giáo viên...).',
-        'Thay vì nói theo từng gợi ý, dùng khung 5 phần cho mọi đề tả người (nói được 1 phút 40 giây đến 2 phút, đổi đề vẫn dùng được): (1) Mở đầu, (2) Thông tin cơ bản, (3) Cốt lõi, (4) Cảm nhận, (5) Kết. Phần cốt lõi thường dài nhất (1 phút đến 1 phút 30).',
-        'Mở đầu: I\'m going to talk about + người + paraphrase đề (looked after → took very good care of; as a child → when I was little). Tên riêng hoặc người cụ thể cả hai bên đều hiểu (my grandpa) thì có dấu phẩy trước who.',
-        'Thông tin cơ bản (không cần nói hết): tên (His name\'s...), tuổi (He\'s 70 years old now), nghề (She\'s a doctor / He retired from the bank five years ago), sống ở đâu, với ai (He lives with my parents in Dong Nai province), sở thích (He likes... in his spare time).',
-        'Mẹo kéo dài thông tin cơ bản: tên tiếng Anh + tên tiếng Việt; tuổi bây giờ + sinh nhật tháng sau (but he\'ll turn 71 next month); thêm kinh nghiệm (She has over 30 years\' teaching experience); xưa và nay (He used to live..., but now he lives... / but he moved to... several years ago).',
-        'Cốt lõi là tính cách: chọn 2–3 tính cách dùng được cho mọi kiểu người (knowledgeable, caring, kind and generous). Cách nói: He/She is very / so / really + tính từ, hoặc He/She is a very + tính từ + person. Mỗi tính cách triển khai bằng chi tiết, giải thích hoặc 1 câu chuyện; đánh dấu bằng First, / Second, / Finally,',
-        'Thủ sẵn 1 câu truyền cảm hứng đơn giản (Never give up. / Keep trying.) và cụm: during his younger years, encounter (= face) various problems / challenges, pass on to, put your heart into, be busy with work, naughty, engage in (= take part in) voluntary activities, local environmental campaigns, community service projects.',
-        'Cảm nhận: yêu, nhớ, ngưỡng mộ, muốn gặp trong tương lai, muốn thăm thường xuyên hơn: Although I\'m quite busy with work now, I still manage to go back home to visit him every two months (manage to V = sắp xếp làm được). Kết 1 câu: So, if I had to talk about + đề (vội thì lấy lại nguyên đề), it would have to be...'
+        "Đề Part 2: Kể về người đã chăm sóc bạn hồi nhỏ. Trong 1 phút chuẩn bị, đọc các gợi ý trên thẻ rồi ghi từ khóa. Với đề này, bạn có thể ghi: ông ngoại, sau giờ học, kiên nhẫn, tập đi xe đạp, tự tin.",
+        "Có thể xếp ý thành năm phần: giới thiệu người đó, kể hai người thường ở bên nhau khi nào, kể một chuyện cho thấy tính cách, nói cảm nhận rồi khép lại bằng điều bạn còn nhớ. Đây là cách sắp ý, không phải khuôn bắt buộc.",
+        "Dành phần lớn thời gian cho câu chuyện. Thay vì kể ông tốt bụng và kiên nhẫn rồi dừng lại, hãy nhớ lúc bạn gặp khó khăn, ông đã làm gì và chuyện kết thúc ra sao.",
+        "Ví dụ: “My grandpa taught me to ride a bike. Every time I fell off, he helped me up and asked if I wanted another go. He never made me feel slow.”",
+        "“Another go” là thử thêm lần nữa. Việc ông để bạn tự quyết định có tập tiếp hay không khiến người nghe thấy ông kiên nhẫn, ngay cả khi bạn không nói từ “patient”.",
+        "Thử ngay: Dùng năm từ khóa của riêng bạn để nói 1–2 phút. Nghe lại: người đó đã chăm sóc bạn thế nào? Nếu mới kể tuổi và nghề nghiệp, bớt một chi tiết để kể thêm một kỷ niệm."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about my grandpa, who took very good care of me when I was little.', vi: 'Mở đầu.' },
@@ -1438,13 +1410,12 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả người nổi tiếng bạn muốn gặp (Emma Watson)',
       goal: 'Áp khung 5 phần cho đề người nổi tiếng, học thêm 3 nhóm tính cách: mạnh mẽ và truyền cảm hứng, tốt bụng và hào phóng, có khiếu hài hước.',
       points: [
-        'Đề: Describe a famous person you\'d like to meet. Dùng lại khung 5 phần: mở đầu, thông tin cơ bản, cốt lõi (tính cách), cảm nhận, kết.',
-        'Mở đầu: I\'m going to talk about Emma Watson, who I\'ve always wanted to meet (would like → have always wanted to; tên riêng nên có dấu phẩy trước who).',
-        'Thông tin cơ bản chỉ chọn vài ý (tên đã nói thì bỏ), ví dụ nghề: She\'s a successful actress and also an activist who takes part in many campaigns about gender equality (bình đẳng giới, cũng hay gặp trong Writing). Phần này ngắn để dành thời gian cho tính cách.',
-        'Mạnh mẽ, tự lập, truyền cảm hứng (strong, independent and inspiring). Mô típ dùng cho mọi người mạnh mẽ: be willing to stand up for anything that he/she thinks is right (sẵn sàng đứng lên vì điều mình cho là đúng). Thêm: be inspired by + N; What I\'ve learned from her is that...; as long as (miễn là); be passionate about = have a passion for; put their heart into. Có thể thêm 1 câu nói nổi tiếng (inspirational quote) của người đó; không nhớ thì bỏ.',
-        'Tốt bụng, hào phóng (kind and generous): mô típ dành thời gian cho từ thiện, tình nguyện: Although she\'s super busy with her work, she manages to spend time engaging in lots of charity work (charity work = từ thiện; voluntary work = tình nguyện) + 1 ví dụ cụ thể.',
-        'funny là từ đơn giản, nên thay bằng has a good sense of humour (có khiếu hài hước); mô típ: she\'s very good at making people laugh (be good at + danh từ / V-ing).',
-        'Cảm nhận: I really admire Emma and want to meet her one day in the future. Kết: So, if I had to talk about a celebrity I\'d love to meet, it would have to be... (celebrity = famous person, cũng là một chủ đề lớn ở Part 3).'
+        "Đề Part 2: Tả một người nổi tiếng bạn muốn gặp. Chọn người bạn có điều thật sự muốn hỏi. Nêu tên, bạn biết họ qua đâu, điều khiến bạn chú ý, ảnh hưởng đến bạn và lý do muốn gặp.",
+        "Chọn một nét dễ minh họa. Người truyền cảm hứng khiến bạn muốn làm gì? Người hào phóng đã dành thời gian giúp ai? Người có khiếu hài hước từng làm bạn bật cười trong hoàn cảnh nào?",
+        "Ví dụ: “I’d love to meet Emma Watson. I first saw her in a film, but what stayed with me was a speech she gave about equal rights. I’d ask her how she stays calm in front of a large audience.”",
+        "“What stayed with me” là điều khiến mình nhớ mãi. Câu cuối chuyển từ kể về người nổi tiếng sang lý do cá nhân: muốn học cách bình tĩnh khi đứng trước đám đông.",
+        "Muốn giải thích tác động, nói “I was inspired by…” rồi kể một việc bạn đã thử làm. Nếu không nhớ chính xác lời của người đó, diễn đạt bằng lời mình thay vì đặt câu trong ngoặc kép.",
+        "Thử ngay: Chọn người khác và viết ba từ khóa: lần đầu biết đến, điều bạn nhớ, câu muốn hỏi. Nói lại mà không đọc tiểu sử. Người nghe có hiểu vì sao bạn muốn gặp chính người này không?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about Emma Watson, who I\'ve always wanted to meet. She\'s a successful actress and also an activist who takes part in many campaigns about gender equality.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1476,14 +1447,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một giáo viên bạn biết (thầy Vinh)',
       goal: 'Áp khung 5 phần cho đề giáo viên và học thêm cách nói về phương pháp dạy, khả năng giải thích, sự truyền cảm hứng.',
       points: [
-        'Đề: Describe a teacher you know. Dùng lại khung 5 phần: mở đầu, thông tin cơ bản, cốt lõi (tính cách), cảm nhận, kết.',
-        'Mở đầu: I\'m going to talk about Mr Vinh, who was one of the greatest teachers I\'ve ever had (paraphrase "a teacher you know"; tên riêng nên có dấu phẩy trước who).',
-        'Thông tin cơ bản: tên đã nói thì bỏ; nói dạy môn gì, dạy khi nào, và dùng mẹo kéo dài nơi sống: từng sống ở đâu, giờ chuyển đi đâu (He used to live near my house but his family moved to the US several years ago).',
-        'Cách nói mới về điểm nổi bật: I was / I\'m really impressed by his/her + danh từ (ấn tượng bởi), ví dụ his unique way of teaching English. Kể về thầy cô thời đi học thì dùng quá khứ đơn.',
-        'Cụm hay: force somebody to do something (ép ai làm gì); memorise long lists of new words (học thuộc); instead (thay vào đó); attach A to B (gắn A với B); find it hard to do something (thấy khó khi làm gì).',
-        'Thêm 2 cách nói khả năng: be good at + danh từ / V-ing; be able to + V nguyên mẫu: He\'s able to explain something complicated in a much simpler way. Sau đó luôn có ví dụ cụ thể.',
-        'Truyền cảm hứng (inspiring): give somebody the motivation to do something, by telling us motivational stories of famous people who have failed thousands of times before accomplishing their goals. Có thể thêm một câu nói truyền cảm hứng; không có thật thì có thể tự nghĩ ra câu đơn giản (Keep trying, don\'t give up).',
-        'Quan trọng nhất là linh hoạt: các tính cách đã học ở 3 bài Describe a person (knowledgeable, kind and generous, inspiring...) đều dùng lại được cho người khác. Ghi chúng vào vở theo dạng tính cách → ý triển khai.'
+        "Đề Part 2: Tả một giáo viên bạn biết. Giới thiệu tên thầy cô, môn học và thời điểm bạn học. Sau đó kể một tiết học khiến bạn nhớ đến người ấy, bạn cảm thấy thế nào và bây giờ còn áp dụng được gì.",
+        "Hãy bắt đầu từ chuyện bạn từng không hiểu. Thầy cô đã làm gì khác đi? Sau đó bạn tự làm được gì? Ba câu hỏi này giúp bạn kể cụ thể thay vì chỉ khen “dạy rất hay”.",
+        "Ví dụ: “Mr Vinh was good at explaining grammar. I used to mix up ‘since’ and ‘for’, so he drew a timeline on the board. Suddenly, I could see the difference.”",
+        "Trên trục thời gian, “since Monday” chỉ mốc bắt đầu, còn “for three days” chỉ khoảng thời gian. “Was good at explaining” nghĩa là giỏi giải thích. “Was able to explain” nghĩa là đã có thể giải thích được.",
+        "Thử ngay: Nhớ lại một lần thầy cô giúp bạn hiểu bài hoặc khiến bạn muốn học tiếp. Kể sự việc bằng thì quá khứ, rồi chốt bằng một thói quen bạn vẫn giữ đến nay: “I still…”"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about Mr Vinh, who was one of the greatest teachers I\'ve ever had. He was my English teacher in secondary school. He used to live near my house, but his family moved to the US several years ago.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1516,13 +1484,12 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một toà nhà / nơi chốn (phòng trà Teaspoon)',
       goal: 'Áp khung 5 phần cho đề Describe a building: tả thiết kế, bầu không khí, sản phẩm dịch vụ và nhân viên.',
       points: [
-        'Dạng Describe a place được cô tách làm 2: building (thứ được xây lên: quán cà phê, nhà hàng, nhà, toà nhà lịch sử) và an area of land (thành phố, thị trấn, đất nước). Bài này học building, vẫn dùng khung 5 phần như Describe a person.',
-        'Mở đầu: I\'m going to talk about a tearoom which I usually go to if I need some relaxation (paraphrase "often go to relax"). Không có tên riêng thì không phẩy trước which; có tên riêng (Secret Garden, which...) thì có phẩy.',
-        'Thông tin cơ bản: tên (It has a very nice name – ...), vị trí (It\'s located on + đường + quận), diện tích (It\'s quite small / large / spacious, I think it can hold a maximum of 20 people) và một câu đánh giá với which makes it a perfect place for... Tên dài thì kéo dài: At first, it was really hard for me to remember its name.',
-        'Cốt lõi 1, thiết kế bên ngoài và bên trong: is/are decorated with (tiny flowers, coloured string lights, star and moon ornaments, colourful balloons); is/are surrounded by (tall trees, souvenir shops); is/are made of (glass, wood); There is/are... in front of / behind / outside; enjoy the breathtaking view of the city/sea.',
-        'Bầu không khí: making the atmosphere even cosier / more relaxing; câu "đinh": ... creates a very relaxing atmosphere that I can\'t really describe in words.',
-        'Cốt lõi 2, sản phẩm dịch vụ: It serves a wide range of teas/foods/drinks, including... rồi I usually order... because...; chất lượng (high/low quality); giá (cheap, affordable, reasonable, expensive) kèm số tiền: It only costs.../I only have to pay... for...; nhân viên (fast, polite, helpful, friendly; They always welcome their customers with a smile). Chọn điểm mình thích nhất: The thing that I love most about... is...',
-        'Cảm nhận: recommend something to somebody (nhớ giới từ to), kéo dài bằng mệnh đề who; This tearoom is the first place I think of whenever I want to relax. Kết: So, if I had to talk about + chép lại đề, it would have to be + tên.'
+        "Đề Part 2: Tả một nơi bạn thường đến để thư giãn. Với một quán trà như Teaspoon, mở đầu bằng tên quán, vị trí và dịp bạn thường đến. Sau đó dẫn người nghe đi từ cửa quán đến chỗ bạn hay ngồi.",
+        "Chọn một chi tiết nhìn thấy và một điều bạn cảm nhận được. “Decorated with” dùng để tả đồ trang trí, “made of” nói về chất liệu. Sau khi tả, giải thích chi tiết đó khiến bạn muốn ở lại thế nào.",
+        "Ví dụ: “There’s a little table by the window at Teaspoon. From there, I can watch the rain without hearing the traffic. That’s where I go when I need a quiet hour.”",
+        "Chiếc bàn cạnh cửa sổ giúp người nghe hình dung chỗ ngồi. Nhìn được mưa mà không bị tiếng xe làm phiền giải thích vì sao bạn thấy thư giãn.",
+        "Nối sang trải nghiệm: bạn gọi món gì, nhân viên làm gì khiến bạn nhớ? Kết bằng người bạn muốn rủ đi cùng và lý do. “I’d recommend it to…” nghĩa là “mình sẽ giới thiệu chỗ này cho…”.",
+        "Thử ngay: Ghi năm ý về một quán bạn biết: ở đâu, chỗ ngồi, âm thanh, món quen, cảm giác khi ra về. Nói 1–2 phút. Nếu bỏ tên quán, người nghe còn hình dung được nơi ấy không?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a tearoom which I usually go to if I need some relaxation. It has a very nice name – Teaspoon. It\'s located on Ly Tu Trong Street, District 1. It\'s quite small; I think it can hold a maximum of 20 people.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1555,13 +1522,12 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một nhà hàng bạn thích (Marukame Udon)',
       goal: 'Tả một nhà hàng theo khung 5 phần, thêm 3 cách kéo dài mới: so sánh với nơi khác, món chưa thử, đã giới thiệu cho bạn bè.',
       points: [
-        'Đề: Describe a restaurant you like (cùng nhóm Describe a building). Dùng khung 5 phần như bài tả người và bài tả quán trà ở video trước.',
-        'Mở đầu: I\'m going to talk about + tên (tên riêng có dấu phẩy), which is one of my favourite restaurants so far. favourite đã là "thích nhất", không nói most favourite.',
-        'Thông tin cơ bản, chọn linh hoạt: vị trí (It\'s located on Hai Ba Trung Street, District 3), diện tích (It\'s quite spacious. I think it can hold a maximum of 100 people), câu đánh giá (Although it\'s right in the city centre, it\'s on a quiet corner of the street, which makes it a perfect place for those who need a little silence to unwind...). Trong phòng thi được tưởng tượng thêm chi tiết cho câu trả lời hay hơn.',
-        'Mới: so sánh với nơi khác: Unlike some other Japanese restaurants that are quite small, this one is very spacious. Rồi thêm lý do mô típ: I think this is because the owner wants to create a comfortable environment for his customers.',
-        'Cốt lõi 1, thiết kế: It doesn\'t have any windows, but the walls are made of glass (be made of + chất liệu: glass, wood, plastic, silver), which makes it look even more spacious. The ceiling is beautifully / nicely decorated with coloured string lights and moon and star ornaments; a cosy and relaxing atmosphere I can\'t really describe in words.',
-        'Cốt lõi 2, đồ ăn và phục vụ: Speaking of food, it serves a wide range of dishes, including...; I often order... because I love the taste and the smell. Mới: I\'ve never tried...; maybe next time I\'ll give it a try. Điều thích nhất: The thing that I love most about this restaurant is its staff: fast and friendly, welcome their customers with a smile, show them to the best seat.',
-        'Cảm nhận: I\'d recommend it to anyone who loves Japanese food, hoặc mới: I\'ve recommended this restaurant to many of my friends, and they all said good things about it. Kết: So, if I had to talk about one of my favourite restaurants, it would have to be...'
+        "Đề Part 2: Tả nhà hàng bạn thích. Giới thiệu tên, vị trí và dịp bạn thường ghé. Chọn một nét của không gian, một món ăn và một trải nghiệm khiến bạn muốn quay lại, rồi nói bạn muốn giới thiệu quán cho ai.",
+        "Muốn so sánh, dùng “Unlike…” (khác với…). Chỉ so một điểm mà bạn từng trải nghiệm: chẳng hạn quán này có bếp mở nên khách được xem đầu bếp làm mì, còn quán bạn hay đến trước kia thì không.",
+        "Ví dụ: “I usually order beef udon at Marukame Udon. I love watching the cooks make the noodles. I’ve never tried the curry udon, though. Maybe I’ll give it a try next time.”",
+        "“I usually order…” nói về món quen. “I’ve never tried…” là chưa thử lần nào tính đến nay. “I’ll give it a try” chuyển sang điều muốn thử lần tới. Ba ý nối với nhau mà không cần đọc cả thực đơn.",
+        "Nếu đã giới thiệu quán, kể thêm phản ứng của bạn mình: “I recommended it to my roommate, and now we go there together.” Nếu mới nghĩ đến việc giới thiệu, dùng “I’d recommend it to…”.",
+        "Thử ngay: Chọn quán gần nhà. Nói về một điểm khác quán bên cạnh, một món bạn hay gọi và một người bạn muốn rủ đi. Nghe lại xem mỗi chi tiết có góp phần giải thích vì sao bạn thích quán không."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about Marukame Udon, which is one of my favourite restaurants so far.', vi: 'Mở đầu.' },
@@ -1594,13 +1560,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một công trình lịch sử (Bảo tàng Chứng tích Chiến tranh)',
       goal: 'Tả một địa điểm lịch sử theo khung 5 phần, phần cốt lõi tập trung vào cái đặc trưng nhất của nơi đó.',
       points: [
-        'Đề: Describe a historic building in your country, bài cuối của nhóm Describe a building. Vẫn khung 5 phần, nhưng cốt lõi khác bài quán trà và nhà hàng: tập trung vào những gì đặc trưng nhất của nơi đó.',
-        'Mở đầu: I\'m going to talk about the War Remnants Museum, which is one of the most famous tourist attractions here in Ho Chi Minh City. Cụm thay thế: one of the most popular tourist destinations / one of the most famous tourist attractions / one of the most important historic sites.',
-        'Thông tin cơ bản ngắn gọn: vị trí (It\'s located on Vo Van Tan Street, District 3) + câu đánh giá (Although it\'s right in the city centre, it\'s on a quiet corner of the street).',
-        'Cốt lõi, bên ngoài: There is / are... in front of / behind / outside...; bên trong: There are several themed rooms inside the museum (phòng trưng bày theo chủ đề). Some rooms display a wide range of photos... These photos show how... Thủ sẵn từ: military equipment, helicopters, tanks, fighter planes, fight in battle, weapons, enemies.',
-        'Đi sâu vào phần ấn tượng nhất (chuồng cọp: political prisoners were kept and tortured very brutally; dragged out of the cage; lost consciousness). Không nói sâu được thì liệt kê thêm các phòng khác. Cấu trúc so... that...: so frightening and brutal that they can\'t be described in words.',
-        'Giá vé + lý do mô típ: The admission fee is only 40,000 dong for an adult. I think the local government wants to encourage more people to visit the city\'s historic sites and to learn more about the history of the country (encourage sb to V).',
-        'Cảm nhận: I would recommend this museum to anyone who loves history or who wants to learn more about... Kết: So, if I had to talk about a historic building in Vietnam, it would have to be... Ôn lại cả 3 bài building và ghi các công thức theo 5 phần vào vở.'
+        "Khi tả một công trình lịch sử, hãy dẫn người nghe đi cùng bạn. Gọi tên nơi đó, nói nó ở đâu rồi chọn một thứ khiến bạn dừng lại lâu nhất. Với bảo tàng, đó có thể là một bức ảnh.",
+        "Đi từ ngoài vào trong: “Outside, there’s…” để giới thiệu một vật ở sân, “Inside, there are…” để chuyển sang nhiều phòng trưng bày. Đừng dừng ở tên phòng. Trong phòng ấy, bạn thấy gì?",
+        "Ví dụ: “At the War Remnants Museum, I stopped in front of a photograph of a family. What struck me was how young the children were.”",
+        "“What struck me was…” nghĩa là “Điều khiến tôi ấn tượng là…”. Người nghe hiểu vì sao bạn nhớ bức ảnh ấy. Từ đó, nói xem bạn sẽ giới thiệu nơi này cho ai và vì sao.",
+        "Thử ngay: Ghi bốn từ khóa: địa điểm, bên ngoài, bên trong, ấn tượng. Nói lại mà không nhìn mẫu. Người nghe có hình dung được một chi tiết riêng của nơi này không?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about the War Remnants Museum, which is one of the most famous tourist attractions here in Ho Chi Minh City. It\'s located on Vo Van Tan Street, District 3. Although it\'s right in the city centre, it\'s on a quiet corner of the street.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1631,14 +1595,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một đất nước, thành phố (Hàn Quốc)',
       goal: 'Tả một vùng đất theo khung 5 phần với 4 mảng cốt lõi: cảnh đẹp, ẩm thực, thời tiết theo mùa, lễ hội.',
       points: [
-        'Nhóm Describe a place chia 2 loại: building (toà nhà) và an area of land (vùng đất: thành phố, thị trấn, làng, đất nước). Bài này là vùng đất. Đề: Describe a country you would like to visit in the future / a city you have recently visited / a country where you would like to work for a short time.',
-        'Mở đầu: I\'m going to talk about South Korea, which I\'ve always dreamt of visiting. Đổi would like to: want to / would love to / have always wanted to + V; have always dreamt of + V-ing.',
-        'Thông tin cơ bản: vị trí (It\'s a country in East Asia / Southeast Asia / Southern Europe; It\'s the capital city of Vietnam; It\'s located in northern / southern / central Vietnam, on the east coast of...), quy mô (a small / large / huge country; one of the largest / most populous cities), câu đánh giá (one of the most beautiful countries in East Asia; one of the most famous tourist destinations that attract millions of tourists every year).',
-        'Cốt lõi là phần dài nhất, gồm 4 mảng: cảnh đẹp và nơi nổi tiếng (thành thị hoặc miền quê), ẩm thực (món truyền thống), thời tiết (chia theo mùa), lễ hội (các hoạt động dùng được cho mọi lễ hội). Đủ dài thì dừng, không cần nói hết.',
-        'Thành thị: international, multicultural, crowded, lively; X is a multicultural city that attracts millions of tourists every year; X is famous for its modern facilities and famous landmarks such as skyscrapers, large shopping centres, 5-star hotels and restaurants, night markets, rooftop bars, historic sites. Hoạt động: visit night markets, explore the lively nightlife, enjoy the breathtaking view of the city centre.',
-        'Miền quê: peaceful, tranquil, lovely, enchanting; X is famous for its spectacular natural landscapes such as colourful flower fields, stunning sea views, breathtaking mountain scenery, paddy fields, rice terraces. Hoạt động: escape the hustle and bustle of the city, enjoy colourful flowers blooming, rivers flowing and birds singing, take a relaxing nature walk, watch the sunset, try water sports or outdoor activities; I really love the idea / feeling of + V-ing.',
-        'Ẩm thực, cách kéo dài dùng cho mọi nước: I\'d love to try... I know I can try these dishes in Vietnam because many restaurants have them on their menus, but it would be great if I could try them right in the country where those dishes originated.',
-        'Thời tiết theo mùa: The country has four amazing seasons + I\'ve watched some travel vlogs and documentaries about..., and I\'m really amazed by the beauty of seasonal changes in nature. Each season has its own unique beauty. Lễ hội: There are various festivals celebrated in...; sing, dance and play music together, watch firework displays, participate in a parade, wear colourful costumes. Cảm nhận: I would travel with a group of friends because... Kết: So, if I had to talk about a country I\'d love to visit in the future, it would have to be...'
+        "Đề hỏi một đất nước bạn muốn đến, nên hãy kể như đang lên kế hoạch. Nêu tên nước, vị trí và điều đầu tiên khiến bạn muốn đi. “I’d love to visit…” và “I’ve always dreamt of visiting…” đều diễn tả mong muốn.",
+        "Chọn từ bốn ý: cảnh đẹp, món ăn, mùa trong năm và lễ hội. Ghép hai ý có liên quan, chẳng hạn muốn ngắm lá đổi màu nên chọn đi vào mùa thu. Không cần kể hết cả bốn.",
+        "Ví dụ: “I’d love to visit South Korea in autumn. I’ve seen photos of the red and gold leaves, and I’d like to walk through a park in Seoul to see them for myself.”",
+        "“See them for myself” là muốn tận mắt thấy. Với món ăn, bạn cũng có thể đối chiếu hai trải nghiệm: đã ăn ở Việt Nam nhưng muốn thử ở nơi món đó ra đời.",
+        "Thử ngay: Chọn một nước, một mùa và một món ăn. Trả lời “Why then?” và “Why there?”. Nếu đổi tên nước mà bài vẫn đúng nguyên xi, hãy thêm một địa điểm hoặc trải nghiệm cụ thể."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about South Korea, which I\'ve always dreamt of visiting. It\'s one of the most beautiful countries in East Asia.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1670,13 +1631,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một thành phố bạn vừa đến (Đà Nẵng)',
       goal: 'Dùng lại khung tả vùng đất cho một chuyến đi đã qua: chuyển sang quá khứ, kể hoạt động theo từng ngày, đổi cách kéo dài phần ẩm thực.',
       points: [
-        'Đề: Describe a city you have recently visited. Vẫn khung 5 phần và các cụm của bài trước, nhưng chuyến đi đã xảy ra nên chuyển hết sang quá khứ.',
-        'Mở đầu: I\'m going to talk about Da Nang, which my friends and I visited last month (nói luôn đi với ai, khi nào).',
-        'Thông tin cơ bản: It\'s a coastal city in Central Vietnam (thành phố biển); Hà Nội là the capital city; TP.HCM là one of the largest / busiest cities in Vietnam. Thêm câu đánh giá: one of the most famous tourist destinations that attract millions of tourists every year.',
-        'Cốt lõi 1, cảnh đẹp và hoạt động: This city is famous for its landmarks, such as..., and its spectacular natural landscapes, from beautiful sandy beaches to stunning mountain scenery. We spent five days there exploring many interesting places and doing loads of things together (spend + thời gian + V-ing). Kể theo ngày: We spent the first day swimming and sunbathing at the beach. We also tried various water sports, such as...',
-        'Cốt lõi 2, ẩm thực ở quá khứ: We had dinner in a very nice restaurant by the seaside and tried famous Da Nang dishes, like... Câu kéo dài đổi thì: Actually, we could have tried these dishes here in Ho Chi Minh City..., but it was great to try them right in the city where they originated (could have + V3 = lẽ ra đã có thể).',
-        'Cốt lõi 3, các ngày tiếp theo: mỗi địa điểm thêm mệnh đề which is one of Da Nang\'s most popular tourist attractions để kéo dài; stroll around, take lots of photos, an amazing experience, before heading back to the city centre, do some shopping in a famous night market, enjoy the city\'s lively nightlife.',
-        'Cảm nhận: I would definitely visit this beautiful coastal city again because there are still many places for us to discover. Kết: So, if I had to talk about a city I\'ve recently visited, it would have to be...'
+        "Đề hỏi thành phố bạn vừa đến. Mở bằng nơi nào, đi với ai, khi nào. Dùng quá khứ cho chuyến đi, nhưng vẫn dùng hiện tại để giới thiệu đặc điểm còn đúng: “Da Nang is a coastal city.”",
+        "Chọn hai khoảnh khắc theo thứ tự, thay vì đọc toàn bộ lịch trình. “We spent the first morning swimming” nghĩa là cả sáng đầu tiên chúng tôi đi bơi. Sau khoảng thời gian, động từ chỉ hoạt động có đuôi -ing.",
+        "Ví dụ: “We spent our first morning swimming at My Khe Beach. That evening, we had dinner overlooking the beach. We could have ordered the same dishes back home, but we wouldn’t have had that view.”",
+        "“Could have ordered” nói về một lựa chọn đã có nhưng bạn không chọn. Chi tiết “that view” giải thích vì sao bữa ăn ở Đà Nẵng đáng nhớ. Có thể kết bằng điều bạn muốn quay lại làm.",
+        "Thử ngay: Kể một chuyến đi qua ba mốc: sáng đầu tiên, tối hôm đó, hôm sau. Kiểm tra xem bạn đã nói điều mình thích nhất hay mới chỉ kể tên địa điểm."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about Da Nang, which my friends and I visited last month. It\'s a coastal city in Central Vietnam, and it is one of the most famous tourist destinations that attract millions of tourists every year.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1707,13 +1666,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một đất nước bạn muốn đến làm việc (nước Anh)',
       goal: 'Xoay khung tả vùng đất sang chủ đề công việc mà không lạc đề, vẫn dùng lại được các cụm của bài du lịch.',
       points: [
-        'Đề: Describe a country where you would like to work for a short time. Khác 2 đề trước (du lịch): mọi phần phải xoay quanh công việc để không lạc đề, nhưng vẫn dùng lại được nhiều cụm cũ.',
-        'Mở đầu: I\'m going to talk about England, where I\'ve always dreamt of living and working for a couple of years (for a short time → for a couple of years; have always dreamt of + V-ing; nơi chốn dùng where).',
-        'Thông tin cơ bản: câu đánh giá gắn với công việc: I\'ve watched lots of documentaries about this beautiful country, and I think it\'s one of the best countries to live and work in.',
-        'Cốt lõi 1, vì sao nhiều người đến làm việc (dùng được cho Mỹ, Úc, Singapore...): It\'s famous for its modern facilities, professional work environments, generous social benefits and high average salaries.',
-        'Cốt lõi 2, công việc cụ thể: I\'ve always wanted to work in the field of education (technology...); England has many prestigious universities (uy tín), such as..., which offer a range of great job opportunities for non-native English speakers. I\'m obsessed with British accents (rất mê), and working in England would be a golden opportunity for me to practise my English and improve my accent.',
-        'Cốt lõi 3, nối sang du lịch: This country is also well-known for its spectacular landscapes and famous landmarks. It would be great if you could combine working and travelling at the same time: work in the city centre during the week and take trips to lovely little villages at weekends to escape from the hustle and bustle of the city for a little while.',
-        'Cảm nhận: I\'d love to work in this amazing country one day in the future. Kết: So, if I had to talk about a country where I\'d like to work for a short time, it would have to be England. Ôn lại cả 3 bài tả vùng đất và ghi công thức vào vở.'
+        "Từ quyết định ở đề này là “work”. Hãy nêu quốc gia, việc bạn muốn làm ở đó và trong bao lâu. Cảnh đẹp chỉ là ý phụ, không thay được lý do chọn nơi làm việc.",
+        "Nối mỗi đặc điểm của nơi đó với một việc bạn sẽ làm: có nhóm nghiên cứu phù hợp → bạn muốn tham gia dự án nào → bạn sẽ học được gì. “Work in the field of…” là làm trong lĩnh vực nào đó.",
+        "Ví dụ: “I’d like to spend six months in England working with a transport research team. I’d love to see how they use traffic data to redesign busy junctions.”",
+        "Câu đầu cho biết nơi, thời gian và công việc. Câu sau chỉ ra kỹ năng muốn học. Nếu kể thêm chuyện đi chơi, hãy đặt nó vào lịch của mình: “At weekends, I’d explore the nearby villages.”",
+        "Thử ngay: Nói về một công việc bạn muốn thử ở nước ngoài. Bỏ hết câu tả du lịch rồi nghe lại: người nghe còn biết bạn muốn làm gì và vì sao chọn nước đó không?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about England, where I\'ve always dreamt of living and working for a couple of years. I\'ve watched lots of documentaries about this beautiful country, and I think it\'s one of the best countries to live and work in.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1744,13 +1701,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một sự kiện, lễ hội (Tết)',
       goal: 'Tả một sự kiện theo khung 5 phần: thông tin cơ bản là thời gian và ý nghĩa, cốt lõi chia TRƯỚC và TRONG sự kiện, có 3 cách kéo dài.',
       points: [
-        'Chủ đề mới: Describe an event. Đề thường gặp: Describe a festival that is important in your country / an important event in your life / an event that changed you in a positive way. Vẫn khung 5 phần.',
-        'Mở đầu: I\'m going to talk about the Tet holiday, which is one of the most important festivals in Vietnam (paraphrase "that is important in your country").',
-        'Thông tin cơ bản gồm 2 phần: thời gian, địa điểm (It takes place / starts / is celebrated...; It often lasts + thời gian: It usually starts in late January or early February, depending on the lunar calendar) và ý nghĩa hoặc nguồn gốc của sự kiện. Phần cốt lõi dài thì phần này nói ngắn.',
-        'Cốt lõi, TRƯỚC sự kiện (chuẩn bị): Thời gian + before + sự kiện (Two weeks before Tet,...): clean their houses; decorate their houses with... (ornaments, coloured string lights, colourful balloons); be busy shopping for new clothes, new shoes and new household items; people living far away return home to celebrate... with their families. Kéo dài bằng ý nghĩa của hoạt động: because they believe that cleaning helps get rid of all the bad things of the old year.',
-        'Cốt lõi, TRONG sự kiện: câu giới thiệu During this time, loads of activities take place across the country, rồi liệt kê: firework displays, late-night parties, family gatherings on New Year\'s Eve, visit grandparents, give / receive lucky money, play cards, go to the pagoda to pray for their families (dùng thêm các hoạt động lễ hội đã học).',
-        'Hai cách kéo dài mới: (1) nói ngược để thêm hoạt động: I live in a small town where there are no fireworks, so my family and I usually stay at home...; (2) gắn hoạt động với một kỷ niệm: I remember when I was a child, the thing that I found most interesting was that...',
-        'Cảm nhận cho sự kiện, chọn 1: lần gần nhất bạn đã làm gì / năm tới sẽ làm gì / học được gì / vì sao sự kiện có ý nghĩa với bạn. Kết: So, if I had to talk about a festival that is important in Vietnam, it would have to be...'
+        "Khi tả một lễ hội, mở bằng tên, thời điểm và ý nghĩa. Với Tết, bạn có thể nói đó là dịp gia đình đoàn tụ. Dùng hiện tại đơn cho những việc lặp lại mỗi năm.",
+        "Chia câu chuyện thành trước và trong dịp lễ. “Before Tet…” kể việc chuẩn bị; “During Tet…” kể việc mọi người làm cùng nhau. Chọn một hoạt động và giải thích ý nghĩa của nó.",
+        "Ví dụ: “Before Tet, we make enough food for a house full of people. During the holiday, my cousins come home, and for once we all sit down at the same table.”",
+        "“For once” ở đây gợi ý rằng bình thường hiếm khi cả nhà ăn cùng nhau. Một chi tiết như vậy giúp người nghe hiểu chữ “đoàn tụ”. Bạn cũng có thể kể một kỷ niệm riêng bằng quá khứ.",
+        "Thử ngay: Kể một việc trước Tết và một việc trong Tết. Thêm một câu bắt đầu bằng “I still remember…” rồi nói vì sao kỷ niệm đó khiến bạn mong đến Tết."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about the Tet holiday, which is one of the most important festivals in Vietnam. It usually starts in late January or early February, depending on the lunar calendar.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -1782,13 +1737,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một sự kiện quan trọng (sinh nhật 18 tuổi)',
       goal: 'Tả một sự kiện đã qua ở thì quá khứ, thêm chiến thuật đổi ý và cách kéo dài bằng "phần thú vị nhất".',
       points: [
-        'Đề: Describe an important event in your life. Khung 5 phần; bài mẫu là tiệc sinh nhật 18 tuổi.',
-        'Mở đầu: I\'m going to talk about my 18th birthday party, which I think was one of the most important events in my life (sự kiện đã qua nên dùng quá khứ; sự kiện cụ thể nên có dấu phẩy).',
-        'Chiến thuật đổi ý, dùng được cho nhiều đề (ví dụ chọn quà): At first, we thought we would hold the party at a nice restaurant near my house. But after a while, we realized that our home was the best place to do that, so we decided to celebrate my birthday at home. (hold / organize a party)',
-        'Cốt lõi, TRƯỚC sự kiện: We spent all day decorating the living room with colourful balloons, tiny flowers and a big poster with my name and my family\'s wishes on it. My mom and my sisters prepared a special meal for dinner, while my dad went to a shop nearby to buy me a big birthday cake.',
-        'Cốt lõi, TRONG sự kiện: câu giới thiệu (Some of my best friends also came over for dinner. We did lots of things that evening.), rồi liệt kê: They sang me birthday songs and gave me their best wishes. Then, we danced, played music and sang together.',
-        'Cách kéo dài thứ 3 (sau "nói ngược" và "gắn kỷ niệm" ở bài trước): nói phần thú vị nhất: The most exciting part for me was opening my presents. I can\'t remember them all, but I remember some... Yeah, those are all the gifts I can remember.',
-        'Cảm nhận, chọn hướng "vì sao có ý nghĩa": mean so much to sb (That birthday meant so much to me) + lý do (Now, I\'m very busy with my work and I live far away from my family, so I hardly ever have a chance to celebrate my birthday with them). Kết: So, if I had to talk about an important event in my life, it would have to be...'
+        "Một sinh nhật quan trọng khác sinh nhật bình thường ở điểm nào? Nêu dịp đó, rồi kể theo ba mốc: dự định ban đầu, điều thực sự xảy ra và khoảnh khắc bạn nhớ nhất.",
+        "Nếu kế hoạch có thay đổi, dùng “At first, we thought…” để kể ý định và “but then…” để cho biết lý do đổi ý. Sau đó kể ngắn gọn ai chuẩn bị gì và chuyện gì xảy ra trong buổi tiệc.",
+        "Ví dụ: “At first, we thought we’d eat out, but then we decided to cook at home. The best part was watching Dad try to write my name on the cake.”",
+        "Sau “The best part was”, bạn có thể dùng động từ đuôi -ing để gọi tên khoảnh khắc đáng nhớ. Kết bằng ý nghĩa của nó, chẳng hạn đây là sinh nhật cuối trước khi bạn đi học xa.",
+        "Thử ngay: Kể một dịp quan trọng bằng quá khứ. Thay câu “It was special” bằng một khoảnh khắc cụ thể, rồi nói “It meant a lot to me because…” và giải thích."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about my 18th birthday party, which I think was one of the most important events in my life.', vi: 'Mở đầu.' },
@@ -1820,13 +1773,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một sự kiện thay đổi bạn (buổi workshop quản lý tiền)',
       goal: 'Tả một sự kiện tích cực: lý do dẫn tới sự kiện, nội dung chính, rồi cảm nhận theo hướng "học được gì và áp dụng ra sao".',
       points: [
-        'Đề: Describe an event that changed you in a positive way. Bài này cho nhiều cụm hay về quản lý tiền, chủ đề cũng hay gặp ở Writing Task 2.',
-        'Mở đầu: I\'m going to talk about an event which has brought a positive change to my life (nói chung chung, người nghe chưa biết là sự kiện nào nên không có dấu phẩy; changed me in a positive way = brought a positive change to my life). Câu tiếp: It was the day I attended a workshop on money management (workshop on + chủ đề).',
-        'Thông tin cơ bản, lý do dẫn tới sự kiện: Back in September 2015, when I was struggling to find a better way to manage my money (struggle to V = chật vật làm gì), I suddenly saw an advert on the internet about a workshop on how to manage personal finances more effectively, which was exactly what I was looking for. I clicked the link and registered without any hesitation. It cost me around $50 for three hours, but it was absolutely worth it.',
-        'Dùng lại mẹo Part 1 khi không nhớ ngày: I can\'t remember the exact date the workshop took place, but it was held in a large meeting room of a big hotel right in the city centre (be held / organized).',
-        'Cốt lõi, TRƯỚC (đơn giản: dậy sớm, ăn sáng, đi xe): I got up quite early that day because I was so excited about the workshop. After breakfast, I went to the bus station near my flat, and it took me nearly an hour to get there. TRONG: nói nội dung chính: There were two speakers who had lots of experience with financial management. The first speaker talked about the factors leading to financial stress, credit card debt and other money-related issues..., while the second one showed us the most effective ways to tackle those problems.',
-        'Cảm nhận theo hướng "học được gì": I knew more about why I always struggled financially even though I earned quite a good salary; how to track my daily spending more wisely; how much I needed to set aside (để dành) as soon as I got my paycheck.',
-        'Áp dụng vào cuộc sống: I still apply those methods to my daily life (apply sth to sth); I\'m becoming much better at money management than I was before; I make more careful decisions when it comes to shopping; I save at least 10% of my total income every month; I set aside a certain amount for emergencies or unexpected events. Kết: So, if I had to talk about an event that changed me in a positive way, it would have to be this workshop.'
+        "Đề hỏi một sự kiện làm bạn thay đổi theo hướng tích cực. Câu chuyện cần cho thấy trước đó bạn gặp khó khăn gì, ở sự kiện bạn học được gì và sau đó bạn làm khác đi thế nào.",
+        "Nêu lý do tham dự trước khi kể diễn biến. “I struggled to…” nghĩa là tôi thấy khó khi làm việc gì. Với một buổi chia sẻ về tiền bạc, chỉ chọn một lời khuyên bạn thật sự áp dụng được.",
+        "Ví dụ: “I used to run out of money before the end of the month. At a workshop, I learnt to put my rent money aside first. Now I set aside the full amount as soon as I get paid, so I never have to borrow it.”",
+        "“Used to” nêu thói quen cũ, “learnt” kể điều đã học, còn “now” dẫn sang hiện tại. “Set aside” là để riêng một khoản cho một mục đích. Nêu thêm kết quả để người nghe thấy thay đổi có ích thế nào.",
+        "Thử ngay: Chọn một buổi học hoặc sự kiện. Kể theo ba từ khóa “Before → That day → Now”. Nếu bỏ câu “It changed my life”, người nghe vẫn thấy bạn thay đổi ở điểm nào chứ?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about an event which has brought a positive change to my life. It was the day I attended a workshop on money management.', vi: 'Mở đầu.' },
@@ -1858,13 +1809,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một tình huống (lần đi lạc trong rừng)',
       goal: 'Kể một tình huống thành câu chuyện có đầu, diễn biến, kết quả, dùng từ nối thời gian và từ chỉ cảm xúc.',
       points: [
-        'Chủ đề mới: Describe a situation (when you got lost / when you were late for something / when you had to be polite). Vẫn 5 phần, nhưng thông tin cơ bản và cốt lõi gộp lại thành một câu chuyện có đầu, diễn biến, kết quả.',
-        'Mở đầu: I\'m going to talk about a situation / a time when + paraphrase đề, không lặp nguyên "I got lost": ...when my friends and I got lost during our trip to explore the Black Forest.',
-        'Trước khi nói, hình dung bức tranh lớn (đầu: đi cắm trại ở khu rừng; diễn biến: mải chơi tới tối, quên đường, bị lạc; kết quả: có người phát hiện và giúp), rồi chi tiết từng phần: khi nào, với ai, đi bằng gì; làm gì, mang gì, lạc lúc nào, cảm xúc ra sao; ai giúp, giúp thế nào.',
-        'Từ nối diễn biến: At first / At the beginning; After that / Afterwards / After lunch / After hearing... / After learning that... / Two hours later; At that time / At that moment / At this point / Meanwhile / During my flight / On the way home; Eventually / Finally / Since then / From that moment.',
-        'Từ cảm xúc (I felt / I was + tính từ). Tích cực: excited, cheerful, satisfied, motivated, touched, impressed. Tiêu cực: bored, lonely, disappointed, nervous, worried, scared, hopeless, confused, embarrassed. Câu chuyện hay có cảm xúc thay đổi (excited → scared → hopeless → relieved).',
-        'Cụm hay: decide to V; set up our camp; set out to V (= bắt đầu làm gì); so + tính từ + that...; get back to; it was getting dark; torches; find our way back; traces or signs; go beyond; After + thời gian + of + V-ing; luckily for us; forest rangers who were on patrol (đang đi tuần); take sb back to. Có cơ hội thì so sánh để kéo dài: If we had got lost in the city, it would have been much easier to find the way back thanks to GPS.',
-        'Cảm nhận: Whenever I think of that time when I..., I still feel...; hoặc From that moment, I knew that I needed to stay calm / think more carefully. Kết của dạng situation chỉ cần 1 câu cố định: So, this is the situation that I wanted to tell you about today.'
+        "Kể một lần đi lạc như một câu chuyện. Trong lúc chuẩn bị, ghi ba mốc: định đi đâu, nhận ra mình lạc khi nào, cuối cùng tìm được đường bằng cách nào.",
+        "Dùng “We were walking…” để dựng cảnh đang diễn ra, rồi “when…” để đưa vào sự việc bất ngờ. Chọn một dấu hiệu cụ thể, chẳng hạn đi vòng lại đúng cái cây đã thấy.",
+        "Ví dụ: “We were looking for our campsite when we passed the same fallen tree for the third time. That’s when I started to worry. Eventually, a ranger showed us the way back.”",
+        "“That’s when…” chỉ thời điểm cảm xúc thay đổi. “Eventually” báo hiệu cuối cùng cũng có cách giải quyết. Hãy nối cảm xúc với nguyên nhân: lúc đầu hào hứng, sau đó lo và cuối cùng nhẹ nhõm vì có người giúp.",
+        "Thử ngay: Kể một lần lạc đường trong rừng hoặc trong thành phố. Nói rõ điều khiến bạn biết mình đi sai và ai hoặc điều gì giúp bạn quay về. Kết bằng một việc bạn sẽ làm khác lần sau."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a situation when my friends and I got lost during our trip to explore the Black Forest.', vi: 'Mở đầu.' },
@@ -1896,12 +1845,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một lần bạn bị trễ (lỡ hẹn bác sĩ)',
       goal: 'Kể tình huống bị trễ theo đầu – diễn biến – kết quả, có so sánh để kéo dài và cụm diễn tả sự vội vã.',
       points: [
-        'Đề: Describe a situation when you were late for something. Mở đầu: I\'m going to talk about a situation when I was late for my appointment with my doctor (an appointment with sb = cuộc hẹn với ai).',
-        'Lập dàn ý bằng câu hỏi: bối cảnh (bệnh gì, hẹn mấy giờ, ở đâu, bác sĩ thế nào) → diễn biến (vì sao quên giờ, trước cuộc hẹn làm gì, trễ bao lâu, cảm xúc) → kết quả (chờ bao lâu mới có lịch mới). Đặt càng nhiều câu hỏi càng dễ có ý.',
-        'Đầu câu chuyện: suffer from + bệnh (gastritis = viêm dạ dày); visit my doctor every month for a check-up to make sure that it was not getting worse. So sánh để kéo dài: I didn\'t want to go to hospital because it was always overcrowded, so I decided to go to a private health centre. The doctors there were very experienced but very busy, so I needed to turn up on time (đến đúng giờ) if I didn\'t want to miss my appointment.',
-        'Diễn biến: I got up quite early...; After breakfast, I looked at the clock and it was only 7:30; I had plenty of time to do other things; I was so immersed in the show that I forgot about the appointment (be immersed in = mải mê). Cụm diễn tả sự vội: grabbed my bag, rushed out of the house, called / ran for a taxi; the traffic was crazy; it took me 45 minutes to get to...',
-        'Kết quả, câu dùng được cho nhiều đề: You can guess what happened next. I missed my appointment and had to wait for two weeks.',
-        'Cảm nhận: Whenever I think of that time when I..., I still feel guilty (thấy có lỗi). On the way home that day, I constantly blamed myself for what had happened (blame sb for sth). Kết cố định: So, this is the situation that I wanted to tell you about today.'
+        "Để người nghe thấy bạn trễ thế nào, cho họ hai mốc: giờ hẹn và giờ bạn thực sự đến. Nói ngắn gọn vì sao việc đến đúng giờ lại quan trọng.",
+        "Kể nguyên nhân rồi mới kể lúc cuống lên. “I was so… that…” nghĩa là tôi… đến mức…; “grabbed my bag” là vội chộp lấy túi, “rushed out” là lao ra ngoài.",
+        "Ví dụ: “My appointment was at nine. I was so caught up in a film that I lost track of time. I grabbed my bag and rushed out, but I didn’t get there until nine twenty.”",
+        "“I didn’t get there until…” nhấn vào việc mãi đến lúc ấy mới tới. Đi tiếp một bước: bạn còn được gặp bác sĩ hay phải hẹn lại? Cảm giác có lỗi sẽ dễ hiểu hơn khi người nghe biết hậu quả.",
+        "Thử ngay: Kể lại với một giờ hẹn và một giờ đến cụ thể. So sánh thời gian đi đường bình thường với hôm đó, rồi nghe xem các mốc giờ có khớp với số phút bạn đến trễ không."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a situation when I was late for my appointment with my doctor.', vi: 'Mở đầu.' },
@@ -1933,13 +1881,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một lần bạn phải cư xử lịch sự (xếp hàng ở sân bay)',
       goal: 'Kể tình huống phải lịch sự có hội thoại ngắn, cảm xúc thay đổi và bài học rút ra, mọi chi tiết bám đúng đề.',
       points: [
-        'Đề: Describe a situation when you had to be polite. Mở đầu nói rõ tình huống thay vì lặp "I had to be polite": I\'m going to talk about a situation when I was queueing at the airport (queue = xếp hàng).',
-        'Dàn ý: đầu (ra sân bay làm gì, với ai, mấy giờ) → diễn biến (khung cảnh, xếp hàng nào, ai chen ngang, mình nói gì, người kia đáp gì, cảm xúc) → kết quả (người đó về cuối hàng). Mọi chi tiết xoay quanh việc cư xử lịch sự để không lạc đề.',
-        'Đầu câu chuyện: Last month, I went to visit Thailand with some of my friends. I remembered that our return flight would be taking off at 7:30, so we had to be at the airport at least an hour in advance for check-in. Tương lai tiếp diễn (will be + V-ing) cho việc diễn ra vào một thời điểm xác định trong tương lai; khi kể ở quá khứ thì will → would. Thời gian + in advance (two hours in advance = trước 2 tiếng).',
-        'Diễn biến: we were amazed at the long lines of people waiting for check-in; I couldn\'t imagine how long we would have to wait for our turn; Everything was going normally when a man came out of nowhere and cut in front of me in the queue (chen ngang); I was shocked and almost lost my temper (suýt nổi nóng), but I knew that I needed to stay calm and be polite.',
-        'Dùng hội thoại cho sinh động: I said politely, "Excuse me, there is a queue, and we need to wait in line." He said, "I know, but I\'m tired of waiting." (be tired of + V-ing). be polite = behave in the right way = behave politely. Câu điều kiện loại 3: It would have been rude if I had shouted or yelled at him in front of so many people.',
-        'Kết quả: After learning that I had been waiting for that length of time, he slowly returned to the back of the queue.',
-        'Cảm nhận: Whenever I think of that time, I still feel glad. I was very glad that I had controlled my temper and behaved politely (lose my temper ≠ control my temper). Now, I constantly remind myself that I have to stay calm in every situation, whether it\'s good or bad, so that I don\'t regret anything. Kết cố định của dạng situation. Ôn lại cả 3 bài situation.'
+        "Đề hỏi lúc bạn phải giữ lịch sự. Chọn một tình huống khiến bạn dễ nổi nóng, chẳng hạn bị chen hàng ở sân bay. Chỉ kể đủ bối cảnh để người nghe hiểu vì sao bạn bực.",
+        "Cho thấy bạn đã kiềm chế bằng chính câu bạn nói. Thay vì ra lệnh “Go to the back!”, mở lời bằng “Excuse me…” rồi nhắc quy tắc hoặc đưa ra một lời đề nghị.",
+        "Ví dụ: “I nearly lost my temper when a man stepped in front of me. Instead, I said, ‘Excuse me, the queue starts just over there.’ He apologised and moved to the back.”",
+        "“I nearly lost my temper” là suýt nổi nóng. “Instead” đánh dấu điều bạn chọn làm thay cho phản ứng ban đầu. Nói thêm mình cảm thấy thế nào khi sự việc kết thúc và vì sao.",
+        "Thử ngay: Có người nói chuyện lớn trong thư viện. Kể bạn thấy thế nào, nói nguyên văn một câu nhắc khéo bằng tiếng Anh rồi kể phản ứng của người đó. Câu nào cho thấy bạn đã giữ lịch sự?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a situation when I was queueing at the airport. Last month, I went to visit Thailand with some of my friends. I remembered that our return flight would be taking off at 7:30, so we had to be at the airport at least an hour in advance for check-in.', vi: 'Mở đầu và đầu câu chuyện.' },
@@ -1970,13 +1916,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một đồ vật (chiếc ghế lười trong nhà)',
       goal: 'Tả một đồ vật bằng khung 5 phần: nguồn gốc, vẻ bề ngoài (kích thước, màu, trọng lượng, chất liệu, hình dáng), công dụng và cảm nhận.',
       points: [
-        'Chủ đề mới: Describe an object (an item of clothing bought for you / a piece of furniture in your home / a gift you gave or received). furniture là danh từ không đếm được nên nói a piece of furniture.',
-        'Mở đầu: nói thẳng tên đồ vật + paraphrase đề: I\'m going to talk about my beanbag chair (ghế lười), which my friend gave me on my last birthday.',
-        'Thông tin cơ bản: đồ từ đâu mà có. Tự mua: I bought it two years ago at a souvenir shop near where I live. Được tặng: My dad gave me a teddy bear for my 5th birthday (for my birthday thiên về món quà; on my birthday = vào hôm đó).',
-        'Kéo dài bằng Ban đầu – Lúc sau: At first, I didn\'t know what to buy / what gift to give... because... Then, I realised / knew that... So I decided to buy / choose... Hoặc dùng chiến thuật đổi ý: định mua A, sau đó đổi sang B.',
-        'Cốt lõi 1, vẻ bề ngoài: kích thước (It\'s quite small / big; It\'s huge, không nói very huge; so sánh: It\'s even bigger than me; số đo: It\'s about 50 cm long and 30 cm wide, số trước rồi mới long / wide / high / deep); màu (It\'s blue, but not exactly plain blue. It has some images of stars on it); trọng lượng (It\'s not too heavy. It weighs around 5 kilograms; It\'s even lighter than the last one); chất liệu (It\'s made of natural cotton / rubber / metal / plastic / wood / glass); hình dáng (circular, triangular, rectangular, square; It\'s shaped like a boot).',
-        'Cốt lõi 2, chỗ đặt và công dụng: I put it by the window because I thought it was the perfect spot to...; I use it to + V / for + V-ing. Kéo dài: người khác cũng dùng: I\'m not the only one in my family who uses that chair... especially my little brother. (Mảng thứ 3, câu chuyện gắn với đồ vật, học ở bài sau.)',
-        'Cảm nhận: đồ đó quan trọng, hữu ích, ý nghĩa ra sao; học được gì; giữ gìn thế nào; có thay không. Kéo dài: I\'m thinking of buying another one for my bedroom, but...; when it comes to beanbag chairs, the bigger the better. Kết: So, if I had to talk about a piece of furniture in my home, it would have to be...'
+        "Nêu món đồ và bạn có nó từ đâu. “Furniture” là danh từ không đếm được: một món đồ nội thất là “a piece of furniture”. Nếu biết tên cụ thể, cứ nói “a beanbag chair” (ghế lười).",
+        "Hãy tưởng tượng người nghe phải nhận ra chiếc ghế trong một căn phòng. Chọn màu, hình dáng, chất liệu hoặc kích thước, rồi nối một đặc điểm với cách bạn dùng nó. Chẳng hạn, ghế nhẹ nên dễ di chuyển.",
+        "Ví dụ: “My sister gave me a round blue beanbag. It’s much lighter than my old chair, so I can move it over to the window whenever I want to read.”",
+        "“Lighter than” giúp hình dung trọng lượng qua so sánh. Để nói công dụng, dùng “I use it to read” hoặc “I use it for reading”. Để nói dự định, dùng “I’m thinking of buying…” (tôi đang tính mua…).",
+        "Thử ngay: Nhìn quanh phòng, chọn một món đồ. Nói ai mua, ba đặc điểm, bạn dùng vào việc gì và có định thay không. Thử bỏ tên món đồ xem người nghe có đoán được không."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about my beanbag chair, which my friend gave me on my last birthday. She told me that at first, she didn\'t know what gift to give me because there were so many choices. But she knew that I had just moved into a new apartment and I had always wanted to have a big beanbag chair in my living room. So she decided to buy me one.', vi: 'Mở đầu và thông tin cơ bản (Ban đầu – Lúc sau).' },
@@ -2007,13 +1951,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một món quần áo được tặng (chiếc áo phông)',
       goal: 'Tả quần áo bằng khung đồ vật: kéo dài từng câu một chút, tả kiểu dáng, màu, chất liệu, cách mặc và tặng ngược lại.',
       points: [
-        'Đề: Describe an item of clothing bought for you. Mở đầu nói rõ món đồ và kéo dài dần từng chút: I\'m going to talk about a T-shirt that one of my best friends gave me on my last birthday, which was three months ago.',
-        'Thông tin cơ bản, dùng lại Ban đầu – Lúc sau: She told me that at first, she didn\'t know what gift to give me because there were so many choices. But she knew that I liked wearing white T-shirts with some motivational quotes on them, so she decided to buy me one.',
-        'Vẻ bề ngoài của quần áo: It\'s a basic T-shirt with short sleeves (tay ngắn) and a round neckline (cổ tròn); It\'s white, but not exactly plain white. It has some images of stars and an inspirational quote on it; It\'s made of pure cotton (100% cotton), so it\'s very soft and easy to wash. Được tưởng tượng chi tiết cho dễ dùng các công thức đã học.',
-        'Nói ra câu chữ in trên áo để kéo dài: I really love the quote, which is "Your dream doesn\'t have an expiration date. Take a deep breath and try again."',
-        'Công dụng của quần áo dùng động từ wear: I usually wear it when I hang out with my friends. It\'s very comfortable and easy to mix and match with my jeans. I can wear it with almost everything I have: jeans, shorts or skirts. Dùng lại cụm Part 1: It will never be out of fashion; white T-shirts are always trendy and stylish.',
-        'Cảm nhận: Whenever I wear that T-shirt, I feel like I have more motivation, and whenever I fail to do something (fail to V), I look at the quote printed on the T-shirt, and it immediately lifts my spirits (vực tinh thần).',
-        'Cách kéo dài thứ hai với "thinking of": tặng ngược lại người tặng mình: My friend\'s birthday is coming, and I\'m thinking of buying her a similar T-shirt with a different quote. One of the quotes that I love most is... Kết: So, if I had to talk about an item of clothing bought for me, it would have to be this T-shirt.'
+        "Đề hỏi một món quần áo có người mua cho bạn. Mở bằng tên món đồ, người tặng và dịp tặng. Nói thêm vì sao họ chọn đúng kiểu ấy: màu bạn hay mặc, môn thể thao bạn chơi hoặc một câu bạn thích.",
+        "Tả từ cái nhìn thấy đến cảm giác khi mặc: “short sleeves” là tay ngắn, “a round neck” là cổ tròn, “made of cotton” là làm bằng vải cotton. Nếu áo có chữ, hãy chọn dòng chữ có ý nghĩa với bạn.",
+        "Ví dụ: “My friend gave me a white cotton T-shirt with the words ‘One more try’ on the front. I wear it with jeans on exam days because the message helps me relax.”",
+        "“Wear it with…” cho biết bạn phối món đồ với gì. Câu sau giải thích vì sao một chiếc áo đơn giản lại đặc biệt. Muốn kể chuyện tặng lại, có thể nói “I’m thinking of buying her a similar one.”",
+        "Thử ngay: Tả một món đồ bạn được tặng. Thay “It’s nice” bằng một chi tiết về kiểu dáng, một chi tiết về chất liệu và một lần bạn mặc nó. Vì sao người tặng lại chọn món này cho bạn?"
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a T-shirt that one of my best friends gave me on my last birthday, which was three months ago. She told me that at first, she didn\'t know what gift to give me because there were so many choices. But she knew that I liked wearing white T-shirts with some motivational quotes on them, so she decided to buy me one.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -2044,13 +1986,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả một món quà bạn đã tặng (bức hình có câu nói truyền cảm hứng)',
       goal: 'Tả món quà đã tặng: giữ bí mật món quà để kéo dài, kể quá trình mua, câu chuyện của người nhận và thông điệp bạn muốn gửi.',
       points: [
-        'Đề: Describe a gift you recently gave to someone (bài cuối nhóm đồ vật). Mở đầu kéo dài: I\'m going to talk about a gift that I gave to my younger sister on her 18th birthday, which was two months ago (thay recently bằng thời điểm cụ thể).',
-        'Thông tin cơ bản dùng Ban đầu – Lúc sau, kéo dài thêm bằng cách chưa nói ngay món quà mà nói ý nghĩa trước: At first, I didn\'t know what gift to give her because there were so many choices. Then, I realised that after her birthday, she would enter university, which meant that she would have to live far from home. So, I decided to choose a gift that she could bring with her anywhere she went, and it had to be something meaningful. After two days of thinking, I eventually decided to buy her...',
-        'Kể quá trình mua: There was a souvenir shop near where I live, so I went to the shop that afternoon. After looking for a while, I stopped at a photo with a quote that I found really inspiring. It read: "..." (It read = dòng chữ viết là).',
-        'Vẻ bề ngoài: It\'s a simple photo. The quote is written in black on a white background (written in + màu, on a ... background). The frame is made of metal and painted black, but not exactly plain black. It has some images of stars on it.',
-        'Cốt lõi theo hướng câu chuyện gắn với món quà, do người nhận kể lại: She told me that she hung it above her desk (hang – hung) because that was where she worked every day. Last month, she called me and said, "... whenever I feel like quitting (feel like + V-ing = muốn làm gì), I look at the photo, and it lifts my spirits immediately."',
-        'Cảm nhận khi tặng quà: nói thông điệp muốn gửi: The reason why I chose this photo is that I wanted my sister to have faith in herself, to believe that she can do anything as long as she puts her heart into it... I wanted my sister to be stronger and more confident in her abilities (want sb to V).',
-        'Kết: So, if I had to talk about a gift I recently gave to someone, it would have to be this photo. Ôn lại cả 3 bài đồ vật và ghi công thức vào vở.'
+        "Lần này bạn là người tặng. Giới thiệu người nhận và dịp tặng, rồi kể họ đang cần gì. Bạn có thể đợi đến lúc kể xong lý do mới tiết lộ món quà, miễn là người nghe vẫn theo được câu chuyện.",
+        "Kể bạn đã cân nhắc gì và vì sao chọn món này. Chỉ tả chi tiết liên quan đến thông điệp: nếu đó là ảnh có dòng chữ, “It read…” nghĩa là trên đó có viết…",
+        "Ví dụ: “My sister was moving away for university, so I gave her a framed photo of us. On the back, I wrote, ‘Call me any time.’ She keeps it next to her desk.”",
+        "Dòng chữ và chỗ đặt ảnh cho thấy món quà có ý nghĩa với cả người tặng lẫn người nhận. Nói rõ điều bạn muốn gửi gắm bằng “I wanted her to know…” (tôi muốn em ấy biết…).",
+        "Thử ngay: Chọn một người bạn sắp đi xa. Bạn sẽ mua gì, vì sao bỏ qua lựa chọn ban đầu, và muốn người ấy nhớ điều gì khi dùng món quà? Kể lại bằng chính lời của bạn."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a gift that I gave to my younger sister on her 18th birthday, which was two months ago.', vi: 'Mở đầu.' },
@@ -2082,13 +2022,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả thứ bạn yêu thích (trang web yêu thích)',
       goal: 'Biết đề "favourite" nào dùng lại khung cũ, đề nào phải tự lập dàn ý từ gợi ý You should say, và tả một trang web yêu thích.',
       points: [
-        'Chủ đề cuối của Part 2: Describe your favourite... Chia 2 loại. Tổng hợp: favourite teacher (tả người), favourite piece of clothing (đồ vật), favourite restaurant (toà nhà), favourite country / city (vùng đất) → dùng lại khung đã học. Tự triển khai: favourite website, part of the day, wild animal → tự lập dàn ý.',
-        'Cách tự triển khai: lấy các gợi ý You should say của đề (website loại gì, biết tới thế nào, cho phép làm gì, vì sao hữu ích), xếp vào 3 phần giữa (thông tin cơ bản, cốt lõi, cảm nhận); phần nói được nhiều nhất cho vào cốt lõi; rồi tự đặt thêm câu hỏi (thành lập khi nào, của ai, thiết kế ra sao, hay đọc chủ đề nào...).',
-        'Mở đầu: I\'m going to talk about a website called tonyrobbins.com, which is one of the most useful websites that I\'ve ever visited.',
-        'Thông tin cơ bản: I first heard about the website about two years ago when... (dùng được cho book, TV programme, advert). Kéo dài bằng cách kể vòng: bạn tặng sách → sách hay nên tìm hiểu tác giả → biết website: I have to say that this book is so inspirational and helpful that I decided to do more research about the author. That is how I found out about his useful website, which provides its readers with a wide range of skills, tips and strategies to make life more meaningful (provide sb with sth).',
-        'Cốt lõi là nội dung: This website has thousands of articles about different aspects of life, such as career and business, love and relationships, leadership, health... (dùng lại các chủ đề của Writing Task 2). Chủ đề mình thích: I\'m more interested in... / I love... most, so I usually read articles related to these areas.',
-        'Cảm nhận theo hướng học được gì: I\'ve learned a great deal from those articles. For example, the articles about productivity have taught me how to use time more wisely to get more things done...; reading articles about business helps me to know more about the steps that I could take to accomplish my goals. Lấy thêm ý từ bảng lý do thích, phần giáo dục, ở bài 2: learn various skills, manage my money better, widen my horizons, enrich my knowledge...',
-        'Kết: So, if I had to talk about one of my favourite websites, it would have to be...'
+        "Gặp đề “favourite”, trước hết xem mình cần tả người, nơi chốn hay đồ vật. Nếu không có sẵn cách kể, như khi tả một trang web, hãy biến từng gợi ý sau “You should say” thành câu hỏi ngắn.",
+        "Với trang web, ghi bốn ý: trang gì, biết đến từ đâu, thường làm gì trên đó và vì sao quay lại. Dành nhiều thời gian nhất cho một lần bạn dùng trang đó để giải quyết một việc cụ thể.",
+        "Ví dụ: “I first heard about this website when a friend sent me a link. The listening clips were so short that I could finish one while I was waiting for the bus.”",
+        "“So short that…” nối đặc điểm với lợi ích: vì đoạn nghe ngắn nên tranh thủ học được. Thay vì chỉ nói trang web hữu ích, hãy nói thói quen hoặc kỹ năng nào của bạn đã thay đổi.",
+        "Thử ngay: Tả trang bạn mở nhiều nhất tuần này. Trả lời “How did you find it?” rồi “What did you learn from it?”. Thử đổi trang web thành một ứng dụng mà vẫn giữ cách sắp xếp ý trên."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about a website called tonyrobbins.com, which is one of the most useful websites that I\'ve ever visited.', vi: 'Mở đầu.' },
@@ -2119,13 +2057,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả khoảng thời gian yêu thích trong ngày (buổi sáng)',
       goal: 'Tự lập dàn ý cho đề "favourite" lạ: lý do 1 là một câu chuyện, lý do 2 là các hoạt động có chi tiết, cảm nhận về thói quen.',
       points: [
-        'Đề: Describe your favourite part of the day (dạng tự triển khai). Gợi ý: What time of the day / What you do / Why that time is your favourite. Xếp: thông tin cơ bản = mấy giờ; cốt lõi = vì sao thích + làm gì; cảm nhận = cảm thấy thế nào hoặc học được gì.',
-        'Mở đầu: I\'m going to talk about the morning, which is my favourite part of the day (the morning ở đây là buổi sáng nói chung).',
-        'Thông tin cơ bản: I love the morning, especially the early morning, from 5 to 6 am, which I think is the ideal time of the day to watch the sunrise and enjoy the tranquillity of the city before it wakes up (dùng lại cụm Part 1: the ideal time of the day to...; không nhớ từ mới thì dùng breathtaking view).',
-        'Cốt lõi, lý do 1 là kể chuyện: One of the reasons why I love the morning is that I have a story associated with it (gắn với nó). I consider myself a morning person (consider oneself + danh từ). I used to get up very late (used to + V = đã từng; khác be / get used to + V-ing = quen với). After a long period of getting up late and skipping breakfast, I realised that... That period was really a nightmare for me. Then one day, I decided to make a positive change... And I did it.',
-        'Cốt lõi, lý do 2 kèm hoạt động: Another reason is that the early morning is the best time of the day when I can have some real "me time" (thời gian cho riêng mình). It\'s very quiet, so I can easily concentrate on anything I want to do. Kể hoạt động bằng spend + thời gian + V-ing, mỗi hoạt động thêm 1 chi tiết: I love spending the first 10 minutes doing some basic exercises. It\'s a great way to kick off a productive day.',
-        'Cụm hay: look at my vision board, which reminds me of the goals I need to accomplish; look through my daily to-do list; go straight to the kitchen; prepare a healthy breakfast; tuna salad, boiled eggs with lots of veggies; listen to an audio book.',
-        'Cảm nhận: I know it looks like a perfect morning, but I have to say that it took me a very long time to get into the habits of getting up early, exercising regularly... Now, I\'m still trying to maintain these habits. (Hoặc hướng học được gì: I\'ve learned a great deal from getting up early. It helps me...) Kết: So, if I had to talk about my favourite part of the day, it would have to be the morning.'
+        "Chọn một khoảng giờ cụ thể trong ngày. Đừng chỉ kể từ lúc thức dậy đến khi đi học. Hãy cho người nghe hiểu điều gì bạn làm được vào giờ ấy mà những lúc khác khó làm.",
+        "Bạn có thể kể hai lý do: một lần bạn nhận ra mình cần đổi thói quen và một hoạt động bạn thích làm vào giờ đó. Dùng “I spend ten minutes reading” để nói mình dành mười phút đọc sách.",
+        "Ví dụ: “I used to check my phone as soon as I woke up. Now I spend the first ten minutes reading by the window. It’s the only time nobody needs me to reply to anything.”",
+        "“I used to check” là trước đây thường xem, giờ đã khác. “I’m used to getting up early” lại có nghĩa là đã quen dậy sớm. Câu cuối của ví dụ giải thích vì sao mười phút ấy đáng quý.",
+        "Thử ngay: Chọn giờ bạn thích nhất. Kể một thay đổi bằng “I used to…”, rồi kể hai việc bạn làm bây giờ. Kết bằng câu trả lời cho “Why is that the best time for you?”."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about the morning, which is my favourite part of the day. I love the morning, especially the early morning, from 5 to 6 am, which I think is the ideal time of the day to watch the sunrise and enjoy the tranquillity of the city before it wakes up.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -2156,13 +2092,11 @@ window.TEACHER_COURSE = {
       title: 'Part 2: Tả loài động vật hoang dã yêu thích (con báo)',
       goal: 'Tả một loài động vật: nơi sống, vẻ ngoài, cách săn mồi và cảm nhận, với các cụm dùng được cho hầu hết loài vật.',
       points: [
-        'Đề: Describe your favourite wild animal (bài cuối Part 2). Gợi ý: what the animal is and what it looks like / where it lives / how you feel about it. Gợi ý ít thì tự thêm: đã từng thấy chưa, cách săn mồi, sống theo bầy hay riêng lẻ...',
-        'Mở đầu: I\'m going to talk about leopards, which are one of my favourite wild animals. Nói về cả một loài: dùng số nhiều (leopards are...) hoặc the + số ít (the leopard is...).',
-        'Thông tin cơ bản. Nơi sống: Leopards can be found in various places such as sub-Saharan Africa, eastern and southern Asia, India and China. Môi trường sống: They live in a variety of habitats including rainforests, mountains, grasslands and deserts. Đã thấy chưa: I\'ve never had the chance to see a leopard in the wild, but I saw one at the zoo near where I live.',
-        'Cốt lõi, vẻ bề ngoài (dùng lại công thức bài đồ vật): They are quite small compared to lions or tigers. An adult leopard can weigh between 30 and 90 kilograms (weigh + số). Bộ phận dùng được cho hầu hết con vật: relatively short / long limbs (chi), a long body, a long tail, black fur (lông), green / yellow eyes. Đặc điểm nhận dạng: They are distinguished by their unique and attractive fur.',
-        'Cốt lõi, cách săn mồi (dùng cho hổ, sư tử...): When it comes to their hunting techniques, leopards are supremely skilled hunters. I\'ve watched lots of videos about leopards hunting in the wild, and I\'m really amazed by their strategies to stalk (rình) and kill their prey (con mồi). Cụm: choose their target very carefully, keep their heads low, bend their legs, approach as close as possible, wait until they think it\'s the right time to attack, take down their prey with a bite to the neck or throat.',
-        'Cảm nhận, 2 hướng. Học được gì: I\'ve learned a great deal from leopards. By watching documentaries about them, I\'ve learned how to make more careful decisions / be more patient. Hoặc cảm thấy thế nào: The sad thing is that in recent years, the number of wild leopards has declined dramatically because of habitat loss (mất môi trường sống), illegal hunting and poaching (săn trộm). I really hope that governments and wildlife conservationists will do more to protect these animals.',
-        'Kết: So, if I had to talk about my favourite wild animal, it would have to be the leopard. Đây là video cuối Part 2: ôn lại toàn bộ trước khi sang Part 3.'
+        "Khi tả một loài, có thể dùng số nhiều “Leopards are…” hoặc số ít “The leopard is…”. Nêu nơi loài ấy sống và bạn từng thấy nó ở đâu. Nếu chỉ thấy trong phim, cứ nói rõ như vậy.",
+        "Chọn một đặc điểm nhìn thấy được rồi giải thích nó giúp con vật làm gì. Với báo hoa mai, nói vì sao hoa văn trên lông giúp nó ẩn mình. Không cần đoán cân nặng hay các số liệu mình không chắc.",
+        "Ví dụ: “I’ve only seen leopards in documentaries. In one scene, I couldn’t spot a leopard among the trees until it moved. Its coat blended in so well with the shadows.”",
+        "“Spot” ở đây là nhìn ra, còn “blend in with” là hòa vào cảnh xung quanh. Kể tiếp cách nó lặng lẽ đến gần con mồi rồi giải thích vì sao bạn ấn tượng với sự kiên nhẫn ấy.",
+        "Thử ngay: Chọn một loài khác. Ghi nơi sống, hai đặc điểm ngoại hình, một hành vi và cảm nhận. Hãy nối ngoại hình với hành vi bằng “This helps it…” để tránh chỉ liệt kê."
       ],
       examples: [
         { kind: 'model', text: 'I\'m going to talk about leopards, which are one of my favourite wild animals. Leopards can be found in various places such as sub-Saharan Africa, eastern and southern Asia, India and China. They live in a variety of habitats including rainforests, mountains, grasslands and deserts. I\'ve never had the chance to see a leopard in the wild, but I saw one at the zoo near where I live.', vi: 'Mở đầu và thông tin cơ bản.' },
@@ -2193,14 +2127,11 @@ window.TEACHER_COURSE = {
       title: 'Part 3: Lưu ý quan trọng và 4 cách trả lời (dạng Agree or Disagree)',
       goal: 'Biết cách xin giám khảo nhắc lại, câu kéo dài thời gian suy nghĩ, và 4 cách triển khai câu trả lời Part 3: liệt kê, tuỳ trường hợp, nói điều ngược lại, ví dụ.',
       points: [
-        'Part 3 hỏi sâu, học thuật hơn về chủ đề của Part 2. Lưu ý 1, không nghe rõ hoặc không hiểu thì đề nghị giám khảo: I\'m sorry, I didn\'t catch that. Could you speak more slowly, please? / Could you repeat that, please? / Could you explain the word "workaholics" to me, please?',
-        'Lưu ý 2, câu kéo dài thời gian suy nghĩ: Well, I\'m not sure because I don\'t know much about..., but I guess... / That\'s a difficult question. To be honest, I don\'t know much about..., but if I had to guess, I would say...',
-        'Trả lời trực tiếp trước: I completely / totally agree with that. / I completely disagree with that. / I don\'t really agree with that. Rồi triển khai bằng 1 trong 4 cách dưới đây; khi làm bài thật thường kết hợp nhiều cách.',
-        'Cách 1, liệt kê: First / The first reason is that... Second / Another reason is that... Finally,... Bí ý thì chép nội dung chính của câu hỏi lên Google, đọc vài bài báo đầu, ghi lại ý và từ vựng (ví dụ: celebrities have a great impact on the spending habits of ordinary people; young people are vulnerable to celebrities).',
-        'Cách 2, tuỳ trường hợp: I think it really depends (on...). If..., then I would say yes... However, if..., then I don\'t think... (involve + V-ing = bao gồm việc gì).',
-        'Cách 3, nói điều ngược lại: nêu lý do rồi nói viễn cảnh ngược lại: If we teach children about financial management at an early age, they might not face the problems that many young adults do now. These days, a lot of young adults are struggling financially and are burdened with thousands of dollars in credit card debt (be burdened with sth)...',
-        'Cách 4, ví dụ: lý do → triển khai → ví dụ cụ thể: when we reach the age of 18 (reach the age of + số), we are mature enough to make our own decisions (tính từ + enough to V)... We can actually do basic things, such as cooking, paying bills and managing our own money.',
-        'Cụm hay: whether A or B (không biết A hay B); have a great / detrimental impact on; the spending habits of; be willing to; pay huge amounts of money; dress up (mặc trang trọng); do paperwork; live on their own.'
+        "Part 3 thường mở rộng từ chuyện cá nhân sang vấn đề chung. Nếu nghe chưa rõ, hỏi “Could you repeat that, please?”. Nếu đã hiểu, nói ngay bạn đồng ý, không đồng ý hay chỉ đồng ý trong trường hợp nào.",
+        "Có bốn cách phát triển ý: thêm một lý do khác, chia theo từng hoàn cảnh, thử hình dung điều ngược lại hoặc đưa một ví dụ. Chọn cách làm rõ quan điểm của bạn, không cần dùng cả bốn.",
+        "Ví dụ: “Should all students have a part-time job?” → “Not necessarily. A weekend job can teach students to manage money, but late shifts can leave them too tired to concentrate in class.”",
+        "“Not necessarily” nghĩa là “không nhất thiết”. Cùng một việc đi làm, nhưng ca cuối tuần và ca khuya có thể dẫn đến hai kết quả khác nhau. Câu trả lời đã nêu rõ khi nào bạn đồng tình, khi nào bạn dè dặt.",
+        "Thử ngay: “Should schools teach children how to manage money?” Nêu ý kiến và một lý do. Nói lại lần hai bằng cách thêm một ví dụ hoặc hình dung điều gì xảy ra nếu trường không dạy."
       ],
       examples: [
         { kind: 'model', text: 'I\'m sorry, I didn\'t catch that. Could you speak more slowly, please? / Could you repeat that, please? / Could you explain the word "workaholics" to me, please?', vi: 'Đề nghị giám khảo.' },
@@ -2233,13 +2164,11 @@ window.TEACHER_COURSE = {
       title: 'Part 3: Dạng Advantages and disadvantages',
       goal: 'Trả lời câu hỏi lợi ích, bất lợi ở Part 3 bằng câu giới thiệu + liệt kê có triển khai, kết hợp ví dụ và câu chốt.',
       points: [
-        'Câu hỏi thường gặp: What disadvantages are there in a society where the gap between rich and poor is very large? / What are the advantages and disadvantages of wearing uniforms at work? / Are there any disadvantages of working from home? / What are the advantages of living in the countryside compared to the city? / What benefits do international sporting events bring? Câu dài thì bắt các từ khoá chính.',
-        'Cách trả lời: câu giới thiệu + liệt kê (kết hợp triển khai, ví dụ). Câu giới thiệu: There are many / several / numerous / a range of / loads of advantages (benefits) / disadvantages (drawbacks) of...; hoặc X brings / has numerous benefits...',
-        'Liệt kê: Firstly / First,... Secondly / Second,... Finally,... Đề hỏi cả lợi lẫn hại thì chuyển sang phần hại bằng Regarding the drawbacks,... (= In terms of / Speaking of). Đổi cách nói: advantages and disadvantages = pros and cons = benefits and drawbacks.',
-        'Câu chốt để kéo dài khi câu trả lời còn ngắn: So, those are some of the advantages / drawbacks of X. / So, those are some of the pros and cons that I can think of when it comes to X.',
-        'Mỗi ý phải có triển khai hoặc ví dụ, không liệt kê suông. Bí ý thì dùng mẹo bài trước: tìm từ khoá trên Google, đọc vài bài báo.',
-        'Cụm về đồng phục và làm việc ở nhà: create a sense of team spirit, reach a common goal, boost work productivity, spend time wondering what to wear, be required to, uncomfortable and unfashionable, prevent creativity; easily distracted by things like movies, games or social media, lower their work productivity, have fewer opportunities to develop social skills, interact directly with colleagues or clients.',
-        'Cụm về xã hội, nông thôn, sự kiện thể thao: lead to social instability, protests and strikes, growing income inequality, higher levels of crime, those who can hardly afford even their most basic needs, regardless of whether it is legal or not, engage in criminal activities, pose a serious threat to society; respiratory problems such as asthma, beneficial for mental health, the pace of life; the host country, boost the tourism industry and the local economy, invest money in improving infrastructure and facilities, local residents benefit from, improve their living standards.'
+        "Trước khi nghĩ ý, nghe xem câu hỏi cần mặt nào. “Benefits” hoặc “advantages” là lợi ích; “drawbacks” hoặc “disadvantages” là bất lợi. Nếu chỉ hỏi bất lợi, hãy tập trung vào khó khăn. Nếu hỏi “pros and cons”, cần nói cả hai mặt.",
+        "Với mỗi ý, hỏi tiếp: ai bị ảnh hưởng, điều đó xảy ra thế nào và kết quả là gì? Chẳng hạn, làm ở nhà → không phải đi lại → có thêm thời gian ăn sáng cùng con.",
+        "Ví dụ: “What are the pros and cons of working from home?” → “One benefit is that you save time on the commute. The downside is that a quick question can turn into a long wait for a reply.”",
+        "“The downside is…” báo hiệu chuyển sang mặt bất lợi. Ví dụ dùng cùng một khía cạnh là thời gian: tiết kiệm lúc đi lại nhưng có thể mất thời gian chờ đồng nghiệp. Không cần kết luận bên nào hơn nếu đề không hỏi.",
+        "Thử ngay: “What are the advantages of wearing a uniform at work?” Nêu hai lợi ích, mỗi lợi ích kèm một lý do hoặc ví dụ. Đổi “advantages” thành “pros and cons” rồi sửa nửa sau cho đúng đề."
       ],
       examples: [
         { kind: 'model', text: 'Wearing uniforms at work has some benefits. Firstly, it helps create a sense of team spirit. When I walk into an office and see all the employees wearing uniforms, I feel like they are a team trying to reach a common goal. Secondly, it can boost work productivity because employees, especially those who love fashion, don\'t have to spend time wondering what they should wear every day, so they have more time to focus on their work.', vi: 'Đồng phục: lợi ích.' },
@@ -2272,13 +2201,11 @@ window.TEACHER_COURSE = {
       title: 'Part 3: Dạng Predictions (dự đoán tương lai)',
       goal: 'Trả lời câu hỏi dự đoán tương lai bằng câu mở rào đón, 2–3 dự đoán có lý do và câu chốt, đúng ngữ pháp will / might / bị động tương lai.',
       points: [
-        'Dạng Predictions (= forecasts), câu hỏi về tương lai: How do you think home designs will change in the future? / What important events do you think might take place in the future? / Do you think life will be more stressful in the future? / How do you think people\'s free time activities will change in the next 10 years? / How do you think censorship laws will change in the next 20 years? (censorship = kiểm duyệt).',
-        'Mở câu trả lời: trả lời thẳng (I think... / Yes, I think so.) hoặc mở dài hơn (cô hay dùng): Well, I\'m not sure because I don\'t know much about..., but I guess... / Well, it\'s hard to say what the future will bring, but I think... / Well, no one knows what the future holds, but I think...',
-        'Sau đó nêu 2–3 dự đoán, mỗi dự đoán có lý do hoặc chi tiết. Kết bằng: That\'s all I can think of (when it comes to...).',
-        'Ngữ pháp dự đoán: will / might / may + V; bị động tương lai: houses will be designed..., natural building materials might be used..., new laws will be introduced; rút gọn mệnh đề quan hệ chủ động: more people competing for jobs, people engaging in online activities. Sau hope có thể dùng hiện tại đơn cho việc tương lai: I hope these events never happen.',
-        'Cụm về nhà cửa: in a more environmentally friendly way, natural building materials instead of artificial ones, more storeys, overpopulation and a scarcity of land (khan hiếm đất), energy-efficient, take advantage of natural light.',
-        'Cụm về cuộc sống và sự kiện: the world population will continue to increase, compete for jobs and houses, make ends meet (kiếm đủ sống), the cost of living will rise dramatically, cope with; major events such as nuclear wars, fatal epidemics or asteroid collisions; like I said earlier; thanks to technological and scientific breakthroughs; future generations.',
-        'Cụm về sở thích và kiểm duyệt: people hardly ever change their hobbies; The one thing that I can think of is that...; stricter regulations; be censored more carefully; reduce the amount of violence; when it comes to programmes for children; internet censorship; have less privacy; comment sections.'
+        "Nghe mốc thời gian và điều cần dự đoán. Nếu đề hỏi nhà ở trong mười năm tới sẽ thay đổi thế nào, hãy chọn một thay đổi có thể hình dung được và một dấu hiệu hiện nay khiến bạn nghĩ vậy.",
+        "Dùng “will” khi bạn khá tin vào dự đoán, “may” hoặc “might” nếu chỉ nêu khả năng. Sau các từ này là động từ nguyên mẫu: “homes might change”, không phải “might changes”.",
+        "Ví dụ: “I think more flats will be built near train stations because people want shorter journeys to work. Some might also have shared workspaces for residents who work from home.”",
+        "“Will be built” nghĩa là sẽ được xây. Dùng “will be” hoặc “might be” với động từ ở dạng quá khứ phân từ khi muốn nhấn vào thứ được làm ra, không cần nói ai làm. Dự đoán thứ hai dùng “might” vì ít chắc chắn hơn.",
+        "Thử ngay: “How might homes change in the next ten years?” Nêu hai thay đổi, mỗi thay đổi có một lý do. Thử dùng “might be designed…” cho một ý. Nghe lại xem bạn đã giải thích căn cứ hay chỉ đoán."
       ],
       examples: [
         { kind: 'model', text: 'Well, I\'m not sure because I don\'t know much about architecture, but I guess houses will be designed in a more environmentally friendly way. Natural building materials might be used instead of artificial ones. Houses may also have more storeys because of overpopulation and a scarcity of land. I think houses will be more energy-efficient; maybe they will have more windows to take advantage of natural light. That\'s all I can think of.', vi: 'Thiết kế nhà trong tương lai.' },
@@ -2310,14 +2237,11 @@ window.TEACHER_COURSE = {
       title: 'Part 3: Dạng Differences (sự khác nhau)',
       goal: 'Nói sự khác nhau giữa 2 đối tượng bằng câu mở, 2 vế so sánh có chi tiết và câu chốt, dùng lại cụm từ các bài trước.',
       points: [
-        'Dạng Differences: nêu sự khác nhau giữa A và B. Câu hỏi thường gặp: celebrities in the past and nowadays / the clothes young and old people like to wear / being a boss and working for others / traditional and modern education systems / houses built in the past and now.',
-        'Mở câu trả lời: thẳng I think..., hoặc dài hơn: I think the main difference is that... / I think there are many differences between A and B. Rồi nêu khác biệt có chi tiết. Kết: That\'s all I can think of (when it comes to the differences between A and B).',
-        'Nối 2 vế bằng while / whereas / However,...; nói dễ, khó: it\'s much easier / more difficult for sb to V (it\'s hard for you not to think about your business).',
-        'Làm chủ và làm thuê: When you are the CEO of a company, you have to worry about all sorts of things, such as sales figures, monthly profits, monthly expenses and marketing strategies; get your work done (làm xong việc); be completely relaxed at home; earn a stable income; your income depends on how your business is growing.',
-        'Người nổi tiếng: become celebrities overnight just by creating a big scandal; be in the headlines of famous newspapers; it was much more difficult for ordinary people to appear in the media; have real talent.',
-        'Quần áo: youngsters tend to follow fashion; clothes that are considered trendy and stylish (be considered + tính từ); don\'t pay much attention to the traditional values attached to the clothes they wear; elderly people are more likely to wear clothes that are associated with their traditions (attached to = associated with); on special occasions like Tet or weddings; ao dai, a traditional Vietnamese garment.',
-        'Giáo dục và nhà ở (dùng lại câu của bài How has X changed và bài dự đoán): get a university qualification, attend classes, offer online learning courses, which allow students to study at their own pace and at any time they prefer; learning materials, tonnes of materials are available online; due to a scarcity of land and overpopulation, high-rise buildings, a yard or garden, skyscrapers and tall apartment blocks dominate.',
-        'Đây là video cuối của khoá. Lời khuyên của cô: dùng đi dùng lại một cấu trúc cho nhiều câu trả lời khác nhau thì sẽ nhớ cấu trúc đó rất lâu.'
+        "Đề hỏi hai đối tượng khác nhau thế nào. Chọn một tiêu chí mà cả hai đều có, chẳng hạn giờ học, chi phí hoặc mức độ tự chủ. Nói về A và B theo cùng tiêu chí rồi mới chuyển sang điểm khác.",
+        "Nối hai vế tương phản bằng “while” hoặc “whereas” (trong khi). Nếu tách thành hai câu, có thể mở câu sau bằng “However,…”. Khi so sánh trước và nay, chú ý đổi từ quá khứ sang hiện tại.",
+        "Ví dụ: “In the past, students had to be in the classroom at a fixed time, whereas many students today can watch recorded lectures whenever they’re free.”",
+        "Hai vế cùng nói về thời gian học. “Many students” tránh khẳng định ai cũng học như vậy. Muốn thêm ý về tài liệu, hãy so sánh việc mượn sách trước đây với tải tài liệu hiện nay.",
+        "Thử ngay: “How is running a business different from working for someone else?” So sánh lần lượt thu nhập và trách nhiệm. Mỗi lần nói xong một điểm, kiểm tra xem bạn đã nhắc đến cả hai bên chưa."
       ],
       examples: [
         { kind: 'model', text: 'I think there are many differences between working as a boss and working as an employee. When you are the CEO of a company, for example, you have to worry about all sorts of things, such as sales figures, monthly profits, monthly expenses and marketing strategies. Even when you\'re at home, it\'s hard for you not to think about your business. However, if you are an employee, you just need to get your work done, and then you can be completely relaxed at home. You earn a stable income every month, while if you work for yourself, your income depends on how your business is growing.', vi: 'Làm chủ và làm thuê.' },
